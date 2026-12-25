@@ -15,7 +15,45 @@ function part(s){const r=trOne(s);if(r!==null)return r;if(s.endsWith(':')){const
 function tr(s){if(LANG==='de'||!s)return s;if(TC.has(s))return TC.get(s);const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2])return s;let r=part(m[2]);if(r===null){if(/\p{L}/u.test(m[2]))MISS.add(m[2]);r=m[2]}else r=upc(m[2],r);r=m[1]+r+m[3];if(TC.size>4000)TC.clear();TC.set(s,r);return r}
 function trTree(n){if(LANG==='de')return;for(const c of n.childNodes)if(c.nodeType===3)c.data=tr(c.data);else if(c.nodeType===1&&c.getAttribute('translate')!=='no'){for(const a of['aria-label','placeholder'])if(c.hasAttribute(a))c.setAttribute(a,tr(c.getAttribute(a)));trTree(c)}}
 const rd=(o,t)=>{for(const l of t.trim().split('\n')){const i=l.indexOf('|');o[l.slice(0,i)]=l.slice(i+1)}};
-rd(ENN,`Holz|wood
+rd(ENN,`Geologische Karten|geological maps
+Selbstfahrende LKW|self-driving trucks
+Digitaler Zwilling|digital twin
+Energiequartiere|energy districts
+Digitale Baustelle|digital building site
+Carbonbeton|carbon concrete
+Wasserstoffantrieb|hydrogen drive
+Wartungsfreie Maschinen|maintenance-free machines
+Klimaneutrale Stadt|climate-neutral city
+Weltlogistik|world logistics
+Ammonit|ammonite
+Trilobit|trilobite
+Farnabdruck|fern imprint
+Haizahn|shark tooth
+Bernstein|amber
+Mammutzahn|mammoth tusk
+Tonkrug|clay jug
+Silbertaler|silver coin
+Römische Münze|Roman coin
+Siegelring|signet ring
+Schatzkiste|treasure chest
+Kleine Krone|small crown
+Spitzhacke|pickaxe
+Wagenrad|cartwheel
+Grubenlampe|miner's lamp
+Zahnrad|gear wheel
+Dampfkessel|steam boiler
+Grubenlok|mine locomotive
+Bergkristall|rock crystal
+Katzengold|fool's gold
+Amethyst|amethyst
+Malachit|malachite
+Goldklumpen|gold nugget
+Rohdiamant|rough diamond
+Fossilien|fossils
+Schätze|treasures
+Alte Technik|old machinery
+Kristalle|crystals
+Holz|wood
 Lehm|clay
 Stein|stone
 Sand|sand
@@ -2027,7 +2065,7 @@ Mehr|More
 Dein Ziel|Your goal
 Jetzt zu tun|To do now
 Nichts Dringendes, alles läuft.|Nothing urgent, everything is running.
-Für jeden @ kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist.|You can now plan a route for every @, and “Overview” at the top always shows what to do next.
+Für jeden @ kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist und wie weit du bist.|You can now plan a route for every @, and “Overview” at the top always shows what to do next and how far you are.
 Rohstoffe|Raw materials
 Baustoffe|Building materials
 Nur # m³|Only # m³
@@ -2114,5 +2152,197 @@ Wartet auf @ + @ + @|Waiting for @ + @ + @
 Altbauten zum Kauf, #|Old buildings for sale, #
 Für Bauherren gebaut, #|Built for clients, #
 Leitende Mitarbeiter, #|Lead staff, #
-#, # frei|#, # free`);
+Ansicht|Appearance
+Wie das Gerät|Same as device
+Hell|Light
+Dunkel|Dark
+Große Schrift|Large text
+Produktionskette|Production chain
+Auswertung|Truck report
+Wie gut deine @ fahren|How well your trucks are doing
+Du hast noch keinen @.|You don't have a truck yet.
+# % geschafft|# % complete
+Sammelalbum|Collection
+# von # gefunden|# of # found
+Was du schon geschafft hast|What you have achieved
+Fundstücke aus dem Boden|Finds from the ground
+Der Anfang ist gemacht|A start has been made
+Gut unterwegs|Well on your way
+Mitten im Aufbau|Halfway there
+Fast am Ziel|Nearly there
+Alles geschafft!|All done!
+Bei # % gibt es # und Ruf +#|At # % you get # and reputation +#
+Bereiche|Areas
+Jeder Bereich zählt unterschiedlich stark, der Aufstieg am meisten. Tippe auf einen Bereich, um dorthin zu springen.|Each area counts differently, promotion counts most. Tap an area to go there.
+Aufstieg und Etappen|Promotion and milestones
+Gebäudearten gebaut|Building types built
+Bauphasen der Weltwunder|World wonder phases
+Neue Regionen|New regions
+Geschichten der Bewohner|Residents' stories
+Sterne in den Rätseln|Puzzle stars
+Kapitel der @|Campaign chapters
+Spürnase|Treasure hunter
+Finde fünf Fundstücke|Find five items
+Museumsreif|Museum piece
+Vervollständige das Sammelalbum|Complete the collection
+Halbzeit|Half-time
+Erreiche # % Gesamtfortschritt|Reach # % overall progress
+Fundstücke tauchen auf, wenn @ an einer Abbaustelle laden. Tippe auf ein Fragezeichen, um zu sehen, wo du suchen musst. Jede volle Reihe bringt einen dauerhaften Vorteil. In deiner Zentrale steht alles in der Vitrine.|Finds turn up when trucks load at a mine. Tap a question mark to see where to look. Each full set gives a permanent bonus. Everything is on display in your headquarters.
+@, # von #|@, # of #
+Vorteil|Bonus
+Vorteil aktiv|Bonus active
+Zufriedenheit der Stadt +#|City satisfaction +#
+# % der Auftragssumme zusätzlich bei jeder Übergabe|# % of the contract value extra on every handover
+Fabrikmaschinen # % schneller|Factory machines # % faster
+Abbau # % schneller|Mining # % faster
+Noch nicht gefunden|Not found yet
+Offen|Open
+Gesamtfortschritt|Overall progress
+Schnellzugriff|Quick access
+Sehen, wo es klemmt|See what is stuck
+Oben stehen die Rohstoffe, unten das Gebäude. Rot heißt: Hier klemmt es. Tippe eine Stelle an, um zu sehen, was hilft.|Raw materials are at the top, the building is at the bottom. Red means something is stuck. Tap a spot to see what helps.
+Gebäude wählen|Choose a building
+Planen: @|Plan: @
+Planen|Plan
+Klemmt|Stuck
+Wartet|Waiting
+Genug da|Enough
+Noch nicht begonnen|Not started yet
+Nichts klemmt.|Nothing is stuck.
+Eine Stelle klemmt.|One spot is stuck.
+# Stellen klemmen.|# spots are stuck.
+Klemmt an einer Stelle|Stuck in one spot
+Klemmt an # Stellen|Stuck in # spots
+Alles im Fluss|Everything flowing
+Zu den Aufträgen|Go to jobs
+Jeder Zweig wächst aus dem davor. Tippe auf eine Knospe, um sie anzusehen. Dein Labor arbeitet immer an einem Thema. Der Baum wechselt mit den Jahreszeiten sein Laub.|Each branch grows from the one before. Tap a bud to look at it. Your lab always works on one topic. The tree changes its leaves with the seasons.
+Frühling|Spring
+Sommer|Summer
+Herbst|Autumn
+Winter|Winter
+Geologie|Geology
+Autopilot|Autopilot
+Digitale Fabrik|Digital factory
+Quartiere|Districts
+Digitaler Bau|Digital building
+Wasserstoff|Hydrogen
+Wartungsfrei|No wear
+Klimastadt|Climate city
+Abbau # % schneller, Fundstücke doppelt so oft|Mining # % faster, finds twice as often
+@ fahren # % schneller und haben keine Pannen mehr|Trucks drive # % faster and no longer break down
+Fabrikmaschinen noch einmal # % schneller|Factory machines another # % faster
+Noch einmal # % mehr Miete|Another # % more rent
+Baustellen noch einmal # % schneller|Building sites another # % faster
+@ laden noch einmal # % mehr|Trucks carry another # % more
+Maschinen verschleißen gar nicht mehr|Machines no longer wear out
+Weltaufträge und Weltwunder # % schneller|World jobs and world wonders # % faster
+@ unterwegs|@ on the way
+Das Lebenswerk|A life's work
+Fundstücke|Finds
+Fundstück|Find
+Gesamtfortschritt in %|Overall progress in %
+Sie tauchen beim Abbau auf. Unter „Firma“, „Sammelalbum“ steht, wo du suchen musst.|They turn up while mining. “Company”, “Collection” shows where to look.
+Unter „Firma“, „Fortschritt“ siehst du, was noch fehlt.|“Company”, “Progress” shows what is still missing.
+Gezählt werden die letzten Minuten. Jeder @ fährt einen Weg leer, mehr als die Hälfte beladen ist deshalb kaum möglich. Wichtig ist, dass er selten steht.|This covers the last few minutes. Every truck drives one way empty, so more than half loaded is hardly possible. What matters is that it rarely stands still.
+Beladen|Loaded
+Leer|Empty
+Steht|Standing
+Route|Route
+Noch keine Zahlen, der @ ist gerade erst losgefahren.|No figures yet, the truck has only just set off.
+Beladen # %, leer # %, steht # %|Loaded # %, empty # %, standing # %
+Steht oft|Often standing
+Oft halb leer|Often half empty
+Es gibt zu wenig zu holen. Bau eine Abbaustelle aus oder plane eine andere Route.|There is too little to collect. Upgrade a mine or plan another route.
+In einer eigenen Route hilft „Nur mit voller Ladung losfahren“.|In a custom route, “Only leave with a full load” helps.
+# @ schlecht ausgelastet|# trucks poorly used
+@ in der Minute|@ a minute
+# m³ @ in der Minute|# m³ of @ a minute
+# t @ in der Minute|# t of @ a minute
+# Stück @ in der Minute|# @ a minute
+Transportiert in der Minute|Transported per minute
+Der @ hat gerade kein Ziel.|The truck has no destination right now.
+Produktionskette ansehen|View production chain
+Auf der Karte zeigen|Show on the map
+@ fehlt|@ missing
+Die Fabrikhalle fehlt|The factory hall is missing
+Halle bauen|Build the hall
+Im Lager # t|In storage # t
+Im Lager # m³|In storage # m³
+Im Lager # Stück|In storage #
+gebraucht # t|needed # t
+gebraucht # m³|needed # m³
+gebraucht # Stück|needed #
+Kommt aus: @|Comes from: @
+Kommt aus|Comes from
+Abbaustelle kaufen|Buy the mine
+Keine Menge gewählt|No amount chosen
+Nach Bedarf herstellen|Make as needed
+Zur Baustelle|Go to site
+Alles geliefert|Everything delivered
+Genug im Lager|Enough in storage
+Lager ist gut gefüllt|Storage is well filled
+Wird hergestellt|In production
+Wird gefördert|Being mined
+Hier ist nichts zu tun|Nothing to do here
+Wird gerade nicht gebraucht|Not needed right now
+Keine Straße zum Lager|No road to storage
+Straße bauen|Build a road
+Kein @ holt es ab|No truck collects it
+@ einteilen|Assign trucks
+Vorrat voll, @ fehlen|Stock full, trucks missing
+Linie aufstellen|Set up a line
+Wartet auf Material|Waiting for material
+Zum Auftrag|Go to job
+Neues Fundstück|New find
+# neue Fundstücke|# new finds
+Häufig|Common
+Selten|Rare
+Sehr selten|Very rare
+Suche hier|Look here
+Dafür fehlt dir noch die Abbaustelle.|You don't have that mine yet.
+Fundstück: @. Belohnung #|Find: @. Reward #
+Lebte vor # Millionen Jahren im Meer.|Lived in the sea # million years ago.
+Ein Krebstier mit dreiteiligem Panzer.|A crustacean with a three-part shell.
+Aus einem Wald, der heute @ ist.|From a forest that is now coal.
+So lang wie deine Hand.|As long as your hand.
+Mit einer Mücke darin, fast wie neu.|With a mosquito inside, almost like new.
+Ein ganzer Stoßzahn. Das @ ruft täglich an.|A complete tusk. The museum calls every day.
+Ein ganzer Stoßzahn.|A complete tusk.
+Das @ ruft täglich an.|The museum calls every day.
+Älter als die Stadt, und noch dicht.|Older than the city, and still watertight.
+Einmal quer durch den Wald verloren.|Lost somewhere in the woods.
+Ein Kaiser mit sehr großer Nase.|An emperor with a very big nose.
+Mit einem Wappen, das niemand kennt.|With a coat of arms nobody knows.
+Uralt, schwer und voller Knöpfe.|Ancient, heavy and full of buttons.
+Für einen sehr kleinen König.|For a very small king.
+Der Stiel ist neu, sagt der Vorarbeiter.|The handle is new, says the foreman.
+Hier fuhren schon Karren, bevor du @ hattest.|Carts ran here before you had trucks.
+Ein Tropfen Öl, und sie brennt wieder.|A drop of oil and it burns again.
+Aus der ersten Fabrik der Gegend.|From the first factory in the area.
+Er pfeift noch, wenn man ihn heizt.|It still whistles when you heat it.
+Zwanzig Jahre verschüttet und nur leicht verbogen.|Buried for twenty years and only slightly bent.
+Klar wie Fensterglas.|Clear as window glass.
+Glänzt wie Gold, ist aber keins.|Shines like gold, but isn't.
+Eine ganze Höhle voll davon wäre schön.|A whole cave full of it would be nice.
+Grün gestreift, wo Kupfer im Boden liegt.|Striped green where there is copper in the ground.
+Echt. Diesmal wirklich.|Real. This time for sure.
+Echt.|Real.
+Diesmal wirklich.|This time for sure.
+Unter der @, wo sonst.|Under the coal, where else.
+Gefunden im Monat #|Found in month #
+Noch offen: @|Still missing: @
+Sammlung vollständig: @. Belohnung #|Set complete: @. Reward #
+Gesamtfortschritt # %. Belohnung #|Overall progress # %. Reward #
+# h # min gespielt, # % geschafft|# h # min played, # % complete
+# h # min gespielt|# h # min played
+#, # frei|#, # free
+# m|# m
+Wohnung|Flat
+Büro|Office
+Läuft rund.|Running smoothly.
+Noch zu wenig Fahrten für ein Urteil.|Too few trips to judge yet.
+Steht oft.|Often standing.
+Oft halb leer.|Often half empty.
+Es gibt zu wenig zu holen.|There is too little to collect.
+Bau eine Abbaustelle aus oder plane eine andere Route.|Upgrade a mine or plan another route.`);
 NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');

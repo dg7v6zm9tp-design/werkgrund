@@ -9,5 +9,5 @@ main,#side,#panel{background-color:var(--bg)}
 button,canvas,#labels,header,#tabs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .menu #home{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #install{display:none}
-.menu #install:not([hidden]){position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:480px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:10px 10px 10px 16px;font-size:16px}
+.menu #install:not([hidden]){position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:480px;display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 10px 10px 16px;font-size:16px}
 #install p{margin:0;flex:1}#install button{flex:none;min-width:44px;min-height:44px;border:0;border-radius:6px;background:var(--soft);padding:0 12px}

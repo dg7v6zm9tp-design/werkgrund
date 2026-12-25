@@ -72,7 +72,7 @@ const needOf=s=>{const r={};for(const p of phases(s))for(const m in p)r[m]=(r[m]
 const newSite=(j,pay,wish='',des=null)=>{const s={j,wish,paid:0,p:0,t:0,e:0,tile:'',def:0,chk:0,pd:0,qs:0,qn:0,crew:zero(STAFF),mach:zero(MACH)};if(des)s.des=des;const J=jobOf(s);s.pay=pay||J.pay;s.sub=J.sub;s.got=zero(needOf(s));return s};
 const freshReg=()=>({pop:30,capL:0,hall:0,stock:zero(MAT),auto:{},mines:{},trucks:[],sites:SITES.map(()=>null),cells:{},plant:zero(PLANT),fr:{train:{o:0,m:'wood',t:60},ship:{o:0,m:'wood',t:150}},tend:[],deals:[],map:{},land:{},qa:{},cit:[],ord:{}});
 function fresh(mode='frei'){const s={v:4,name:'Werkgrund Bau',color:0,logo:'kran',tut:1,loan:0,played:0,money:START,rep:0,stage:1,sold:0,time:0,speed:1,truckL:1,won:0,belt:1,wait:0,autoTeam:1,eco:1,rain:0,evt:90,tdT:0,
- mk:zero(MAT,1),built:[],staff:zero(STAFF),mach:zero(MACH),...freshReg(),...freshPlus(),...freshX(),...freshL()};s.mode=MODES[mode]?mode:'frei';s.map=layout('home');return s}
+ mk:zero(MAT,1),built:[],staff:zero(STAFF),mach:zero(MACH),...freshReg(),...freshPlus(),...freshX(),...freshL(),...freshN()};s.mode=MODES[mode]?mode:'frei';s.map=layout('home');return s}
 // Gespeicherte oder eingefügte Stände werden Feld für Feld übernommen; Fehlendes aus älteren Versionen bekommt Startwerte
 function clean(o){
  const f=fresh(),N=(v,d=0,max=1e12)=>v!=null&&Number.isFinite(+v)?Math.min(max,Math.max(0,+v)):d,I=(v,d,max)=>Math.floor(N(v,d,max));
@@ -84,7 +84,7 @@ function clean(o){
  f.truckL=Math.max(1,I(o.truckL,1,20));f.belt=Math.max(1,I(o.belt,1,3));for(const k in MAT)f.mk[k]=Math.max(.5,N(o.mk?.[k],1,1.8));
  for(const k in STAFF)f.staff[k]=I(o.staff?.[k],0,60);for(const k in MACH)f.mach[k]=I(o.mach?.[k],0,20);
  const J=j=>typeof j==='string'&&Object.hasOwn(JOBS,j);f.built=(Array.isArray(o.built)?o.built:[]).filter(j=>J(j)||j==='eigen').slice(-500);
- cleanPlus(f,o,N,I);cleanX(f,o,N,I);cleanL(f,o,N,I);if(o.v<4)f.et=etFix(f.stage,f.et);cleanReg(f,o,N,I,f.reg);
+ cleanPlus(f,o,N,I);cleanX(f,o,N,I);cleanL(f,o,N,I);cleanN(f,o,N,I);if(o.v<4)f.et=etFix(f.stage,f.et);cleanReg(f,o,N,I,f.reg);
  for(const k in REG)if(k!==f.reg&&o.regs?.[k]&&typeof o.regs[k]==='object'){const r=freshReg();cleanReg(r,o.regs[k],N,I,k);r.rent=N(o.regs[k].rent);f.regs[k]=r}
  return f}
 // Alles, was zu einer Region gehört
@@ -95,7 +95,7 @@ function cleanReg(f,o,N,I,reg){
  for(const k in MINES)if(o.mines?.[k])f.mines[k]={l:Math.max(1,I(o.mines[k].l,1,20)),b:N(o.mines[k].b)};
  for(const k in PLANT)f.plant[k]=I(o.plant?.[k],0,PLANT[k].max);
  for(const k in FR){const a=o.fr?.[k];if(a)f.fr[k]={o:a.o?1:0,m:MAT[a.m]?a.m:'',t:N(a.t,FR[k].iv,FR[k].iv)}}
- f.trucks=(Array.isArray(o.trucks)?o.trucks:[]).slice(0,16).map(t=>{const r=newTruck(typeof t?.v==='string'&&Object.hasOwn(VEH,t.v)?t.v:'kipp');cleanRt(r,t,I);if(MAT[t?.m])f.stock[t.m]+=I(t.n);return r}); // Ladung unterwegs kommt zurück ins Lager
+ f.trucks=(Array.isArray(o.trucks)?o.trucks:[]).slice(0,16).map(t=>{const r=newTruck(typeof t?.v==='string'&&Object.hasOwn(VEH,t.v)?t.v:'kipp');cleanRt(r,t,I);cleanU(r,t?.u);if(MAT[t?.m])f.stock[t.m]+=I(t.n);return r}); // Ladung unterwegs kommt zurück ins Lager
  // Aufträge für die Fabrik; ältere Stände verarbeiten weiter alles
  for(const k in PARTS)if(PARTS[k].use){const v=o.ord?o.ord[k]:Object.values(o.cells||{}).some(c=>c?.t===k)?-1:null;if(v!=null)f.ord[k]=v==-1||v==-2?+v:I(v,0,1e5)}
  f.sites=SITES.map((_,i)=>{const s=o.sites?.[i];if(!s)return null;const des=s.j==='eigen'?cleanDes(s.des):null;if(!des&&!J(s.j))return null;const r=newSite(s.j,N(s.pay),W(s.wish),des);for(const m in r.got)r.got[m]=I(s.got?.[m]);r.p=N(s.p,0,1);r.t=N(s.t);r.e=N(s.e,0,1);r.paid=N(s.paid);r.qs=N(s.qs);r.qn=N(s.qn);r.def=I(s.def,0,5);r.chk=s.chk?1:0;r.pd=I(s.pd,0,4);
@@ -108,7 +108,7 @@ function cleanReg(f,o,N,I,reg){
   for(const b in c.buf||{})if(MAT[b])r.buf[b]=I(c.buf[b],0,20);r.w=N(c.w);r.o=I(c.o,0,5)}
  cleanMap(f,o,N,I,reg)}
 let S=null;
-const cap=()=>100*S.capL,tcap=()=>Math.round((12+6*(S.truckL-1))*(rs('load')?1.25:1)),mineCap=k=>30*S.mines[k].l,mineRate=k=>digs(S.mines[k].l)*(rs('drill')?1.25:1)*(1+.15*S.leg.min)*richOf(k),priceOf=m=>MAT[m].p*Q*S.mk[m]*regK(m)*qK(qOf(m));
+const cap=()=>100*S.capL,tcap=()=>Math.round((12+6*(S.truckL-1))*(rs('load')?1.25:1)*(rs('wasser')?1.2:1)),mineCap=k=>30*S.mines[k].l,mineRate=k=>digs(S.mines[k].l)*(rs('drill')?1.25:1)*(rs('geo')?1.2:1)*(setOk('krist')?1.05:1)*(1+.15*S.leg.min)*richOf(k),priceOf=m=>MAT[m].p*Q*S.mk[m]*regK(m)*qK(qOf(m));
 const base=()=>!!(S.mines.wood&&S.capL&&S.trucks.length); // Forst, Lager und LKW zuerst, damit kein Fehlkauf das Spiel beendet
 const minBid=j=>Math.ceil(JOBS[j].sub/.9/JOBS[j].pay*100);
 const price={truck:()=>45e3,truckL:()=>Math.round(150e3*1.7**(S.truckL-1)),cap:()=>S.capL?Math.round(120e3*1.6**Math.min(S.capL-1,9)):60e3,
@@ -151,16 +151,16 @@ function dispatch(t){
  if(t.task==='site'||vehOf(t).only)return siteTrip(t);
  if(siteTrip(t))return true;
  return Object.keys(S.mines).sort((a,b)=>S.stock[a]-S.stock[b]).some(k=>mineTrip(t,k))} // zuerst, was im Lager knapp ist
-const truckV=t=>(S.rain>0?7.6:9)*(rs('tyre')?1.2:1)*TR.v*(S.sub.sped?1+.05*S.sub.sped:1)*vehOf(t).v;
-function stepTruck(t,dt){
+const truckV=t=>(S.rain>0?7.6:9)*(rs('tyre')?1.2:1)*(rs('auto')?1.15:1)*TR.v*(S.sub.sped?1+.05*S.sub.sped:1)*vehOf(t).v;
+function stepTruck(t,dt){noteT(t,dt);
  if(t.br>0){t.br=Math.max(0,t.br-dt);return}
  const V=truckV(t);
  if(t.ph!=='idle'&&!pathOf(t.tgt)){if(t.n)S.stock[t.m]+=t.n;parkT(t);return}
- if(t.ph==='idle')dispatch(t);
+ if(t.ph==='idle'){dispatch(t);if(t.tgt)t.lt=t.tgt}
  else if(t.ph==='go'){t.s+=V*dt;if(t.s>=pathLen(t.tgt)){t.s=pathLen(t.tgt);t.w=1.2;t.ph=MINES[t.tgt]?'load':'unload'}}
- else if(t.ph==='load'){if((t.w-=dt)<=0){const M=S.mines[t.tgt],n=M?Math.min(tcapOf(t),Math.floor(M.b)):0;if(M)M.b-=n;t.m=n?t.tgt:'';t.n=n;t.w=0;t.ph='back'}}
- else if(t.ph==='unload'){if((t.w-=dt)<=0){const s=S.sites[+t.tgt[1]];let rest=t.n;if(s&&t.m in s.got){const n=Math.min(rest,needOf(s)[t.m]-s.got[t.m]);s.got[t.m]+=n;rest-=n;if(!MAT[t.m].raw){s.qn+=n;s.qs+=n*(t.q||0)}}S.stock[t.m]+=rest;t.n=0;t.m='';t.w=0;t.ph='back'}}
- else if(t.ph==='back'){t.s-=V*dt;if(t.s<=0){if(t.n){const fit=t.sell?0:Math.max(0,Math.min(t.n,cap()-S.stock[t.m]));S.stock[t.m]+=t.n;if(t.n>fit)sell(t.m,t.n-fit)}parkT(t)}}}
+ else if(t.ph==='load'){if((t.w-=dt)<=0){const M=S.mines[t.tgt],n=M?Math.min(tcapOf(t),Math.floor(M.b)):0;if(M)M.b-=n;t.m=n?t.tgt:'';t.n=n;t.w=0;t.ph='back';if(n)dig(t.m)}}
+ else if(t.ph==='unload'){if((t.w-=dt)<=0){noteD(t);const s=S.sites[+t.tgt[1]];let rest=t.n;if(s&&t.m in s.got){const n=Math.min(rest,needOf(s)[t.m]-s.got[t.m]);s.got[t.m]+=n;rest-=n;if(!MAT[t.m].raw){s.qn+=n;s.qs+=n*(t.q||0)}}S.stock[t.m]+=rest;t.n=0;t.m='';t.w=0;t.ph='back'}}
+ else if(t.ph==='back'){t.s-=V*dt;if(t.s<=0){if(t.n){noteD(t);const fit=t.sell?0:Math.max(0,Math.min(t.n,cap()-S.stock[t.m]));S.stock[t.m]+=t.n;if(t.n>fit)sell(t.m,t.n-fit)}parkT(t)}}}
 // Baustelle: wie weit das gelieferte Material reicht, und wie schnell gebaut wird
 function delivered(s){let l=0;const cum={};for(const p of phases(s)){let f=1;for(const m in p){f=Math.min(f,Math.max(0,(s.got[m]-(cum[m]||0))/p[m]));cum[m]=(cum[m]||0)+p[m]}l+=f/4;if(f<1)break}return Math.min(1,l)}
 const phaseNo=s=>Math.min(3,Math.floor(s.p*4+1e-9));
@@ -174,7 +174,7 @@ function demand(){const D={},has=new Set(Object.values(S.cells).map(c=>c.t)),add
  // vom fertigen Teil zurück zu den Vorprodukten
  for(const t of ['winm','press','pipem','cabm','cem','mixer','recy','glassf','furnace','fib','saw','kiln']){if(!has.has(t))continue;const P=PARTS[t],o=ordOf(t),n=o===-2?Math.max(0,(D[P.out]||0)-S.stock[P.out]):Math.max(0,o);for(const m in P.use)if(!MAT[m].raw)add(m,Math.ceil(n/(P.mul||1))*P.use[m])}
  return D}
-function siteSpeed(s){const p=phaseNo(s),c=unpaid?zero(STAFF):s.crew;let v=.35+.4*c.m;if(s.mach.bagger&&p===0)v*=2;if(s.mach.pumpe&&p<2)v*=1.5;if(s.mach.kran&&c.k&&(p===1||p===2))v*=2;if(rs('modul'))v*=1.25;v*=1+.1*S.leg.bau;if(c.m)v*=crewK();return v*(rs('winter')?1:(S.rain>0?.7:1)*(winter()?.75:1))}
+function siteSpeed(s){const p=phaseNo(s),c=unpaid?zero(STAFF):s.crew;let v=.35+.4*c.m;if(s.mach.bagger&&p===0)v*=2;if(s.mach.pumpe&&p<2)v*=1.5;if(s.mach.kran&&c.k&&(p===1||p===2))v*=2;if(rs('modul'))v*=1.25;if(rs('bim'))v*=1.2;v*=1+.1*S.leg.bau;if(c.m)v*=crewK();return v*(rs('winter')?1:(S.rain>0?.7:1)*(winter()?.75:1))}
 const used=(g,k)=>S.sites.reduce((a,s)=>a+(s&&s.p<1?s[g][k]:0),0);
 function team(){ // automatische Verteilung
  const act=S.sites.filter(s=>s&&s.p<1);S.sites.forEach(s=>{if(s&&(s.p>=1||S.autoTeam)){s.crew=zero(STAFF);s.mach=zero(MACH)}});if(!S.autoTeam)return;
@@ -183,10 +183,10 @@ function team(){ // automatische Verteilung
  for(const s of by){const p=phaseNo(s);if(p===0&&M.bagger>0){s.mach.bagger=1;M.bagger--}if(p<2&&M.pumpe>0){s.mach.pumpe=1;M.pumpe--}if((p===1||p===2)&&M.kran>0&&L.k>0){s.mach.kran=1;s.crew.k=1;M.kran--;L.k--}}
  for(const s of[...act].sort((a,b)=>(b.wish==='ing')-(a.wish==='ing')||b.pay-a.pay))if(L.i>0){s.crew.i=1;L.i--}}
 const limit=s=>jobOf(s).t*(s.wish==='eil'?.6:1),inTime=s=>s.t<=limit(s);
-const payout=s=>Math.round(s.pay*(.1+(inTime(s)?s.wish==='eil'?.08:.03:0)+.02*s.e+(s.wish==='ing'&&s.e>=.5?.05:0)-.02*s.def+.02*siteQ(s)+(s.wish==='top'&&siteQ(s)>=.99?.08:0)));
+const payout=s=>Math.round(s.pay*(.1+(inTime(s)?s.wish==='eil'?.08:.03:0)+.02*s.e+(s.wish==='ing'&&s.e>=.5?.05:0)-.02*s.def+.02*siteQ(s)+(rs('karbon')?.03:0)+(setOk('muenz')?.01:0)+(s.wish==='top'&&siteQ(s)>=.99?.08:0)));
 const quarters=s=>Math.floor(s.p*4+1e-9),refund=s=>s.des?0:Math.max(0,s.paid-s.sub/4*quarters(s)); // bei Abbruch geht der Überschuss zurück
 // Laufende Einnahmen und Kosten je Monat
-const rentOf=b=>payOf(b)/20,rentB=b=>b.own?rentOf(b)*(b.ws?1.2:1)*exRent(b)*(b.c??1)*TR.rent*(rs('smart')?1.15:1)*(1+.05*S.sub.immo):0,rent=()=>Object.values(S.map).reduce((a,b)=>a+(b.k==='b'?rentB(b):0),0),away=()=>Object.values(S.regs).reduce((a,r)=>a+(r?.rent||0)*.8,0);
+const rentOf=b=>payOf(b)/20,rentB=b=>b.own?rentOf(b)*(b.ws?1.2:1)*exRent(b)*(b.c??1)*TR.rent*(rs('smart')?1.15:1)*(rs('quart')?1.1:1)*(1+.05*S.sub.immo):0,rent=()=>Object.values(S.map).reduce((a,b)=>a+(b.k==='b'?rentB(b):0),0),away=()=>Object.values(S.regs).reduce((a,r)=>a+(r?.rent||0)*.8,0);
 const wages=()=>Object.keys(STAFF).reduce((a,k)=>a+S.staff[k]*STAFF[k].wage,0)*[.9,1,1.15][S.wk]*(S.mode==='hart'?1.25:1),zins=()=>.005*(S.cri.k==='zins'?2:1);
 const PW={dem:0,solar:0,wind:0,coalp:0,grid:0,f:1};
 function stepPower(dt){
@@ -213,11 +213,11 @@ function stepWorld(dt){
  S.deals=S.deals.filter(d=>!d.left||(d.left-=dt)>0);
  if((S.evt-=dt)<=0){S.evt=150+R()*150;const e=pick(['rain','break','spike','eil']);
   if(e==='rain'){S.rain=90;emit('toast','Regen: Bau und LKW sind langsamer, Windräder laufen besser.')}
-  if(e==='break'&&S.trucks.length){const t=pick(S.trucks);if(t.ph!=='idle'){t.br=30;emit('toast','Panne: LKW '+(S.trucks.indexOf(t)+1)+' steht 30 Sekunden.')}}
+  if(e==='break'&&S.trucks.length&&!rs('auto')){const t=pick(S.trucks);if(t.ph!=='idle'){t.br=30;emit('toast','Panne: LKW '+(S.trucks.indexOf(t)+1)+' steht 30 Sekunden.')}}
   if(e==='spike'){const m=pick(Object.keys(MAT).filter(m=>MAT[m].raw?S.mines[m]:S.stage>=MAT[m].s));S.mk[m]=1.65;emit('toast',MAT[m].n+' ist gerade sehr gefragt. Der Preis steigt stark.')}
   if(e==='eil'&&S.deals.length<4){const j=pick(openJobs());S.deals.push({j,wish:'eil',pay:Math.round(JOBS[j].pay*1.08),left:300});emit('toast','Eilauftrag: '+JOBS[j].n+'. Fünf Minuten Zeit zum Annehmen.')}}}
 function step(dt){
- S.time+=dt;stepWorld(dt);stepPlus(dt);
+ S.time+=dt;stepWorld(dt);stepPlus(dt);stepIn(dt);
  for(const k in S.mines)S.mines[k].b=Math.min(Math.max(mineCap(k),S.mines[k].b),S.mines[k].b+mineRate(k)*dt);
  for(const t of S.trucks)stepTruck(t,dt);
  {const g=(rent()+away()+subInc())/DAY*dt;gain(g+wwInc()/DAY*dt)}const w=(wages()+S.loan*zins())/DAY*dt;unpaid=S.money<w;S.money=unpaid?0:S.money-w;
@@ -280,7 +280,7 @@ const TUT=[
  {t:'Stell eine Maurerkolonne ein. Ohne sie baust du nur mit 0,35-fachem Tempo.',ok:()=>S.staff.m||S.built.length,go:['firm','team'],hi:'hire|m'},
  {t:'Nimm deinen ersten Bauauftrag an: die Hütte.',ok:()=>S.sites.some(Boolean)||S.built.length,go:['job','fix'],hi:'accept|hut'},
  {t:'LKW bringen das Material, dein Team baut. Übergib die Hütte, sobald sie fertig ist.',ok:()=>S.built.length,go:['job','site'],hi:'hand|0'},
- {t:'Eine Hütte bringt viel mehr als ihr Material. Für jeden LKW kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist.',ok:()=>S.seen,go:['log','truck'],hi:'seen|'}];
+ {t:'Eine Hütte bringt viel mehr als ihr Material. Für jeden LKW kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist und wie weit du bist.',ok:()=>S.seen,go:['log','truck'],hi:'seen|'}];
 const tutStep=()=>S.tut?TUT.findIndex(s=>!s.ok()):-1;
 function goal(){
  const sg=storyGoal();if(sg)return sg;

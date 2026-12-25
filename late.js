@@ -32,7 +32,7 @@ const FLY=45,LOADN=120,spare=m=>S.stock[m]-(RES[m]||0);
 function stepWo(){const w=S.wo;
  for(const f of w.fly){f.t-=1;if(f.t>0)continue;const r=w.run.find(r=>r.k===f.k);if(r)r.got[f.m]=(r.got[f.m]||0)+f.n;S.cnt.wor+=f.n}w.fly=w.fly.filter(f=>f.t>0);
  for(const r of w.run){if(w.fly.length>=w.pl)break;const M=WP[r.k].m;let b=null;for(const m in M){const left=M[m]-(r.got[m]||0)-w.fly.filter(f=>f.k===r.k&&f.m===m).reduce((a,f)=>a+f.n,0),n=Math.min(left,LOADN,Math.floor(spare(m)));if(n>0&&n>=Math.min(left,30)&&(!b||left/M[m]>b.q))b={m,n,q:left/M[m]}}if(b){S.stock[b.m]-=b.n;w.fly.push({k:r.k,m:b.m,n:b.n,t:FLY})}}
- for(const r of w.run){if(r.p>=1)continue;r.t+=1;r.p=Math.min(woPart(r),r.p+woV(r)/WP[r.k].b);if(r.p>.9999){r.p=1;emit('toast',WP[r.k].n+', '+WP[r.k].l+': Fertig. Übergib das Bauwerk unter „Aufträge“, „Welt“.');emit('snd','done')}}}
+ for(const r of w.run){if(r.p>=1)continue;r.t+=1;r.p=Math.min(woPart(r),r.p+woV(r)*(rs('welt')?1.25:1)/WP[r.k].b);if(r.p>.9999){r.p=1;emit('toast',WP[r.k].n+', '+WP[r.k].l+': Fertig. Übergib das Bauwerk unter „Aufträge“, „Welt“.');emit('snd','done')}}}
 // Weltwunder: je acht Bauphasen, die du selbst bezahlst; Material holt ein eigener Bauzug aus dem Lager
 const wph=(n,m,c,t)=>({n,m,c:Math.round(c*1.7)*1e6,t});
 const WOND={
@@ -46,7 +46,7 @@ const freshWw=()=>({on:'',p:{},done:{}}),wwNow=()=>S.ww.on?S.ww.p[S.ww.on]:null,
 const wwFull=()=>{const p=wwNow(),M=wwPh()?.m;return!!M&&Object.keys(M).every(m=>(p.got[m]||0)>=M[m])},wwF=k=>{if(S.ww.done[k])return 1;const p=S.ww.p[k];return p?(p.ph+Math.min(1,p.t/WOND[k].ph[p.ph].t))/8:0};
 function stepWw(){const p=wwNow();if(!p||!p.go||S.reg!=='home')return;const D=wwPh();for(const m in D.m){const n=Math.min(6,D.m[m]-(p.got[m]||0),Math.floor(spare(m)));if(n>0){S.stock[m]-=n;p.got[m]=(p.got[m]||0)+n}}
  // Gebaut wird, soweit das Material reicht
- let f=1;for(const m in D.m)f=Math.min(f,(p.got[m]||0)/D.m[m]);if(p.t<D.t*f)p.t+=1;if(p.t<D.t)return;
+ let f=1;for(const m in D.m)f=Math.min(f,(p.got[m]||0)/D.m[m]);if(p.t<D.t*f)p.t+=rs('welt')?1.25:1;if(p.t<D.t)return;
  const k=S.ww.on;S.rep+=60;Object.assign(p,{ph:p.ph+1,got:{},t:0,go:0});emit('snd','done');if(p.ph<8)return emit('toast',`${WOND[k].n}: Bauphase ${p.ph} von 8 geschafft. Ruf +60`);
  S.ww.done[k]=1;delete S.ww.p[k];S.ww.on='';S.rep+=500;TR.sat=Math.min(100,TR.sat+15);emit('fire',30);touch();emit('toast',k==='raum'?'Das Raumfahrtzentrum steht. Du kannst deine erste Rakete starten!':`Weltwunder eröffnet: ${WOND[k].n}. Es bringt ${eur(WOND[k].inc)} im Monat.`)}
 // Geschichten: Wünsche, die aufeinander aufbauen

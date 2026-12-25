@@ -1,5 +1,5 @@
 // Ton: alles im Browser erzeugt, startet erst nach einem Klick
-const PREF={snd:0,q:'mid',mus:0,lang:'de'};
+const PREF={snd:0,q:'mid',mus:0,lang:'de',dark:'auto',big:0,use:{}};
 const SND={c:null,rain:null,t:0};
 function sndOn(){if(!PREF.snd&&!PREF.mus)return;try{if(!SND.c){const c=SND.c=new(window.AudioContext||window.webkitAudioContext)(),b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  SND.b=b;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=SND.rain=c.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=1400;g.gain.value=0;s.connect(f).connect(g).connect(c.destination);s.start()}

@@ -37,7 +37,7 @@ function stepFactory(dt){
   else if(c.t==='split'){if(c.it&&(c.it.p=Math.min(1,c.it.p+v))>=1)for(let n=1;n<=4;n++){const d=(c.o+n)%4;if(d!==(c.it.f+2)%4&&push(c.it.m,d)){c.o=d;c.it=null;break}}}
   else if(c.t==='in'){c.w=Math.max(0,c.w-dt);if(c.w<=0&&c.m&&S.stock[c.m]>(RES[c.m]||0)&&(A[c.m]??1)>0&&push(c.m,c.d)){S.stock[c.m]--;if(A[c.m]!=null)A[c.m]--;c.w=.3/(1+.5*(S.belt-1))}}
   else if(P.use){
-   if(c.w>0){c.w-=dt*PW.f*(rs('prec')?1.2:1)*(c.v>.6?Math.max(.1,1-(c.v-.6)*2.2):1);if(c.w<=0){c.w=0;c.o+=P.mul||1;qMix(S,P.out,P.mul||1,S.qm[P.out]||0);c.v=Math.min(1,c.v+(rs('care')?.0006:.0012))}}
+   if(c.w>0){c.w-=dt*PW.f*(rs('prec')?1.2:1)*(rs('zwil')?1.2:1)*(setOk('masch')?1.05:1)*(c.v>.6?Math.max(.1,1-(c.v-.6)*2.2):1);if(c.w<=0){c.w=0;c.o+=P.mul||1;qMix(S,P.out,P.mul||1,S.qm[P.out]||0);c.v=Math.min(1,c.v+(rs('voll')?0:rs('care')?.0006:.0012))}}
    if(c.w<=0&&c.o<3&&ordOn(c.t)&&!(S.eco&&ordOf(c.t)===-1&&S.stock[P.out]>=cap()/2)&&Object.keys(P.use).every(m=>(c.buf[m]||0)>=P.use[m])){for(const m in P.use)c.buf[m]-=P.use[m];if(S.ord[c.t]>0)S.ord[c.t]=Math.max(0,S.ord[c.t]-(P.mul||1));c.w=P.t*QT[S.qm[P.out]||0]}
    if(c.o>0&&push(P.out,c.d))c.o--}}}
 const F={tool:'belt',dir:0,sel:null,hover:null,z:1,px:0,py:0};

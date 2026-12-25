@@ -2,7 +2,7 @@
 
 Aufbauspiel im Browser über ein eigenes Bauunternehmen: 3D-Karte, 2D-Fabrik, Stadt in vier Regionen, Weltwunder und Weltaufträge. Auf Deutsch und Englisch.
 
-Version 1.9
+Version 2.0
 
 ## Starten
 
@@ -28,6 +28,7 @@ Dann `http://localhost:8000` aufrufen. Das Spiel braucht danach kein Internet me
 | `game.js`, `plus.js`, `more.js`, `extra.js`, `late.js` | Spiellogik |
 | `factory.js` | Fabrik |
 | `goals.js`, `puzzle.js`, `mini.js` | Etappen, Rätsel, Minispiele |
+| `insight.js` | Produktionskette, LKW-Auswertung, Sammelalbum, Gesamtfortschritt, späte Forschungen |
 | `world.js`, `nature.js` | 3D-Welt, Weltwunder und Tiere |
 | `ui.js`, `style.css` | Oberfläche |
 | `app/`, `sw.js`, `manifest.webmanifest` | Installation als App, Offline-Betrieb, Schrift und Three.js |

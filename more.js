@@ -37,7 +37,7 @@ function stepMore(dt){stepLate(dt);stepEt(dt);stepX(dt);
 const monthMore=()=>{monthX();const p=botPay();if(p&&!pay(p)){for(const k in BOT)S.bot[k]=0;emit('toast','Für den Bauleiter fehlt Geld. Er macht Pause.')}S.rep+=Object.values(S.map).filter(t=>t.k==='mon').length*2};
 // Vermächtnis: neue Firma mit dauerhaftem Vorteil
 const LEG={geld:{n:'Erbe',d:'250.000 € mehr Startgeld'},bau:{n:'Handwerk',d:'Baustellen 10 % schneller'},pay:{n:'Guter Name',d:'5 % mehr Geld je Auftrag'},min:{n:'Bergmannsglück',d:'Abbau 15 % schneller'}},legN=()=>Object.values(S.leg).reduce((a,b)=>a+b,0),canHeir=()=>S.built.includes('airport')&&S.mode!=='bau';
-function heirOf(k){const o=S,s=setMode(fresh(o.mode==='hart'?'hart':'frei'));s.leg={...o.leg,[k]:o.leg[k]+1};s.money+=250e3*s.leg.geld;s.ach=o.ach;s.name=o.name;s.color=o.color;s.logo=o.logo;s.paint=o.paint;s.tut=0;return s}
+function heirOf(k){const o=S,s=setMode(fresh(o.mode==='hart'?'hart':'frei'));s.leg={...o.leg,[k]:o.leg[k]+1};s.money+=250e3*s.leg.geld;s.ach=o.ach;s.alb=o.alb;s.name=o.name;s.color=o.color;s.logo=o.logo;s.paint=o.paint;s.tut=0;return s}
 Object.assign(ACT,{
  bus(x){const k=at2(x)[1];if(S.stage>=3&&k&&canPut(k,'bus')&&pay(TILE.bus.cost)){S.map[k]={k:'bus'};touch()}},
  mon(x){const k=at2(x)[1];if(S.stage>=3&&k&&canPut(k,'mon')&&pay(TILE.mon.cost)){S.map[k]={k:'mon'};touch()}},
