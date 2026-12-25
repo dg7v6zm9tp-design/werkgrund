@@ -280,7 +280,7 @@ const TUT=[
  {t:'Stell eine Maurerkolonne ein. Ohne sie baust du nur mit 0,35-fachem Tempo.',ok:()=>S.staff.m||S.built.length,go:['firm','team'],hi:'hire|m'},
  {t:'Nimm deinen ersten Bauauftrag an: die Hütte.',ok:()=>S.sites.some(Boolean)||S.built.length,go:['job','fix'],hi:'accept|hut'},
  {t:'LKW bringen das Material, dein Team baut. Übergib die Hütte, sobald sie fertig ist.',ok:()=>S.built.length,go:['job','site'],hi:'hand|0'},
- {t:'Eine Hütte bringt viel mehr als ihr Material. Für jeden LKW kannst du jetzt eine eigene Route planen, und unter „Alle Menüs“ findest du alles Weitere.',ok:()=>S.seen,go:['log','truck'],hi:'seen|'}];
+ {t:'Eine Hütte bringt viel mehr als ihr Material. Für jeden LKW kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist.',ok:()=>S.seen,go:['log','truck'],hi:'seen|'}];
 const tutStep=()=>S.tut?TUT.findIndex(s=>!s.ok()):-1;
 function goal(){
  const sg=storyGoal();if(sg)return sg;

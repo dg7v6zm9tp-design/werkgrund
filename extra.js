@@ -129,7 +129,7 @@ Object.assign(ACT,{
  hqBuy(k){const i=S.off.s.indexOf('');if(S.stage<2||hqHas(k)||!pay(HQI[k].cost))return;if(i<0){S.money+=HQI[k].cost;return emit('toast','Alle Plätze sind belegt. Räum zuerst etwas weg.')}S.off.s[i]=k},
  hqDel(i){const k=S.off.s[i];if(k){S.money+=HQI[k].cost*.5;S.off.s[i]=''}},hqMv(i){i=+i;const j=(i+1)%HQP.length,s=S.off.s;[s[i],s[j]]=[s[j],s[i]]},hqWall(i){S.off.w=+i}});
 Object.assign(ACH,{knob:['Knobler','Löse 10 Rätsel',()=>pzN()>=10],knob2:['Mastermind','Hol alle 60 Sterne in den Rätseln',()=>pzStars()>=60],nett:['Gute Seele','Erfülle 10 Wünsche',()=>S.cnt.wish>=10],deko:['Innenarchitektur','Richte ein Gebäude mit 90 Punkten ein',()=>innN(90)>0],edel:['Meisterklasse','Stelle drei Baustoffe in Spitzenqualität her',()=>qLvl(2)>=3],fern:['Weltenbummler','Verschicke 10.000 Einheiten zwischen Regionen',()=>S.cnt.far*Q>=10000],party:['Partystadt','Feiere 5 Feste',()=>S.cnt.fest>=5],buero:['Chefsache','Stelle acht Möbel in deine Zentrale',()=>hqN()>=8]});
-RS.lab={n:'Materiallabor',cost:1.5e6,m:2,st:3,d:'Schaltet Spitzenqualität für Baustoffe frei'};
+RS.lab={n:'Materiallabor',s:'Labor',need:'recy',cost:1.5e6,m:2,st:3,d:'Schaltet Spitzenqualität für Baustoffe frei'};
 WISH.top={n:'Beste Qualität',d:'8 % mehr, wenn das Material im Schnitt mindestens „Gut“ ist'};
 // Alte Etappen-Nummern in die neue Reihenfolge übertragen
 const etFix=(st,et)=>et>=[0,0,3,4,5,5][st]?ET[st].length:([0,0,[0,1,3],[0,1,3,4],[0,1,2,4,7],[0,1,3,4,7]][st]?.[et]??0);

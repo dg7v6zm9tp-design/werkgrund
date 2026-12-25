@@ -7,3 +7,5 @@
 - Karte nur im Reiter „Karte“. Alles muss auch ohne Karte über die Menüs erreichbar sein.
 - Kein Build-Schritt. Alle Skripte teilen sich einen Namensraum, neue Dateien gehören auch in die Liste in `sw.js`.
 - Texte zuerst auf Deutsch, jeder neue Text braucht eine Zeile in `lang.js`.
+- Übersichtlichkeit geht vor: Jeder Hauptpunkt zeigt zuerst Kacheln mit aktuellem Stand (`GROUP`, `STAT`, `IC` in `ui.js`), dann eine kurze Seite. Erklärungen bekommen `class="ex"` und erscheinen erst über „?“, Nebensächliches kommt in `fold()`, Gesperrtes in `soon()`.
+- Forschung ist ein Baum: neue Themen brauchen in `RS` einen Kurznamen `s` und den Vorgänger `need`, dazu einen Platz in `TREE` und ein Symbol in `RIC`.

@@ -2,7 +2,7 @@
 
 Aufbauspiel im Browser über ein eigenes Bauunternehmen: 3D-Karte, 2D-Fabrik, Stadt in vier Regionen, Weltwunder und Weltaufträge. Auf Deutsch und Englisch.
 
-Version 1.8
+Version 1.9
 
 ## Starten
 

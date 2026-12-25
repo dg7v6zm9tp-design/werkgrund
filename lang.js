@@ -2007,5 +2007,112 @@ Linie abgebaut|Line removed
 Diese Linie hast du selbst gebaut.|You built this line yourself.
 Entferne sie unter „Halle“.|Remove it under “Hall”.
 Die Halle ist voll.|The hall is full.
-Vergrößere sie oder bau eine Linie ab, die du nicht mehr brauchst.|Expand it or remove a line you no longer need.`);
+Vergrößere sie oder bau eine Linie ab, die du nicht mehr brauchst.|Expand it or remove a line you no longer need.
+Geräusche|Sounds
+Herstellen|Make
+Ab Stufe #|From level #
++# später|+# later
+Nach allen Etappen|After all milestones
+Erklärung|Explanation
+Alltag|Everyday
+Noch nicht gebaut|Not built yet
+@ kaufen|Buy @
+Hilfe|Help
+Fortschritt|Progress
+Heute # von #|Today # of #
++# im Monat|+# a month
+# Einwohner, # % zufrieden|# residents, # % happy
+Mehr|More
+Überblick|Overview
+Dein Ziel|Your goal
+Jetzt zu tun|To do now
+Nichts Dringendes, alles läuft.|Nothing urgent, everything is running.
+Für jeden @ kannst du jetzt eine eigene Route planen, und oben unter „Überblick“ siehst du danach immer, was zu tun ist.|You can now plan a route for every @, and “Overview” at the top always shows what to do next.
+Rohstoffe|Raw materials
+Baustoffe|Building materials
+Nur # m³|Only # m³
+Nur # t|Only # t
+Nur # Stück|Only # pcs
+Besser werden|Improve
+# von # erforscht|# of # researched
+Ausbauen und warten|Upgrade and maintain
+Jeder Zweig wächst aus dem davor.|Every branch grows from the one before it.
+Tippe auf eine Knospe, um sie anzusehen.|Tap a bud to look at it.
+Dein Labor arbeitet immer an einem Thema.|Your lab always works on one topic.
+Bereit|Ready
+Reifen|Tyres
+Fördertechnik|Mining tech
+Präzision|Precision
+Recycling|Recycling
+Auflieger|Trailers
+Solar und Wind|Solar and wind
+Antriebe|Drives
+Smarte Häuser|Smart homes
+Labor|Lab
+Erforschen #|Research #
+Löse diese Rätsel, dann kommen weitere dazu.|Solve these puzzles to unlock more.
+Große Mengen|Large amounts
+Keine Baustelle|No site
+# Platz frei|# spot free
+# Plätze frei|# spots free
+Alle Plätze belegt|All spots taken
+Gerade keine|None right now
+Besitz|Property
+Überschuss|Surplus
+Material ist da|Material is ready
+Einzelheiten|Details
+Es fehlt noch:|Still missing:
+Stufe #, Etappe # von #|Level #, milestone # of #
+# Personen|# people
+# von # Pokalen|# of # trophies
+Alle Etappen|All milestones
+Plätze, # von # belegt|Spots, # of # used
+Möbel kaufen|Buy furniture
+Hingehen|Go there
+Braucht zuerst: @|Needs first: @
+# offen|# open
+Eigener Strom reicht|Own power is enough
+# in Betrieb|# running
+# in Betrieb, # voll|# running, # full
+# von # laufen|# of # running
+# gespeichert|# saved
+@ #, # m³ pro Sekunde|Upgrade #, # m³ per second
+@ #, # t pro Sekunde|Upgrade #, # t per second
+@ #, # m³ pro Sekunde, Boden # %|Upgrade #, # m³ per second, soil # %
+@ #, # t pro Sekunde, Boden # %|Upgrade #, # t per second, soil # %
+Vorrat # von # m³|Stock # of # m³
+Vorrat # von # t|Stock # of # t
+Platz für # je Material|Room for # per material
+# im Einsatz, # warten|# in use, # waiting
+# laufen, # im Angebot|# running, # on offer
+Ladefläche und Farbe|Cargo bed and colour
+# in Arbeit|# in progress
+Fertig, bereit zur Übergabe|Finished, ready to hand over
+Baumängel gefunden|Defects found
+@ wird gebaut|Building: @
+Läuft gerade|In progress
+Das Labor ist gerade belegt|The lab is busy right now
+# unterwegs|# on the way
+Panorama-Seilbahn, Phase # von #|Panorama cable car, phase # of #
+Weltarena, Phase # von #|World arena, phase # of #
+#-Meter-Turm, Phase # von #|#-metre tower, phase # of #
+Gläserner Garten, Phase # von #|Glass garden, phase # of #
+Raumfahrtzentrum, Phase # von #|Space centre, phase # of #
+# Wunsch offen|# wish open
+# Wünsche offen|# wishes open
+Auto-Verkauf an|Auto-sell on
+Netzstrom # im Monat|Grid power # a month
+# Aufgabe an|# task on
+# Aufgaben an|# tasks on
+Phase # von #|Phase # of #
+@, noch #:#|@, #:# left
+Forschung, noch #:#|Research, #:# left
+Wartet auf @|Waiting for @
+Wartet auf @ + @|Waiting for @ + @
+Wartet auf @ + @ + @|Waiting for @ + @ + @
+@ gerade +# %|@ now +# %
+Altbauten zum Kauf, #|Old buildings for sale, #
+Für Bauherren gebaut, #|Built for clients, #
+Leitende Mitarbeiter, #|Lead staff, #
+#, # frei|#, # free`);
 NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
