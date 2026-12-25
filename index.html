@@ -2,9 +2,17 @@
 <html lang="de"><head><meta charset="utf-8">
 <title>Werkgrund Bauspiel</title>
 <meta name="claude:search" content="Werkgrund ist ein Aufbauspiel im Browser über ein eigenes Bauunternehmen, mit Tutorial, Kampagne, Szenarien und drei Spielständen. Man gründet eine Firma, setzt Straßen und Gebäude frei auf eine 3D-Karte, verarbeitet Rohstoffe in einer 2D-Fabrik und versorgt eine wachsende Stadt in vier Regionen, von der Hütte über den Flughafen bis zum Weltkonzern mit Raketenstart. Mit Landkauf, fünf Weltwundern, Weltaufträgen in zwölf Ländern, Bewohnern mit Geschichten, Tieren, Tagesaufgaben, Entscheidungen, Bauleiter, Entwurf, Einrichtung und Umbau eigener Gebäude, Qualitätsstufen, Fernhandel, Festen bei Nacht, begehbarer Firmenzentrale, 20 Fabrikrätseln, Minispielen, Börse, Bestenliste und Online-Speicher, auf Deutsch und Englisch. Auch: Tycoon, Factory Builder, Wirtschaftssimulation.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Baue dein eigenes Bauunternehmen auf, vom ersten Baumstamm bis zur eigenen Rakete.">
+<meta name="theme-color" content="#ffc91f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Werkgrund">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<link rel="icon" href="app/icon-192.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app/app.css">
 </head><body class="menu">
 <header>
   <div class="fig firm"><b id="firm">Werkgrund</b><span id="stageno">Rohstoffhändler</span></div>
@@ -33,7 +41,7 @@
 <section id="evt" role="dialog" aria-modal="true" aria-labelledby="evh" hidden></section>
 <nav id="tabs" aria-label="Hauptmenü"></nav>
 <section id="home"><div><h1>Werkgrund</h1><p>Das Spiel wird geladen …</p></div></section>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="app/three.min.js"></script>
 <script src="game.js"></script>
 <script src="factory.js"></script>
 <script src="plus.js"></script>
@@ -48,4 +56,5 @@
 <script src="nature.js"></script>
 <script src="world.js"></script>
 <script src="ui.js"></script>
+<script src="app/app.js"></script>
 </body></html>

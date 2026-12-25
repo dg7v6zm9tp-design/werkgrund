@@ -12,7 +12,14 @@ Es gibt keinen Build-Schritt. Im Ordner einen kleinen Webserver starten und die 
 python3 -m http.server 8000
 ```
 
-Dann `http://localhost:8000` aufrufen. Three.js wird aus dem Internet geladen. Bestenliste und Online-Speicher funktionieren nur auf claude.ai, Spielstände bleiben sonst im Browser.
+Dann `http://localhost:8000` aufrufen. Das Spiel braucht danach kein Internet mehr. Bestenliste und Online-Speicher funktionieren nur auf claude.ai, Spielstände bleiben sonst auf dem Gerät.
+
+## Als App aufs iPhone
+
+1. Repository öffentlich machen (Settings → General → Danger Zone).
+2. Unter Settings → Pages bei „Source“ die Einstellung „GitHub Actions“ wählen.
+3. Unter Actions den Ablauf „App bereitstellen“ einmal starten. Danach läuft er bei jeder neuen Version von selbst.
+4. Die Adresse in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wählen.
 
 ## Aufbau
 
@@ -23,6 +30,7 @@ Dann `http://localhost:8000` aufrufen. Three.js wird aus dem Internet geladen. B
 | `goals.js`, `puzzle.js`, `mini.js` | Etappen, Rätsel, Minispiele |
 | `world.js`, `nature.js` | 3D-Welt, Weltwunder und Tiere |
 | `ui.js`, `style.css` | Oberfläche |
+| `app/`, `sw.js`, `manifest.webmanifest` | Installation als App, Offline-Betrieb, Schrift und Three.js |
 | `lang.js`, `sound.js` | Übersetzung, Ton |
 
 Die Skripte teilen sich einen gemeinsamen Namensraum. Die Reihenfolge in `index.html` ist wichtig.
