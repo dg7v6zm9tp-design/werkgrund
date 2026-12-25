@@ -19,7 +19,7 @@ const evOpt=()=>S.ev.k?evO?.k===S.ev.k?evO.o:(evO={k:S.ev.k,o:EV[S.ev.k].o()}).o
 function evDo(i){const o=evOpt()[i];if(!o||o.c&&!pay(Math.round(o.c)))return false;const r=o.f();S.ev={k:'',t:700+R()*700,l:S.ev.k};evO=null;S.cnt.ev++;emit('toast',r||o.n+': '+o.s);return true}
 // Bauleiter: übernimmt Routine gegen Gehalt
 const BOT={hand:{n:'Fertige Bauten übergeben',d:'Baumängel lässt er vorher beheben'},acc:{n:'Feste Aufträge annehmen',d:'Etappenziele zuerst, sonst was sich lohnt. Nur wenn du das Material hast oder herstellst'},bid:{n:'Angebote abgeben',d:'Bietet auf jede offene Ausschreibung'},reno:{n:'Eigene Gebäude sanieren',d:'Sobald der Zustand unter 70 % fällt'}},botOn=()=>Object.keys(BOT).some(k=>S.bot[k]),botPay=()=>botOn()?[0,0,0,30e3,90e3,250e3,1e6][S.stage]:0;
-const makes=m=>S.stock[m]>0&&MAT[m].raw||Object.values(S.cells).some(c=>PARTS[c.t].out===m);
+const makes=m=>S.stock[m]>0&&MAT[m].raw||Object.values(S.cells).some(c=>PARTS[c.t].out===m&&ordOf(c.t)!==0);
 function bot(){if(S.stage<3||!botOn())return;
  if(S.bot.hand)S.sites.forEach((s,i)=>{if(!s||s.p<1||s.des)return;if(s.def&&S.money>defC(s))ACT.fixDef(i);if(!s.def)ACT.hand(i)});
  if(S.bot.bid&&S.deals.length<2)S.tend.forEach((t,i)=>{if(!t.bid)ACT.bid(i)});

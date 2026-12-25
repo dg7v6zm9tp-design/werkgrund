@@ -3,9 +3,9 @@ const hallW=l=>8+4*Math.max(1,l),hallH=l=>6+2*Math.max(1,l);let GW=12,GH=8;const
 const DX=[1,0,-1,0],DY=[0,1,0,-1];
 const PARTS={
  belt:{n:'Förderband',st:2,cost:1500},in:{n:'Lagerausgabe',st:2,cost:5000},out:{n:'Lagereingang',st:2,cost:5000},split:{n:'Verteiler',st:2,cost:8000},filt:{n:'Filter',st:3,cost:12000},tun:{n:'Tunnel',st:3,cost:10000},arm:{n:'Roboterarm',st:3,cost:40000,rs:'robo'},lift:{n:'Aufzug',st:3,cost:30000,rs:'robo'},
- saw:{n:'Sägewerk',st:2,cost:90000,kw:100,use:{wood:2},out:'plank',t:1.5,c:'#d08b3e'},kiln:{n:'Ziegelofen',st:2,cost:110000,kw:150,use:{clay:2},out:'brick',t:1.8,c:'#b5452d'},
- mixer:{n:'Betonmischer',st:3,cost:350000,kw:80,use:{stone:2,sand:1},out:'concrete',t:1.8,c:'#e39b1b'},recy:{n:'Recycler',st:3,cost:500000,kw:200,use:{rubble:2},out:'concrete',t:1.6,c:'#6f7d52',rs:'recy'},furnace:{n:'Schmelzofen',st:3,cost:1200000,kw:2000,use:{iron:2,coal:1},out:'steel',t:2,c:'#50555c'},
- press:{n:'Metallpresse',st:3,cost:600000,kw:800,use:{steel:1},out:'girder',t:2.4,c:'#2f6f8f'},glassf:{n:'Glasofen',st:4,cost:3000000,kw:1500,use:{sand:2,coal:1},out:'glass',t:2,c:'#2a8a8c'},
+ saw:{n:'Sägewerk',st:2,cost:50000,kw:100,use:{wood:2},out:'plank',t:1.5,c:'#d08b3e'},kiln:{n:'Ziegelofen',st:2,cost:60000,kw:150,use:{clay:2},out:'brick',t:1.8,c:'#b5452d'},
+ mixer:{n:'Betonmischer',st:3,cost:200000,kw:80,use:{stone:2,sand:1},out:'concrete',t:1.8,c:'#e39b1b'},recy:{n:'Recycler',st:3,cost:500000,kw:200,use:{rubble:2},out:'concrete',t:1.6,c:'#6f7d52',rs:'recy'},furnace:{n:'Schmelzofen',st:3,cost:700000,kw:2000,use:{iron:2,coal:1},out:'steel',t:2,c:'#50555c'},
+ press:{n:'Metallpresse',st:3,cost:350000,kw:800,use:{steel:1},out:'girder',t:2.4,c:'#2f6f8f'},glassf:{n:'Glasofen',st:4,cost:3000000,kw:1500,use:{sand:2,coal:1},out:'glass',t:2,c:'#2a8a8c'},
  cem:{n:'Zementwerk',st:4,cost:4000000,kw:1500,use:{stone:2,clay:1},out:'cement',t:1.6,c:'#8c8674'},fib:{n:'Fasermühle',st:4,cost:1800000,kw:300,use:{wood:1},out:'insul',t:1.8,c:'#a99a2c'},winm:{n:'Fensterbau',st:4,cost:1500000,kw:200,use:{glass:1,plank:1},out:'window',mul:4,t:3,c:'#3f7fa6'},
  cabm:{n:'Kabelwerk',st:5,cost:8000000,kw:600,use:{copper:2},out:'cable',t:1.5,c:'#b5541f'},pipem:{n:'Rohrwalzwerk',st:5,cost:6000000,kw:1200,use:{steel:1},out:'pipe',t:1.8,c:'#56636d'},block:{n:'Säule',st:9,cost:0,hid:1}};
 const newCell=(t,d)=>({t,d,m:t==='in'||t==='filt'?'wood':'',it:null,buf:{},w:0,o:0,v:0});
@@ -20,7 +20,13 @@ function give(x,y,m,f){ // f = Bewegungsrichtung des Teils
  if(c.t==='out'){if(c.m&&c.m!==m||S.stock[m]>=cap())return false;S.stock[m]++;return true}
  const u=PARTS[c.t].use;if(!u||!u[m]||(c.buf[m]||0)>=u[m]*2)return false;
  c.buf[m]=(c.buf[m]||0)+1;return true}
+// Wie viel Rohstoff die Lagerausgaben noch holen dürfen: nur so viel, wie die Aufträge brauchen
+function allow(){const A={},n={},C=Object.values(S.cells);let fix=0;for(const c of C)if(PARTS[c.t].use)n[c.t]=(n[c.t]||0)+1;
+ for(const t in n){const P=PARTS[t],o=ordOf(t),on=ordOn(t);for(const m in P.use){A[m]??=0;if(!on)continue;if(o<0)A[m]=Infinity;else{A[m]+=Math.ceil(o/(P.mul||1))*P.use[m]+(n[t]-1)*(P.use[m]-1);fix=1}}}
+ if(fix)for(const c of C){if(c.it&&A[c.it.m]!=null)A[c.it.m]--;for(const m in c.buf)if(A[m]!=null)A[m]-=c.buf[m]}
+ return A}
 function stepFactory(dt){
+ const A=PZ.on?{}:allow();
  const v=dt*4*(1+.5*(S.belt-1));
  for(const k in S.cells){const c=S.cells[k],i=k.indexOf(','),x=+k.slice(0,i),y=+k.slice(i+1),P=PARTS[c.t],push=(m,d)=>give(x+DX[d],y+DY[d],m,d);
   if(c.t==='belt'){if(c.it&&(c.it.p=Math.min(1,c.it.p+v))>=1&&push(c.it.m,c.d))c.it=null}
@@ -29,10 +35,10 @@ function stepFactory(dt){
   else if(c.t==='arm'){if(c.it&&(c.it.p=Math.min(1,c.it.p+v*.7))>=1&&give(x+2*DX[c.d],y+2*DY[c.d],c.it.m,c.d))c.it=null}
   else if(c.t==='lift'){if(c.it&&(c.it.p=Math.min(1,c.it.p+v*.5))>=1){if(c.it.x){if(push(c.it.m,c.d))c.it=null}else{const o=S.cells[x+','+(y>=100?y-100:y+100)];if(o&&o.t==='lift'&&!o.it){o.it={m:c.it.m,p:0,f:c.d,x:1};c.it=null}}}}
   else if(c.t==='split'){if(c.it&&(c.it.p=Math.min(1,c.it.p+v))>=1)for(let n=1;n<=4;n++){const d=(c.o+n)%4;if(d!==(c.it.f+2)%4&&push(c.it.m,d)){c.o=d;c.it=null;break}}}
-  else if(c.t==='in'){c.w=Math.max(0,c.w-dt);if(c.w<=0&&c.m&&S.stock[c.m]>(RES[c.m]||0)&&push(c.m,c.d)){S.stock[c.m]--;c.w=.3/(1+.5*(S.belt-1))}}
+  else if(c.t==='in'){c.w=Math.max(0,c.w-dt);if(c.w<=0&&c.m&&S.stock[c.m]>(RES[c.m]||0)&&(A[c.m]??1)>0&&push(c.m,c.d)){S.stock[c.m]--;if(A[c.m]!=null)A[c.m]--;c.w=.3/(1+.5*(S.belt-1))}}
   else if(P.use){
    if(c.w>0){c.w-=dt*PW.f*(rs('prec')?1.2:1)*(c.v>.6?Math.max(.1,1-(c.v-.6)*2.2):1);if(c.w<=0){c.w=0;c.o+=P.mul||1;qMix(S,P.out,P.mul||1,S.qm[P.out]||0);c.v=Math.min(1,c.v+(rs('care')?.0006:.0012))}}
-   if(c.w<=0&&c.o<3&&!(S.eco&&S.stock[P.out]>=cap()/2)&&Object.keys(P.use).every(m=>(c.buf[m]||0)>=P.use[m])){for(const m in P.use)c.buf[m]-=P.use[m];c.w=P.t*QT[S.qm[P.out]||0]}
+   if(c.w<=0&&c.o<3&&ordOn(c.t)&&!(S.eco&&ordOf(c.t)===-1&&S.stock[P.out]>=cap()/2)&&Object.keys(P.use).every(m=>(c.buf[m]||0)>=P.use[m])){for(const m in P.use)c.buf[m]-=P.use[m];if(S.ord[c.t]>0)S.ord[c.t]=Math.max(0,S.ord[c.t]-(P.mul||1));c.w=P.t*QT[S.qm[P.out]||0]}
    if(c.o>0&&push(P.out,c.d))c.o--}}}
 const F={tool:'belt',dir:0,sel:null,hover:null,z:1,px:0,py:0};
 F.fl=0;F.mark=null;F.plan=null;const ck=(x,y)=>x+','+(y+100*F.fl),floors=()=>rs('floor')?2:1;
@@ -47,10 +53,18 @@ const lineCost=t=>PARTS[t].cost+2*PARTS.in.cost+2*PARTS.belt.cost+PARTS.in.cost*
 function lineSpot(t){const two=Object.keys(PARTS[t].use).length>1;
  for(let x=0;x+5<=GW;x+=6)for(let y=0;y<GH;y++){let ok=!two||(y>0&&!at(x+2,y-1));for(let i=0;i<5;i++)if(at(x+i,y))ok=false;if(ok)return{x,y}}
  return null}
-function buildLine(t){const s=lineSpot(t);if(!partOk(t)||!S.hall)return;if(!s)return emit('toast','Kein Platz für eine ganze Linie. Entferne zuerst etwas.');
+function buildLine(t){const s=lineSpot(t);if(!partOk(t)||!S.hall)return;if(!s)return emit('toast','Die Halle ist voll. Vergrößere sie oder bau eine Linie ab, die du nicht mehr brauchst.');
  if(S.money<lineCost(t))return emit('toast','Dafür fehlt Geld: '+eur(lineCost(t)));
  const m=Object.keys(PARTS[t].use);['in','belt',t,'belt','out'].forEach((p,i)=>place(s.x+i,s.y,p,0));at(s.x,s.y).m=m[0];
  if(m[1]){place(s.x+2,s.y-1,'in',1);at(s.x+2,s.y-1).m=m[1]}}
+// fertige Linie wieder abbauen, die zuletzt aufgestellte zuerst; das Geld gibt es voll zurück
+ACT.unline=t=>{const fl=F.fl;F.fl=0;unline(t);F.fl=fl}; // Schlüssel enthalten das Stockwerk schon
+function unline(t){if(!Object.hasOwn(PARTS,t)||!PARTS[t].use)return;const is=(x,y,p)=>at(x,y)?.t===p,L=Object.keys(S.cells).filter(k=>S.cells[k].t===t).map(k=>k.split(',').map(Number)).reverse(),p=L.find(([x,y])=>['in','belt',t,'belt','out'].every((q,i)=>is(x-2+i,y,q)));
+ if(!p)return emit('toast','Diese Linie hast du selbst gebaut. Entferne sie unter „Halle“.');const[x,y]=p;for(let i=-2;i<3;i++)removeCell(ck(x+i,y));if(Object.keys(PARTS[t].use).length>1&&is(x,y-1,'in'))removeCell(ck(x,y-1));if(L.length<2)S.ord[t]=0;reserve();emit('toast','Linie abgebaut')}
+// Aufträge: x = Maschine|Teile, Teile −1 dauerhaft, −2 nach Bedarf, 0 anhalten; Mengen kommen zum laufenden Auftrag dazu
+const ordMax=t=>{const P=PARTS[t];return Math.max(0,Math.min(...Object.keys(P.use).map(m=>Math.floor(Math.max(0,S.stock[m]-(RES[m]||0))/P.use[m]))))}; // so oft reicht das Material im Lager
+ACT.ord=x=>{const[t,v]=x.split('|'),P=PARTS[t],n=Math.floor(+v);if(!P?.use||!Number.isFinite(n)||n<-2)return;S.ord[t]=n>0?Math.min(1e5,Math.max(0,S.ord[t]||0)+n*(P.mul||1)):n;reserve()};
+const LS=t=>{const o=ordOf(t),P=PARTS[t],m=Object.keys(P.use).find(m=>S.stock[m]-(RES[m]||0)<P.use[m]);return!o?'Steht still, wähle eine Menge':S.stock[P.out]>=cap()?'Lager ist voll':o===-1&&S.eco&&S.stock[P.out]>=cap()/2?'Pausiert, Lager halb voll':o===-2&&!ordOn(t)?'Bereit, gerade braucht niemand etwas':m?MAT[m].n+' fehlt im Lager':'Läuft'};
 // Zeichnen
 const fcv=document.getElementById('fab'),fx=fcv.getContext('2d');let FG={s:40,ox:0,oy:0};
 function drawFactory(now){

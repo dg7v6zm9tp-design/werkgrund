@@ -346,7 +346,6 @@ Bahn & @|Rail & harbour
 Bahn und @|Rail and harbour
 Bandtempo|Conveyor speed
 Bau deine Fabrikhalle.|Build your factory hall.
-Bau unter „Fabrik“ deine Fabrikhalle.|Build your factory hall under “Factory”.
 Verarbeitetes Material ist viel mehr wert als Rohstoffe.|Processed material is worth far more than raw materials.
 Bau im Zeitraffer|Build in time-lapse
 Bauaufträge gibt es ab Stufe #, @.|Building jobs start at level #, @.
@@ -1347,11 +1346,6 @@ Die Karte ist voll.|The map is full.
 Reiß ein eigenes Gebäude ab, kauf dafür notfalls eines, oder bau in einer anderen Region.|Demolish one of your buildings, buy one for that if needed, or build in another region.
 Tippe auf der Karte ein eigenes Gebäude an und wähle „Einrichten“.|Tap one of your buildings on the map and choose “Furnish”.
 Tippe auf der Karte ein eigenes Gebäude an und wähle „Umbauen“.|Tap one of your buildings on the map and choose an upgrade.
-Du findest die Wünsche unter „Karte“, „Leute“.|You will find the wishes under “Map”, “People”.
-Feste planst du unter „Karte“, „Feste“.|Plan festivals under “Map”, “Festivals”.
-Strahler schaltest du unter „Karte“, „Feste“ frei.|Unlock spotlights under “Map”, “Festivals”.
-Die Qualität stellst du unter „Fabrik“, „Qualität“ ein.|Set the quality under “Factory”, “Quality”.
-Die Rätsel stehen unter „Fabrik“, „Rätsel“.|You will find the puzzles under “Factory”, “Puzzles”.
 Neue Fahrzeuge gibt es unter „Logistik“, „LKW“.|New vehicles are under “Logistics”, “Trucks”.
 Waren verschickst du unter „Logistik“, „Fernhandel“.|Ship goods under “Logistics”, “Regional trade”.
 Möbel kaufst du unter „Firma“, „Zentrale“.|Buy furniture under “Company”, “Headquarters”.
@@ -1679,7 +1673,6 @@ Weltwunder baust du unter „Aufträge“, „Weltwunder“.|You build wonders u
 Ins Ausland geliefert|Delivered abroad
 Flugzeuge bringen dein Material von selbst zu laufenden Weltaufträgen.|Planes carry your material to running world contracts on their own.
 Geschichten mit gutem Ende|Stories with a happy ending
-Einige Bewohner unter „Karte“, „Leute“ haben eine Geschichte.|Some residents under “Map”, “People” have a story.
 Eröffnete Weltwunder|Wonders opened
 Länder mit eigenem Bauwerk|Countries with a building of yours
 Sterne bei Weltaufträgen|Stars from world contracts
@@ -1856,5 +1849,163 @@ Dein Flughafen ist eröffnet.|Your airport is open.
 Jetzt steht dir die Welt offen!|Now the world is open to you!
 Wirklich abbrechen?|Really cancel?
 Baue den Flughafen.|Build the airport.
-Danach kannst du zum Weltkonzern aufsteigen.|After that you can rise to global corporation.`);
+Danach kannst du zum Weltkonzern aufsteigen.|After that you can rise to global corporation.
+Alle Menüs|All menus
+Orte|Places
+Tippe auf der Karte etwas an oder spring von hier direkt hin.|Tap something on the map or jump straight to it from here.
+Produktion|Production
+Jede Abbaustelle fördert, bis ihr Vorrat voll ist. @ holen ihn ab. Ein @ fördert deutlich schneller.|Each extraction site works until its stock is full. &1 collect it. An upgrade works much faster.
+Rohstoffe und Baustoffe bringen wenig, erst als Gebäude sind sie viel wert.|Raw and building materials earn little, they only become valuable as buildings.
+Verkauf nur, was übrig ist.|Only sell what is left over.
+Außerdem fördert dich die Stadt mit #.|The town also supports you with #.
+Rohstoffe fördern|Extract raw materials
+Verarbeiten|Processing
+Bestand und Platz|Stock and space
+Kaufen und Routen planen|Buy and plan routes
+Überschuss zu Geld machen|Turn surplus into money
+Alles auf der Karte finden|Find everything on the map
+Gelände dazukaufen|Buy more land
+Selbst mithelfen|Lend a hand
+Nächste Stufe und Etappen|Next level and milestones
+Tagesaufgaben und Erfolge|Daily tasks and achievements
+Einnahmen und Kredit|Income and loan
+Was den Einwohnern fehlt|What residents are missing
+Zahlen und Diagramme|Figures and charts
+Speichern und Einstellungen|Saving and settings
+Zu den Weltwundern|Go to the wonders
+Route übernommen|Route copied
+Die Stadt fördert dich mit #|The town supports you with #
+Rohstoffe bringen nur wenig, richtig verdienst du später mit Gebäuden.|Raw materials earn very little, the real money comes later with buildings.
+Dann fördert dich die Stadt.|Then the town will support you.
+Hier wird aus Rohstoffen das Material für deine Gebäude.|This is where raw materials become the material for your buildings.
+Wähle mit dem Regler, wie viel @ zu Brettern wird.|Use the slider to choose how much @ becomes planks.
+Die @ braucht # m³ @.|The &1 needs # m³ of &2.
+Brenn aus @ # t @, so viele braucht die @.|Turn &1 into # t of &2, that is what the &3 needs.
+Eine @ bringt viel mehr als ihr Material.|A @ earns far more than its material.
+Für jeden @ kannst du jetzt eine eigene Route planen, und unter „Alle Menüs“ findest du alles Weitere.|You can now plan a route for every @, and you will find everything else under “All menus”.
+Stell zuerst eine Linie auf.|Set up a line first.
+Danach wählst du, wie viel sie verarbeitet.|Then choose how much it processes.
+Neue Linie aufstellen|Set up a new line
+@ aus @|@ from @
+Das Material allein brächte im Verkauf nur #|Selling the material alone would only bring #
+Öffnen|Open
+Baumaschinen|Construction machines
+Rohstoffe umwandeln, Menge wählen|Convert raw materials, choose the amount
+Fabrik selbst bauen|Build the factory yourself
+Teile der Halle speichern|Save parts of the hall
+Neue Technik|New technology
+Fabriken zum Knobeln|Factory brain-teasers
+Feste Lieferungen|Regular deliveries
+Was gerade gebaut wird|What is being built
+Bauen und verdienen|Build and earn
+Um Aufträge bieten|Bid for contracts
+Vermieten, sanieren, einrichten|Rent out, renovate, furnish
+Personal und Baumaschinen|Staff and construction machines
+Wünsche und Geschichten|Wishes and stories
+Feiern und Beleuchtung|Festivals and lighting
+Dein @|Your @
+Bessere Baustoffe|Better building materials
+Strom für die Fabrik|Power for the factory
+Große Mengen verkaufen|Sell large amounts
+Eigene Häuser planen|Design your own buildings
+Routine abgeben|Hand over routine work
+Zwischen Regionen handeln|Trade between regions
+Andere Gegenden|Other areas
+Töchter, Konkurrenz, Börse|Subsidiaries, rivals, stock market
+Riesige Bauwerke|Gigantic structures
+Aufträge in zwölf Ländern|Contracts in twelve countries
+Baustelle, # % gebaut|Site, # % built
+# % voll|# % full
+Du bestimmst, wie viel Rohstoff verarbeitet wird.|You decide how much raw material is processed.
+Was offene Baustellen schon brauchen, bleibt reserviert.|What open sites already need stays reserved.
+Bereit, gerade braucht niemand etwas|Ready, nobody needs anything right now
+# m³ @ im Lager|# m³ of @ in storage
+# t @ im Lager|# t of @ in storage
+# Stück @ im Lager|# pcs of @ in storage
+# m³ @ im Lager.|# m³ of @ in storage.
+# t @ im Lager.|# t of @ in storage.
+Fertig: # m³ @|Finished: # m³ of @
+Fertig: # t @|Finished: # t of @
+Fertig: # Stück @|Finished: # pcs of @
+Umwandeln|Convert
+Nach Bedarf|On demand
+Dauerhaft|Continuous
+Anhalten|Stop
+Stellt nur her, was Baustellen und Verträge brauchen.|Only makes what sites and contracts need.
+Zurzeit: # m³|Right now: # m³
+Zurzeit: # t|Right now: # t
+Zurzeit: # Stück|Right now: # pcs
+Dauerhafte Linien pausieren, wenn das Lager halb voll ist|Pause continuous lines when storage is half full
+Alles klar, Tutorial beenden|Got it, end tutorial
+Route planen|Plan route
+Alle @|All @
+Lädt bis # Einheiten.|Carries up to # units.
+Eigene Route|Own route
+Der @ beliefert zuerst die Baustellen und holt danach Rohstoffe, die im Lager knapp sind.|The @ supplies the sites first, then fetches raw materials that are low in storage.
+@ verkaufen #|Sell @ #
+Dieser @ bringt Material zu allen Baustellen, immer das, was dort am meisten fehlt.|This @ brings material to all sites, always what is needed most.
+Alle Baustellen|All sites
+Der @ fährt diese Liste der Reihe nach ab und beginnt dann von vorn.|The @ works through this list in order and then starts again.
+Geht eine Fahrt gerade nicht, nimmt er die nächste.|If a trip is not possible right now, it takes the next one.
+Fahrt #|Trip #
+Als Nächstes.|Up next.
+Hin und zurück etwa #:#|Round trip about #:#
+Hier gibt es gerade keine Baustelle|There is no site here right now
+Keine Straße zum Lager|No road to storage
+Von|From
+Nach|To
+Direkt verkaufen|Sell directly
+Material|Material
+Was gerade fehlt|Whatever is needed
+Nach oben|Move up
+Fahrt hinzufügen|Add trip
+Für alle gleichen @ übernehmen|Use for all @ of this kind
+Nur mit voller Ladung losfahren|Only leave with a full load
+Noch keine Fahrt geplant|No trip planned yet
+Steht still, wähle eine Menge|Idle, choose an amount
+Das Material im Lager reicht erst für # m³.|The material in storage is only enough for # m³.
+Das Material im Lager reicht erst für # t.|The material in storage is only enough for # t.
+Das Material im Lager reicht erst für # Stück.|The material in storage is only enough for # pcs.
+Der Rest folgt, sobald Nachschub da ist.|The rest follows as soon as more arrives.
+Es wird nichts umgewandelt.|Nothing is being converted.
+Es arbeiten # Maschinen daran.|# machines are working on it.
+@ fehlt im Lager|@ missing in storage
+@ fehlen im Lager|@ missing in storage
+Dazunehmen|Add
+Noch # m³ in Arbeit, dann steht die Linie still.|# m³ still to go, then the line stops.
+Noch # t in Arbeit, dann steht die Linie still.|# t still to go, then the line stops.
+Noch # Stück in Arbeit, dann steht die Linie still.|# pcs still to go, then the line stops.
+Lager ist voll|Storage is full
+Pausiert, Lager halb voll|Paused, storage half full
+Läuft|Running
+steht still, keine Menge gewählt|idle, no amount chosen
+Verarbeitet alles, was ins Lager kommt.|Processes everything that enters storage.
+Menge wählen|Choose amount
+Öffne unter „Aufträge“, „Gebäude“ ein eigenes Gebäude und wähle „Einrichten“.|Open one of your buildings under “Jobs”, “Buildings” and choose “Furnish”.
+Öffne unter „Aufträge“, „Gebäude“ ein eigenes Gebäude und baue es um.|Open one of your buildings under “Jobs”, “Buildings” and convert it.
+Du findest die Wünsche unter „Firma“, „Leute“.|You will find the wishes under “Company”, “People”.
+Die Qualität stellst du unter „Produktion“, „Qualität“ ein.|Set the quality under “Production”, “Quality”.
+Die Rätsel stehen unter „Produktion“, „Rätsel“.|You will find the puzzles under “Production”, “Puzzles”.
+Feste planst du unter „Firma“, „Feste“.|Plan festivals under “Company”, “Festivals”.
+Strahler schaltest du unter „Firma“, „Feste“ frei.|Unlock spotlights under “Company”, “Festivals”.
+Einige Bewohner unter „Firma“, „Leute“ haben eine Geschichte.|Some residents under “Company”, “People” have a story.
+Gebäude fertig|Building finished
+Belohnung abholen|Collect reward
+Labor ist frei|Lab is free
+Baubeginn möglich|Ready to build
+Auftrag fertig|Contract finished
+Wunsch erfüllt|Wish granted
+Verkaufe Material oder nimm unter „Firma“, „Finanzen“ einen Kredit auf.|Sell material or take out a loan under “Company”, “Finances”.
+Verkaufe Rohstoffe unter „Logistik“: # von # m³ oder Tonnen.|Sell raw materials under “Logistics”: # of # m³ or tonnes.
+Bau unter „Produktion“ deine Fabrikhalle.|Build your factory hall under “Production”.
+Reicht das Geld nicht, hilft ein Kredit unter „Firma“, „Finanzen“.|If you are short of money, take out a loan under “Company”, “Finances”.
+Stell unter „Produktion“, „Verarbeiten“ deine erste Linie auf.|Set up your first line under “Production”, “Processing”.
+Wähle unter „Produktion“, „Verarbeiten“ eine Menge.|Choose an amount under “Production”, “Processing”.
+Bau unter „Karte“, „Bauen“ zuerst eine Straße.|Build a road first under “Map”, “Build”.
+Linie abbauen|Remove line
+Linie abgebaut|Line removed
+Diese Linie hast du selbst gebaut.|You built this line yourself.
+Entferne sie unter „Halle“.|Remove it under “Hall”.
+Die Halle ist voll.|The hall is full.
+Vergrößere sie oder bau eine Linie ab, die du nicht mehr brauchst.|Expand it or remove a line you no longer need.`);
 NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');

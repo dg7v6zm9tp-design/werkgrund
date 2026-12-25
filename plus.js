@@ -6,7 +6,7 @@ const REG={
  coast:{n:'Küste',cost:20e6,st:4,d:'Viel Sand und Wind. Hier entstehen Windparks, der Hafen zahlt mehr.',f:{sand:1.6,clay:1.2,iron:.7},wind:1.4,ship:1.3},
  mount:{n:'Gebirge',cost:35e6,st:4,d:'Reiche Vorkommen an Stein, Erz und Kohle. Hier gibt es Tunnel und Staudämme.',f:{stone:1.6,iron:1.6,coal:1.5,copper:1.5,sand:.6}},
  metro:{n:'Großstadt',cost:80e6,st:5,d:'Bauherren zahlen 12 % mehr, Vorkommen sind mager.',f:{wood:.6,clay:.7,stone:.7,iron:.6,coal:.6,sand:.8,copper:.6},pay:1.12}};
-const RF=['qa','cit','pop','capL','hall','stock','auto','mines','trucks','sites','cells','plant','fr','tend','deals','map','land'];
+const RF=['qa','cit','pop','capL','hall','stock','auto','mines','trucks','sites','cells','plant','fr','tend','deals','map','land','ord'];
 const MODES={frei:{n:'Freies Spiel',d:'Baue in deinem Tempo bis zum Flughafen und darüber hinaus.'},kamp:{n:'Kampagne',d:'Acht Kapitel mit Figuren, Zielen und Belohnungen.'},hart:{n:'Schwer',d:'Höhere Löhne, knappere Aufträge und mehr Krisen.'},bau:{n:'Unbegrenztes Geld',d:'Alles ist freigeschaltet, nichts kostet Geld. Ohne Bestenliste.'},
  sanier:{n:'Szenario: Die Altstadt',d:'Kaufe und saniere sechs Altbauten in 18 Monaten.',sc:18},strom:{n:'Szenario: Sauberer Strom',d:'Erzeuge 20.000 kW ohne Kohle, in 24 Monaten.',sc:24},flut:{n:'Szenario: Nach der Flut',d:'Baue zwei Brücken und ein Krankenhaus in 20 Monaten.',sc:20}};
 const RS={
@@ -21,7 +21,7 @@ const SUBS={sped:{n:'Spedition',cost:4e6,inc:60e3,d:'LKW fahren je Stufe 5 % sch
 const CRI={stahl:{n:'Stahlknappheit',up:{steel:1.6,girder:1.55,iron:1.3},d:'Stahl und Träger sind sehr teuer'},zins:{n:'Zinsanstieg',d:'Kreditzinsen sind doppelt so hoch'},boom:{n:'Bauboom',d:'Neue Ausschreibungen bringen 12 % mehr'},flaute:{n:'Flaute',up:{plank:.8,brick:.8,concrete:.8},d:'Aufträge und Baustoffe bringen weniger'}};
 const NAMEN=['Aylin','Bernd','Carla','Deniz','Elif','Frank','Greta','Hassan','Ines','Jonas','Kemal','Lena','Marek','Nadja','Oskar','Paula','Rafael','Selma','Timo','Ute','Yusuf','Zoe'];
 const CHAP=[
- {n:'Ein leeres Gelände',w:'Jana Berg, Bauleiterin',t:'„Willkommen! Ich habe viele Firmen gründen sehen. Die besten fingen mit Holz an.“',g:'Verkaufe 1.000 m³ oder Tonnen Rohstoffe.',ok:()=>S.sold>=100,r:40e3},
+ {n:'Ein leeres Gelände',w:'Jana Berg, Bauleiterin',t:'„Willkommen! Ich habe viele Firmen gründen sehen. Die besten fingen mit Holz an.“',g:'Verkaufe 500 m³ oder Tonnen Rohstoffe.',ok:()=>S.sold>=50,r:40e3},
  {n:'Das erste Dach',w:'Jana Berg, Bauleiterin',t:'„Ein eigenes Sägewerk und eine Hütte. Danach nimmt dich die Stadt ernst.“',g:'Übergib oder vermiete dein erstes Gebäude.',ok:()=>S.built.length>0,r:80e3},
  {n:'Der Bürgermeister',w:'Olaf Steen, Bürgermeister',t:'„Uns fehlen Wohnungen. Bringen Sie Leben in den Ort, und ich vergesse das nicht.“',g:'Bring die Stadt auf 80 Einwohner.',ok:()=>S.pop>=80,r:250e3},
  {n:'Krall schläft nicht',w:'Viktor Krall, Konkurrent',t:'„Nett, Ihre kleine Firma. Bei Ausschreibungen haben Sie gegen mich keine Chance.“',g:'Werde Baukonzern, Stufe 4.',ok:()=>S.stage>=4,r:1e6},
@@ -98,7 +98,7 @@ const crewK=()=>{const l=S.ppl.filter(p=>p.k==='m');if(!l.length)return 1;return
 const value=()=>Math.max(0,(S.mode==='bau'?0:S.money)-S.loan+Object.values(S.map).reduce((a,b)=>a+(b.k==='b'&&b.own?valB(b):0),0)+Object.values(S.regs).reduce((a,r)=>a+(r?(r.rent||0)*20:0),0)+[0,.2,.5,3,15,80,400][S.stage]*1e6+Object.keys(SUBS).reduce((a,k)=>a+S.sub[k]*SUBS[k].cost*.8,0)+S.riv.reduce((a,r)=>a+(r.own?r.v:0),0)+Object.keys(S.ww.done).reduce((a,k)=>a+wwTot(k)*.8,0));
 const subInc=()=>Object.keys(SUBS).reduce((a,k)=>a+S.sub[k]*SUBS[k].inc,0)+S.riv.reduce((a,r)=>a+(r.own?r.v*.012:0),0);
 const lost=j=>{const l=S.riv.map((r,i)=>[r,i]).filter(([r])=>!r.own);if(!l.length)return'eine kleine Firma aus der Nachbarschaft';const[r,i]=pick(l);r.v+=JOBS[j].pay*.04;return RIV[i].n};
-function newOffer(){const ks=Object.keys(MAT).filter(m=>m!=='rubble'&&(MAT[m].raw?S.mines[m]:S.stage>=MAT[m].s&&Object.values(S.cells).some(c=>PARTS[c.t].out===m)));if(!ks.length||S.offer.length>=3)return;const m=pick(ks),n=Math.round((10+R()*20)*(S.stage-.5))*2;S.offer.push({m,n,p:Math.round(MAT[m].p*(1.08+R()*.17)*100)/100,mo:3+Math.floor(R()*4),left:420})}
+function newOffer(){const ks=Object.keys(MAT).filter(m=>m!=='rubble'&&(MAT[m].raw?S.mines[m]:S.stage>=MAT[m].s&&Object.values(S.cells).some(c=>PARTS[c.t].out===m)));if(!ks.length||S.offer.length>=3)return;const m=pick(ks),n=Math.round((10+R()*20)*(S.stage-.5))*2;S.offer.push({m,n,p:Math.round(MAT[m].p*(1.4+R()*.5)*100)/100,mo:3+Math.floor(R()*4),left:420})}
 function month(){
  S.hist.push({r:Math.round(S.inc),v:Math.round(value())});if(S.hist.length>60)S.hist.shift();S.inc=0;monthMore();
  S.con=S.con.filter(c=>{const g=c.n*Q*c.p;if(S.stock[c.m]>=c.n){S.stock[c.m]-=c.n;gain(g);S.sold+=c.n;S.cnt.con++;emit('toast','Liefervertrag erfüllt: '+eur(g))}else{S.money=Math.max(0,S.money-g*.3);S.rep=Math.max(0,S.rep-5);emit('toast',MAT[c.m].n+' fehlt für den Liefervertrag. Vertragsstrafe '+eur(g*.3))}return--c.mo>0});

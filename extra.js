@@ -21,7 +21,7 @@ function sendTo(m,n,a,b,s){const o=regO(a);if(!o||!regO(b)||a===b||!MAT[m]||S.tr
 function arrive(x){const o=regO(x.b);if(!o)return;S.cnt.far+=x.n;const room=x.s?0:Math.max(0,Math.min(x.n,100*o.capL-o.stock[x.m])),rest=x.n-room;if(room)stockIn(x.m,room,x.q,o);let g=0;if(rest){g=rest*farP(x.m,x.b,x.q);gain(g);S.sold+=rest;S.mk[x.m]=Math.max(.5,S.mk[x.m]*(1-.0002*Math.min(rest,300)))}
  emit('toast',`${MAT[x.m].n} in ${REG[x.b].n} angekommen${g?': '+eur(g):''}`)}
 // Minen in anderen Regionen füllen ihr Lager langsam weiter, bis es halb voll ist
-function remote(dt){for(const k in S.regs){const r=S.regs[k];if(!r?.trucks?.length)continue;for(const m in r.mines){const top=50*r.capL,n=Math.floor(PACE.mine*r.mines[m].l*(REG[k].f[m]||1)*.4*dt);if(r.stock[m]<top)r.stock[m]=Math.min(top,r.stock[m]+n)}}}
+function remote(dt){for(const k in S.regs){const r=S.regs[k];if(!r?.trucks?.length)continue;for(const m in r.mines){const top=50*r.capL,n=Math.floor(digs(r.mines[m].l)*(REG[k].f[m]||1)*.4*dt);if(r.stock[m]<top)r.stock[m]=Math.min(top,r.stock[m]+n)}}}
 // Inneneinrichtung: Raster 8 × 6, Tür unten in Spalte 4, Fenster oben
 const IW=8,IH=6,ITM={
  W:{n:'Wand',c:.15,fix:1},D:{n:'Tür',c:.25,fix:1},b:{n:'Bett',c:1,fl:'wc',u:'w'},k:{n:'Küche',c:1.6,fl:'t',u:'wb'},d:{n:'Bad',c:1.8,fl:'t',u:'wbl'},t:{n:'Tisch',c:.6,u:'wb'},s:{n:'Sofa',c:.9,fl:'wc',u:'wb'},v:{n:'Fernseher',c:.7,u:'w'},
@@ -133,3 +133,12 @@ RS.lab={n:'Materiallabor',cost:1.5e6,m:2,st:3,d:'Schaltet Spitzenqualität für 
 WISH.top={n:'Beste Qualität',d:'8 % mehr, wenn das Material im Schnitt mindestens „Gut“ ist'};
 // Alte Etappen-Nummern in die neue Reihenfolge übertragen
 const etFix=(st,et)=>et>=[0,0,3,4,5,5][st]?ET[st].length:([0,0,[0,1,3],[0,1,3,4],[0,1,2,4,7],[0,1,3,4,7]][st]?.[et]??0);
+// Routenplaner: jede Fahrt gehört genau einem LKW
+{const T=x=>{const[i,n,d]=String(x).split('|');return[S.trucks[i],+n,+d]},first=t=>vehOf(t).only||!Object.keys(S.mines).length?{f:'store',t:'site',m:'',n:1}:{f:Object.keys(S.mines)[0],t:'store',m:'',n:1};
+Object.assign(ACT,{
+ rtMode(x){const[i,k]=x.split('|'),t=S.trucks[i];if(!t||!['auto','site','route'].includes(k))return;t.task=k;t.rn=0;if(k==='route'&&!t.rt.length)t.rt=[first(t)]},
+ legAdd(i){const t=S.trucks[i];if(t&&t.rt.length<RTMAX){const M=Object.keys(S.mines).filter(k=>!t.rt.some(l=>l.f===k));t.rt.push(vehOf(t).only||!M.length||!t.rt.some(l=>l.f==='store')?{f:'store',t:'site',m:'',n:1}:{f:M[0],t:'store',m:'',n:1})}},
+ legDel(x){const[t,n]=T(x);if(t?.rt[n]){t.rt.splice(n,1);t.ri=t.rn=0}},
+ legUp(x){const[t,n]=T(x);if(t?.rt[n]&&n>0){t.rt.splice(n-1,0,...t.rt.splice(n,1));t.ri=t.rn=0}},
+ legN(x){const[t,n,d]=T(x),l=t?.rt[n];if(l){l.n=Math.max(1,Math.min(9,l.n+d));t.rn=0}},
+ rtCopy(i){const t=S.trucks[i];if(!t)return;S.trucks.forEach(o=>{if(o!==t&&o.v===t.v)Object.assign(o,{task:t.task,rt:t.rt.map(l=>({...l})),ri:0,rn:0,full:t.full})});emit('toast','Route übernommen')}})}
