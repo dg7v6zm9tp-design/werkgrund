@@ -1,0 +1,1860 @@
+// Sprache: Texte entstehen auf Deutsch und werden beim Anzeigen übersetzt.
+// Im Schlüssel steht # für eine Zahl und @ für einen bekannten Namen. $1 und &1 greifen gezielt auf Zahl und Name zu.
+let LANG='de',NRE=null,STAT=null;const TC=new Map(),MISS=new Set(),ENN={},EN={};
+function setLang(l){PREF.lang=LANG=l==='en'?'en':'de';LOC=LANG==='en'?'en-GB':'de-DE';TC.clear();document.documentElement.lang=LANG;
+ if(!STAT){STAT=[];for(const e of document.querySelectorAll('.fig:not(.firm) span,#cam button,#no3d,#hud,#hud button,#shot button,#mini>div>button,[aria-label]')){if(e.hasAttribute('aria-label'))STAT.push([e,'aria-label',e.getAttribute('aria-label')]);else if(!e.children.length)STAT.push([e,'',e.textContent])}}
+ for(const[e,a,t]of STAT)a?e.setAttribute(a,tr(t)):e.textContent=tr(t)}
+const NUM=/[−-]?\d(?:[\d.,]*\d)?(?: (?:Mio\.|Mrd\.))?(?: €)?/g;
+const numEN=n=>{const m=/^([−-]?)(.*?)( Mio\.| Mrd\.)?( €)?$/.exec(n);let v=m[2];if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,',');else v=v.replace(/,(\d{1,2})$/,'.$1');return m[1]+(m[4]?'€':'')+v+(m[3]===' Mio.'?'m':m[3]?'bn':'')};
+const fill=(p,ns,ts)=>{let i=0,j=0;return p.replace(/\$\d|&\d|[#@]/g,c=>c==='#'?ns[i++]??'':c==='@'?ts[j++]??'':c[0]==='$'?ns[c[1]-1]??'':ts[c[1]-1]??'')};
+function trOne(s){const ns=[];const k=s.replace(NUM,n=>{ns.push(numEN(n));return'#'});if(Object.hasOwn(EN,k))return fill(EN[k],ns,[]);
+ const ts=[],q=k.replace(NRE,n=>{ts.push(ENN[n]);return'@'});if(Object.hasOwn(EN,q))return fill(EN[q],ns,ts);return/\p{L}/u.test(q)?null:fill(q,ns,ts)}
+const upc=(s,r)=>/^\p{Lu}/u.test(s)?r.replace(/^\p{Ll}/u,c=>c.toUpperCase()):r;
+function part(s){const r=trOne(s);if(r!==null)return r;if(s.endsWith(':')){const e=part(s.slice(0,-1));return e===null?e:e+':'}for(const[re,d]of[[/(?<!Mio|Mrd)\. /,'. '],[': ',': '],[', ',', '],[' → ',' → '],[' + ',' + ']]){const a=s.split(re);if(a.length<2)continue;
+  const o=a.map((x,i)=>{let e=d==='. '&&i<a.length-1?part(x+'.')?.replace(/\.$/,'')??null:null;e??=part(x);return e===null?e:d==='. '?upc(x,e):e});if(!o.includes(null))return o.join(d)}return null}
+function tr(s){if(LANG==='de'||!s)return s;if(TC.has(s))return TC.get(s);const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2])return s;let r=part(m[2]);if(r===null){if(/\p{L}/u.test(m[2]))MISS.add(m[2]);r=m[2]}else r=upc(m[2],r);r=m[1]+r+m[3];if(TC.size>4000)TC.clear();TC.set(s,r);return r}
+function trTree(n){if(LANG==='de')return;for(const c of n.childNodes)if(c.nodeType===3)c.data=tr(c.data);else if(c.nodeType===1&&c.getAttribute('translate')!=='no'){for(const a of['aria-label','placeholder'])if(c.hasAttribute(a))c.setAttribute(a,tr(c.getAttribute(a)));trTree(c)}}
+const rd=(o,t)=>{for(const l of t.trim().split('\n')){const i=l.indexOf('|');o[l.slice(0,i)]=l.slice(i+1)}};
+rd(ENN,`Holz|wood
+Lehm|clay
+Stein|stone
+Sand|sand
+Kohle|coal
+Eisenerz|iron ore
+Kupferkonzentrat|copper concentrate
+Bretter|planks
+Ziegel|bricks
+Beton|concrete
+Stahl|steel
+Stahlträger|steel beams
+Glas|glass
+Zement|cement
+Dämmung|insulation
+Fenster|windows
+Bauschutt|rubble
+Rohre|pipes
+Kabel|cables
+Forst|forest
+Lehmgrube|clay pit
+Steinbruch|quarry
+Eisenmine|iron mine
+Kohlemine|coal mine
+Sandgrube|sand pit
+Kupfermine|copper mine
+Hütte|cabin
+Doppelgarage|double garage
+Wohnhaus|house
+Lagerhalle|warehouse
+Bürogebäude|office building
+Schule|school
+Hochhaus|tower
+Brücke|bridge
+Krankenhaus|hospital
+Stadion|stadium
+Bauernhof|farm
+Zoo|zoo
+Weltkonzern|Global corporation
+Flughafen|airport
+Freizeitpark|theme park
+Windpark|wind farm
+Feuerwache|fire station
+Museum|museum
+Fernsehturm|TV tower
+Haltestelle|bus stop
+Denkmal|monument
+Tunnel|tunnel
+Staudamm|dam
+Maurerkolonne|bricklaying crew
+Kranführer|crane operator
+Ingenieurteam|engineering team
+Bagger|excavator
+Betonpumpe|concrete pump
+Turmdrehkran|tower crane
+Solarfeld|solar field
+Windrad|wind turbine
+Kohlekraftwerk|coal plant
+Bahnhof|station
+Hafen|harbour
+Rohstoffhändler|raw materials dealer
+Handwerksbetrieb|trade business
+Bauunternehmen|construction company
+Baukonzern|construction group
+Infrastrukturkonzern|infrastructure group
+Förderband|conveyor
+Lagerausgabe|storage out
+Lagereingang|storage in
+Verteiler|splitter
+Filter|filter
+Roboterarm|robot arm
+Aufzug|lift
+Sägewerk|sawmill
+Ziegelofen|brick kiln
+Betonmischer|concrete mixer
+Recycler|recycler
+Schmelzofen|smelter
+Metallpresse|metal press
+Glasofen|glass furnace
+Zementwerk|cement works
+Fasermühle|fibre mill
+Fensterbau|window maker
+Kabelwerk|cable works
+Rohrwalzwerk|pipe mill
+Heimattal|Home Valley
+Küste|Coast
+Gebirge|Mountains
+Großstadt|Metropolis
+Bessere Reifen|better tyres
+Moderne Fördertechnik|modern mining
+Winterbau|winter building
+Präzisionsmaschinen|precision machines
+Baustoffrecycling|materials recycling
+Robotik|robotics
+Vorausschauende Wartung|predictive maintenance
+Leichtbau-Auflieger|lightweight trailers
+Neue Solar- und Windtechnik|new solar and wind technology
+Sparsame Antriebe|efficient drives
+Zweites Hallengeschoss|second factory floor
+Modulbau|modular building
+Grüner Beton|green concrete
+Digitale Angebotsplanung|digital bidding
+Smarte Gebäude|smart buildings
+Spedition|haulage firm
+Betonwerk|concrete plant
+Immobilienfirma|property company
+Stahlknappheit|steel shortage
+Zinsanstieg|interest rate rise
+Bauboom|building boom
+Flaute|slump
+Freies Spiel|Free play
+Kampagne|Campaign
+Schwer|Hard
+Unbegrenztes Geld|Unlimited money
+Szenario: Die Altstadt|Scenario: The Old Town
+Szenario: Sauberer Strom|Scenario: Clean Power
+Szenario: Nach der Flut|Scenario: After the Flood
+Kran|crane
+LKW|trucks
+Wohnungen|flats
+Büros|offices
+Läden|shops
+Satteldach|pitched roof
+Flachdach|flat roof
+Gründach|green roof
+Fundament|foundation
+Rohbau|shell
+Dach|roof
+Ausbau|interior
+Zug|train
+Schiff|ship
+Viktor Krall Bau|Viktor Krall Bau
+Pfeilerwerk|Pfeilerwerk
+Granitus|Granitus`);
+rd(EN,`# % mehr Geld je Auftrag, zufriedenere Einwohner|# % more money per job, happier residents
+Dauer # Monate|takes # months
+Dauer # Monat|takes # month
+# % mehr Miete|# % more rent
+# % mehr, wenn das @ mindestens den halben Bau begleitet|# % more if the @ works on at least half the build
+# % verkaufen|Sell # %
+# % verkauft, Kurs #|# % sold, share price #
+# % weniger Zeit, dafür # % statt # % Bonus|# % less time, but # % bonus instead of # %
+# % zurückkaufen|Buy back # %
+# Arbeitsplätze|# jobs
+# Schulplätze|# school places
+Freizeit für # Einwohner|leisure for # residents
+Versorgung für # Einwohner|care for # residents
+# Baumängel gefunden.|# defects found.
+Ein Baumangel gefunden.|One defect found.
+Bei Übergabe mit Mängeln gibt es weniger Geld und nur halben Ruf.|Handing over with defects means less money and only half the renown.
+# Einwohner|# residents
+# Konkurrenten|# competitors
+Entscheidung in #:#|decision in #:#
+endet in #:#|ends in #:#
+# Personen.|# people.
+Bedienen einen @ im Wechsel.|They take turns operating a @.
+Beschleunigt den Bau um #×.|Speeds up building by #×.
+Bis zu # % mehr Geld für den Auftrag.|Up to # % more money for the job.
+# im Monat|# a month
+# im Einsatz|# at work
+# Plätze|# places
+# Solarfelder|# solar fields
+# Windräder|# wind turbines
+# Kohlekraftwerke|# coal plants
+# Stück|# pieces
+# Stück @|# @
+je Stück #|# each
+# Wohnplätze|homes for #
+# h # min|# h # min
+# kW|# kW
+# s|# s
+# m³|# m³
+# t|# t
+# m³ @|# m³ @
+# t @|# t @
+# vorhanden|# built
+Verschleiß # %|wear # %
+pausiert, Lager halb voll|paused, storage half full
+wartet auf Material|waiting for material
+läuft|running
+kein Strom|no power
+# m³ im Monat für #|# m³ a month for #
+# t im Monat für #|# t a month for #
+# Stück im Monat für #|# pieces a month for #
+# % über Normalpreis|# % above normal price
+# Monate|# months
+# Monat|# month
+Noch #:#|#:# left
+noch # Monate|# months left
+noch # Monat|# month left
+noch # Monate. Im Lager|# months left. In storage
+Noch # Monate.|# months left.
+Noch # Monat.|# month left.
+Im Lager|In storage
+# m³ pro Sekunde auf normalem Boden|# m³ per second on normal ground
+# t pro Sekunde auf normalem Boden|# t per second on normal ground
+Marktpreis # je m³|market price # per m³
+Marktpreis # je t|market price # per t
+Marktpreis # je Stück|market price # each
+je m³ #|# per m³
+je t #|# per t
+# von #|# of #
+# von # Stück|# of # pieces
+# von # Stück @|# of # @
+# von # m³|# of # m³
+# von # m³ @|# of # m³ @
+# von # t|# of # t
+# von # t @|# of # t @
+# von # m³ warten auf Abholung|# of # m³ waiting for pickup
+# von # t warten auf Abholung|# of # t waiting for pickup
+Belohnung #|reward #
+# × # Felder|# × # tiles
+# Teile|# parts
+danach # × #|then # × #
+# → # Einheiten je Fahrt für alle @|# → # units per trip for all @
+noch #:# verfügbar|available for #:#
+@ #|@ #
+# m³ @ pro Sekunde|# m³ @ per second
+# t @ pro Sekunde|# t @ per second
+Boden # %|ground # %
+@ (# Stück)|@ (# pieces)
+@ (# m³)|@ (# m³)
+@ (# t)|@ (# t)
+@ ab Stufe #|@ from level #
+@ alle # s|@ every # s
+bis # Einheiten|up to # units
+# % über Marktpreis|# % above market price
+Nächste Ankunft in # s|next arrival in # s
+@ bringen das Material, dein Team baut.|@ bring the material, your team builds.
+Übergib die @, sobald sie fertig ist.|Hand over the @ as soon as it is finished.
+@ doppelt so schnell.|@ twice as fast.
+@ und @ #× so schnell.|@ and @ #× as fast.
+@ und @ doppelt so schnell, braucht @.|@ and @ twice as fast, needs a @.
+@ fahren # % schneller|@ drive # % faster
+@ fahren je Stufe # % schneller, dazu Fremdaufträge.|@ drive # % faster per level, plus outside jobs.
+Gewinn # im Monat je Stufe|profit # a month per level
+@ für die Fabrik|@ for the factory
+@ wird zu @|@ becomes @
+@ ist fertig.|@ is finished.
+Übergib oder vermiete das Gebäude unter „Aufträge“.|Hand over or rent out the building under “Jobs”.
+@ laden # % mehr|@ carry # % more
+@ statt @|@ instead of @
+# % höhere Auftragssumme|# % higher contract price
+@ und @ für die Fabrik|@ and @ for the factory
+@ und Träger sind sehr teuer|@ and beams are very expensive
+@ und Träger sind sehr teuer.|@ and beams are very expensive.
+Noch etwa # Monate|about # months left
+Noch etwa # Monat|about # month left
+Jan|Jan
+Feb|Feb
+März|Mar
+Apr|Apr
+Mai|May
+Juni|June
+Juli|July
+Aug|Aug
+Sep|Sep
+Okt|Oct
+Nov|Nov
+Dez|Dec
+Jahr #|year #
+# Uhr|#:00
+Regen|rain
+Schnee|snow
+Erfahrung # von #|experience # of #
+Laune # %|mood # %
+Stufe #|level #
+Stufe # von #|level # of #
+# h # min gespielt|# h # min played
+ohne Geldlimit|no money limit
+@.|@.
+Er wächst mit jeder Stufe.|It grows with every level.
+Aufträge und Baustoffe bringen weniger|Jobs and materials earn less
+Aufträge und Baustoffe bringen weniger.|Jobs and materials earn less.
+Kreditzinsen sind doppelt so hoch|Loan interest is twice as high
+Kreditzinsen sind doppelt so hoch.|Loan interest is twice as high.
+Neue Ausschreibungen bringen # % mehr|New tenders pay # % more
+Neue Ausschreibungen bringen # % mehr.|New tenders pay # % more.
+Ab # Einwohnern wichtig|matters from # residents
+Abbau|Mining
+Abbau # % schneller|mining # % faster
+Abholen|Collect
+Abreißen #|Demolish #
+Wirklich abreißen?|Really demolish?
+Wirklich löschen?|Really delete?
+Wirklich umziehen?|Really move?
+Acht Kapitel mit Figuren, Zielen und Belohnungen.|Eight chapters with characters, goals and rewards.
+Alles #|All #
+Alles ist freigeschaltet, nichts kostet Geld.|Everything is unlocked, nothing costs money.
+Ohne Bestenliste.|No leaderboard.
+Altbau|Old building
+Altbauten zum Kauf|Old buildings for sale
+Alter Charme|Old Charm
+Andere Regionen|other regions
+Angebote|Offers
+Angebote für #|Bids for #
+Annehmen|Accept
+Anpacken|Lend a hand
+Arbeit|Work
+Architekt|Architect
+Aufgabe des Tages|Task of the day
+Aufgabe für @ #|Task for truck #
+Aufgaben|Goals
+Aufnehmen #|Borrow #
+Aufsteigen für #|Level up for #
+Aufstieg|Level up
+Aufstieg möglich|Level up available
+Auftrag #|contract #
+Bonus noch #:#|bonus for #:#
+fertig gebaut|finished
+Überschuss #|surplus #
+Ruf +#|renown +#
+Auftrag abbrechen|Cancel job
+Auftrag suchen|Find a job
+Aufträge|Jobs
+Aus|Off
+Aus dem Netz|from the grid
+Ausbauen #|Upgrade #
+Auslastung # %, @-Tempo # %|usage # %, truck speed # %
+Ausschreibungen|Tenders
+Ausschreibungen gibt es ab Stufe #, @.|Tenders start at level #, @.
+Auswählen|Select
+Auto-Verkauf|Auto-sell
+Auto-Verkauf nur bei mindestens normalem Preis|Auto-sell only at normal price or better
+Automatik|Automatic
+Automatik beliefert zuerst die Baustellen und holt danach Rohstoffe, die im Lager knapp sind.|Automatic supplies the building sites first, then fetches raw materials that are low in storage.
+Automatisch|Automatic
+Bahn & @|Rail & harbour
+Bahn und @|Rail and harbour
+Bandtempo|Conveyor speed
+Bau deine Fabrikhalle.|Build your factory hall.
+Bau unter „Fabrik“ deine Fabrikhalle.|Build your factory hall under “Factory”.
+Verarbeitetes Material ist viel mehr wert als Rohstoffe.|Processed material is worth far more than raw materials.
+Bau im Zeitraffer|Build in time-lapse
+Bauaufträge gibt es ab Stufe #, @.|Building jobs start at level #, @.
+Baubeginn|Start of work
+Baue # Gebäude|Build # buildings
+Baue # Gebäude fertig|Finish # buildings
+Baue dein erstes Gebäude|Build your first building
+Baue den @|Build the @
+Baue den @.|Build the @.
+Baue ein @.|Build a @.
+Baue eine @.|Build a @.
+Baue einen eigenen Entwurf|Build your own design
+Baue in deinem Tempo bis zum @ und darüber hinaus.|Build at your own pace up to the @ and beyond.
+Baue zwei Brücken und ein @ in # Monaten.|Build two bridges and a @ in # months.
+Bauen|Build
+Bauen #|Build #
+Bauherren zahlen # % mehr, Vorkommen sind mager.|Clients pay # % more, deposits are poor.
+Baukosten ohne Material|Building cost without material
+Baumaschinen gibt es ab Stufe #, @.|Construction machines start at level #, @.
+Bauplan #|Blueprint #
+Baupläne|Blueprints
+Baustellen|Building sites
+Baustellen # % schneller|building sites # % faster
+Baut die nächsten # Felder nach einem festen Muster|Builds the next # tiles in a fixed pattern
+Bautempo #× mit #× @|Building speed #× with #× @
+Bautempo #×|Building speed #×
+Behalten für #|Keep for #
+Du zahlst die Abschläge zurück und bekommst # Miete im Monat.|You pay back the instalments and receive # rent a month.
+Behalten|Keep
+Beim Abriss entsteht @, den der @ zu @ macht.|Demolition leaves rubble, which the recycler turns into concrete.
+Beliebt|Popular
+Belohnung # und Ruf +#|Reward # and renown +#
+Bereich markieren|Mark area
+Bereich speichern|Save area
+Besitze #|Own #
+Besitze # Mietobjekte|Own # rental buildings
+Besonders schnell|extra fast
+Bessere Chancen bei Ausschreibungen|better chances in tenders
+Bestand|In stock
+Bestes Minispiel|Best mini-game
+Betrieb|Company
+Bewegt Teile weiter|Moves parts along
+Bieten|Bid
+Bis # kW|up to # kW
+je nach Wind.|depending on wind.
+nur bei Tag|daytime only
+wenig bei Regen.|little in rain.
+Höchstens #|at most #
+verbrennt bis zu # t @ pro Minute.|burns up to # t @ per minute.
+Bis Stufe # ist der Strom für deine Fabrik kostenlos.|Up to level # power for your factory is free.
+Ab Stufe # bezahlst du Netzstrom oder erzeugst ihn selbst.|From level # you pay for grid power or make your own.
+Bis zum nächsten Quartal # Monate.|# months to the next quarter.
+Bis zum nächsten Quartal # Monat.|# month to the next quarter.
+Die Aktionäre erwarten # % Wachstum im Quartal|Shareholders expect # % growth per quarter
+Bisher|So far
+Blau|Blue
+Boden|ground
+Braucht @|Needs @
+Bring die Stadt auf # Einwohner.|Grow the town to # residents.
+Bringt Teile zum @ an gleicher Stelle im anderen Geschoss|Takes parts to the @ in the same spot on the other floor
+Bringt bis zu # % Baufortschritt auf einer Baustelle, wenn Material da ist.|Adds up to # % progress on a building site if material is there.
+Börse|Stock market
+Börsenglocke|Opening Bell
+Chance etwa # %|chance about # %
+Code hier einfügen|Paste code here
+Code kopieren|Copy code
+Code laden|Load code
+Das @ braucht einen Platz.|The @ needs a place.
+Bau dein Lager.|Build your storage.
+Das Team verteilt sich selbst auf die Baustellen.|The team spreads itself across the sites.
+Das braucht die Stadt|What the town needs
+Das günstigste Angebot gewinnt.|The cheapest bid wins.
+Dein Ruf verbessert die Chance.|Your renown improves your chance.
+Unter Kosten kannst du nicht bieten.|You cannot bid below cost.
+Dein Angebot ist abgegeben.|Your bid is in.
+Dein Labor ist frei.|Your lab is free.
+Es arbeitet immer an einem Thema.|It works on one topic at a time.
+Der @ fährt von selbst los.|The truck sets off by itself.
+Mit #×, #× oder #× oben spulst du die Zeit vor.|Use #×, #× or #× at the top to speed up time.
+Der Börsengang ist ab Stufe # möglich.|You can go public from level #.
+Der Markt ist ruhig.|The market is calm.
+Der Platzhirsch.|The top dog.
+Wert #|value #
+Der Überschuss ist die Auftragssumme abzüglich Planung und Subunternehmern.|The surplus is the contract price minus planning and subcontractors.
+Dein Material kommt aus dem Lager.|Your material comes from storage.
+Deutsch|Deutsch
+Die Fabrikhalle gibt es ab Stufe #, @.|The factory hall starts at level #, @.
+Die Preise schwanken laufend.|Prices change all the time.
+Große Mengen drücken den Preis.|Large amounts push the price down.
+Mit Auto-Verkauf bleibt das Lager halb voll.|Auto-sell keeps storage half full.
+Die Zeit ist abgelaufen.|Time is up.
+Du kannst weiterspielen oder neu beginnen.|You can keep playing or start again.
+Dieses Material läuft geradeaus, alles andere zur Seite|This material goes straight on, everything else to the side
+Doppelte Hallenfläche|twice the factory floor space
+Drehen|Rotate
+Du bezahlst den Bau selbst, dafür gehört dir das Gebäude, und du kassierst die Miete.|You pay for the build yourself, but you own the building and collect the rent.
+Du bist hier|You are here
+Du brauchst gerade keinen Strom aus dem Netz.|You need no grid power right now.
+Du hast die höchste Stufe erreicht.|You have reached the highest level.
+Du lieferst jeden Monat eine feste Menge zu einem festen Preis über dem Markt.|You deliver a fixed amount every month at a fixed price above market.
+Fehlt sie am Monatsende, zahlst du # % Strafe.|If it is missing at the end of the month, you pay a # % penalty.
+Du startest mit wenig Geld und viel freiem Gelände.|You start with little money and plenty of open land.
+Du teilst das Team unter „Aufträge“ selbst ein.|You assign the team yourself under “Jobs”.
+Du verkaufst Anteile und bekommst sofort viel Geld.|You sell shares and get a lot of money at once.
+Dafür erwarten die Aktionäre jedes Quartal # % Wachstum und Dividende|In return, shareholders expect # % growth and a dividend every quarter
+Du vermietest noch nichts.|You are not renting anything out yet.
+Behalte fertige Bauten oder kaufe einen Altbau.|Keep finished buildings or buy an old one.
+Dunkler Streifen|Dark stripe
+Eigene Entwürfe gibt es ab Stufe #, @.|Your own designs start at level #, @.
+Eigenes @|Own @
+Eigenes Bürohaus|Own office block
+Eigenes Gebäude|Own building
+Eigenes Geschäftshaus|Own shop building
+Ein Tag und eine Nacht im Spiel stehen für einen Monat.|One day and night in the game stand for one month.
+Ein alter Bau in schlechtem Zustand.|An old building in poor condition.
+Nach der Sanierung ist er viel mehr wert.|After renovation it is worth far more.
+Eine Eilfahrt gegen Bezahlung.|A paid express run.
+Eine fertige Linie holt Material aus dem Lager, verarbeitet es und bringt es zurück.|A ready-made line takes material from storage, processes it and brings it back.
+Baustoffe für offene Baustellen bleiben reserviert.|Materials for open sites stay reserved.
+Einnahmen|Income
+Einnahmen je Monat|Income per month
+Einsetzen #|Place #
+Einstellungen|Settings
+Einsätze beim Anpacken|Times you lent a hand
+Einteilung|Assignment
+Energie|Power
+Energiepark|Energy park
+Energiepark ab Stufe #|Energy park from level #
+English|English
+Entfernen|Remove
+Entlastet den Verkehr|eases traffic
+Entwerfen|Design
+Entwickelt sich gerade zu # %.|Heading towards # %.
+Zufriedene Einwohner zahlen mehr Miete|Happy residents pay more rent
+#×|#×
+Erdgeschoss|Ground floor
+Obergeschoss|Upper floor
+Erfolg|Achievement
+Erste Million|First Million
+Ganz oben|At the Top
+Kleinstadt|Small Town
+Richtfest|Topping Out
+Serienbau|Mass Production
+Startbahn frei|Cleared for Take-off
+Vermieter|Landlord
+Übernahme|Takeover
+Erster Euro|First Euro
+Expansion|Expansion
+Genie|Genius
+Milliardär|Billionaire
+Ruhige Hand|Steady Hand
+Stadtbauer|City Builder
+Tüftler|Tinkerer
+Erfolge|Achievements
+Erforsche # Technologien|Research # technologies
+Erforsche alles|Research everything
+Erforscht|Researched
+Ergebnis|Result
+Erkunde dein Viertel zu Fuß|Explore your district on foot
+Erreiche Stufe #|Reach level #
+Erster @|first @
+Erzeuge # kW ohne @, in # Monaten.|Produce # kW without coal within # months.
+Eröffne eine zweite Region|Open a second region
+Eröffnen #|Open #
+Fabrik|Factory
+Fabrik braucht # % weniger Strom|factory uses # % less power
+Fabrikhalle|Factory hall
+Fabrikmaschinen # % schneller|factory machines # % faster
+Farbe|Colour
+Fassade|Facade
+Fertig|Done
+Fertig in #:#|Done in #:#
+Feste Aufträge|Fixed jobs
+Finanzen|Finances
+Firma|Company
+Firma gründen|Found a company
+Firmenname|Company name
+Firmensitz|Head office
+Firmenwert|Company value
+Firmenwert #|Company value #
+Forschung|Research
+Forschung gibt es ab Stufe #, @.|Research starts at level #, @.
+Fotomodus|Photo mode
+Freizeit|Leisure
+Fördert auf einen Schlag viel Rohstoff in einer deiner Abbaustellen.|Digs up a lot of raw material at once in one of your mines.
+Führt unter bis zu vier Feldern hindurch zum nächsten @ in gleicher Richtung|Runs under up to four tiles to the next tunnel in the same direction
+Für @ brauchst du @.|For @ you need @.
+Kauf die @.|Buy the @.
+Gebaute Gebäude|Buildings finished
+Gebrauchter Kipper|Used tipper
+# von # im Fuhrpark|# of # in your fleet
+Gebäude|Buildings
+Gebühren und Zulassungen|Fees and permits
+Geh an die Börse|Go public
+Gehört dir|Yours
+Gehört dir und ist vermietet.|Yours and rented out.
+Gehört dem Bauherrn.|Belongs to the client.
+Gelb|Yellow
+Geld, Gebäude, Betrieb und Beteiligungen minus Schulden|Money, buildings, operations and holdings minus debt
+Gerade keine Baustelle.|No building site right now.
+Gerade keine offen.|None open right now.
+Neue kommen laufend.|New ones arrive all the time.
+Gerade keine.|None right now.
+Neue Angebote kommen laufend.|New offers arrive all the time.
+Geschafft|Done
+Gespeichert in diesem Browser auf Platz #, alle fünf Sekunden.|Saved in this browser in slot #, every five seconds.
+Löschst du die Browserdaten, ist der Stand weg.|If you clear your browser data, the save is gone.
+Mit dem Code sicherst du ihn.|The code lets you back it up.
+Gesperrt|Locked
+Gespielt|Played
+Graben|Dig
+Grafik|Graphics
+Grafikstufe|Graphics level
+Greift Teile von hinten und legt sie zwei Felder weiter ab|Grabs parts from behind and puts them down two tiles ahead
+Großzügig|Generous
+Großzügige Löhne kosten # % mehr und halten die Laune hoch.|Generous wages cost # % more and keep spirits high.
+Bei schlechter Laune kündigen Leute.|Unhappy people quit.
+Grundstück wählen|Choose a plot
+Größere Ladefläche|Bigger truck bed
+Grün|Green
+Gründen #|Found #
+Gut gemacht! Unter „Bauen“ legst du Straßen und Parks an, unter „Stadt“ siehst du, was den Einwohnern fehlt.|Well done! Under “Build” you lay roads and parks, under “Town” you see what residents need.
+Halle|Hall
+Halle betreten|Enter hall
+Heller Streifen|Light stripe
+Hier beginnt deine Firma.|Your company starts here.
+Hier bauen|Build here
+Hier erscheint der Code|The code appears here
+Hilf selbst mit.|Lend a hand yourself.
+Je besser du bist, desto größer der Bonus.|The better you are, the bigger the bonus.
+Nächster Einsatz in # s.|Next go in # s.
+Hoch|High
+Holt dieses Material aus dem Lager|Takes this material from storage
+Höhere Löhne, knappere Aufträge und mehr Krisen.|Higher wages, tighter jobs and more crises.
+Jana Berg, Bauleiterin|Jana Berg, site manager
+Je Stufe # % mehr Miete.|# % more rent per level.
+Jede Region hat eigenes Gelände, Lager, Fabrik und Aufträge.|Every region has its own land, storage, factory and jobs.
+Während du weg bist, ruhen die Baustellen dort, und du bekommst # % der Miete.|While you are away its sites pause and you receive # % of the rent.
+Jetzt fehlt ein @, der das @ vom @ ins Lager fährt.|Now you need a truck to take the wood from the forest to storage.
+Jetzt warten #|Service now #
+Kapitel # geschafft.|Chapter # complete.
+Hol dir die Belohnung unter „Firma“, „Aufgaben“.|Collect your reward under “Company”, “Goals”.
+Kapitel # von #|Chapter # of #
+Kapitel #|Chapter #
+Das Angebot|The Offer
+Das erste @|The First Roof
+Der Bürgermeister|The Mayor
+Ein leeres Gelände|An Empty Field
+Hoch hinaus|Reaching High
+Klassenzimmer|Classrooms
+Krall schläft nicht|Krall Never Sleeps
+Tor zur Welt|Gateway to the World
+Karte|Map
+Kauf zuerst @, Lager und einen @.|First buy a forest, storage and a truck.
+Danach ist alles Weitere frei.|After that everything else is open.
+Kauf zuerst den @.|First buy the forest.
+Er liefert @, deinen ersten Rohstoff.|It gives you wood, your first raw material.
+Kaufe einen Konkurrenten|Buy a competitor
+Kaufe und saniere sechs Altbauten in # Monaten.|Buy and renovate six old buildings in # months.
+Kaufen #|Buy #
+Kaufpreis #|Price #
+Kein Platz frei|No space free
+Keine Baustelle frei|No site free
+Konkurrenten|Competitors
+Konzern|Group
+Kraftwerke|Power plants
+Kredit|Loan
+Kreditzinsen|loan interest
+Lackierung|Paint
+Laden|Load
+Lager|Storage
+Lass die Last los, wenn sie über dem Ziel schwebt.|Let go of the load when it hangs over the target.
+Laufend|Active
+Laufend im Monat|Running costs per month
+Leer|Empty
+Leitende Mitarbeiter|Key staff
+Liefert je Stufe # m³ @ im Monat ins Lager.|Delivers # m³ @ a month to storage per level.
+Lieferverträge gibt es ab Stufe #, @.|Supply contracts start at level #, @.
+Linien|Lines
+Linien pausieren, wenn das Lager halb voll ist|Pause lines when storage is half full
+Links|Left
+Rechts|Right
+Logistik|Logistics
+Logo|Logo
+Logo berg|Mountain logo
+Logo blitz|Lightning logo
+Logo haus|House logo
+Logo kran|Crane logo
+Logo stein|Brick logo
+Logo turm|Tower logo
+Los|Go
+Loslassen|Let go
+Loslaufen|Start walking
+Lärm|Noise
+Löhne|wages
+Löhne zurzeit|Wages at the moment
+# im Monat.|# a month.
+Löschen|Delete
+Marktlage|Market
+Maschinen|Machines
+Maschinen jeden Monat automatisch warten|Service machines automatically every month
+Maschinen verschleißen halb so schnell|machines wear half as fast
+Material wählen|Choose material
+Medizin|Health
+Meister|Master
+Miete|rent
+Miete # im Monat|rent # a month
+Zustand # %|condition # %
+Miete im Monat|Rent per month
+Mieteinnahmen|Rental income
+Minen und Fabrik stören die Einwohner|Mines and factory disturb residents
+Mit @|With @
+Mittel|Medium
+Monat|month
+Musik|Music
+Nach jeder Bauphase kommt eine Abschlagszahlung, davon gehen Planung und Subunternehmer ab.|After each building phase you receive an instalment, minus planning and subcontractors.
+# % gibt es bei der Übergabe.|# % is paid at handover.
+Nach zwei Monaten Spielzeit siehst du hier deine Entwicklung.|After two months of play you will see your progress here.
+Nachbessern #|Fix #
+Netzstrom|grid power
+Neues Spiel|New game
+Niedrig|Low
+Niedrig läuft auch auf älteren Handys|Low also runs on older phones
+Nimm deinen ersten Bauauftrag an|Take your first building job
+die @.|the @.
+Nimmt alles ins Lager auf|Takes everything into storage
+Noch keine Baupläne gespeichert.|No blueprints saved yet.
+Noch nicht an der Börse|Not public yet
+Noch nicht gebaut.|Not built yet.
+Hier entstehen @, @ und alles Weitere.|This is where @, @ and everything else are made.
+Ohne Lager können @ nichts abladen.|Without storage, trucks cannot unload.
+Normal|Normal
+Nur @|Only @
+Nur Baustellen|Sites only
+Nutzung|Use
+Nächste Stufe|Next level
+Sie bringt @, @, @, @, @, @, den @ und eine dritte Baustelle.|It brings @, @, @, @, @, @, the @ and a third site.
+Sie bringt Eisen, @, @, @, @, eigene Energie, den @ und eine zweite Baustelle.|It brings iron, @, @, @, @, your own power, the @ and a second site.
+Sie bringt Kupfer, @, @, zwei weitere Baustellen und Großprojekte bis zum @.|It brings copper, @, @, two more sites and major projects up to the @.
+Sie bringt die Fabrikhalle, @, @, Personal und die erste Baustelle.|It brings the factory hall, @, @, staff and the first site.
+Offen|Open
+Ohne Streifen|No stripe
+Olaf Steen, Bürgermeister|Olaf Steen, mayor
+Viktor Krall, Konkurrent|Viktor Krall, competitor
+Online|Online
+Online sichern geht nur, wenn du das Spiel angemeldet auf claude.ai öffnest.|Online saving only works when you open the game signed in on claude.ai.
+Orange|Orange
+Panne, noch # s.|Breakdown, # s left.
+Panne|Breakdown
+Wartet am Lager|Waiting at storage
+Park|Park
+Park entfernen|Remove park
+Parks|Parks
+Parks machen die Einwohner zufriedener.|Parks make residents happier.
+Personal gibt es ab Stufe #, @.|Staff start at level #, @.
+Platz #|Slot #
+Platz für #|Room for #
+Platz für # Einheiten je Material|Room for # units per material
+danach #|then #
+Rahmen in dieser Stufe #|Limit at this level #
+# % Zinsen im Jahr|# % interest a year
+Regen und Winter bremsen den Bau nicht mehr|rain and winter no longer slow building
+Regionen|Regions
+Reiche Vorkommen an @, Erz und @.|Rich deposits of @, ore and @.
+Hier gibt es @ und Staudämme.|Tunnels and dams are built here.
+Rot|Red
+Ruf|Renown
+Kasse|Cash
+Rundgang|Walking tour
+Sammle # Ruf|Earn # renown
+Saniere einen Altbau|Renovate an old building
+Sanieren #|Renovate #
+Sanierte Altbauten|Old buildings renovated
+Schaffe # Einsätze unter „Anpacken“|Finish # tasks under “Lend a hand”
+Schaffe ein Minispiel mit # %|Finish a mini-game with # %
+Schneller #|Faster #
+Schulden|debt
+Schulen #|Train #
+Selbst einteilen|Assign myself
+Sie verkaufen große Mengen in andere Regionen zu besseren Preisen.|They sell large amounts to other regions at better prices.
+Ein Viertel des Lagers bleibt immer liegen.|A quarter of your storage is always kept.
+Sofort reparieren #|Repair now #
+Sonne|Sun
+Wind|Wind
+Sonne und Wind liefern # % mehr|sun and wind deliver # % more
+Sparsam|Frugal
+Speichere einen Teil deiner Halle und setze ihn beliebig oft wieder ein.|Save part of your hall and place it again as often as you like.
+Spiel|Game
+Spielart|Game mode
+Spielstand aus Code laden|Load a save from a code
+Spielstand-Code|Save code
+Spielstände|Saved games
+Sprache|Language
+Stadt|Town
+Stark bei Brücken und Hallen.|Strong in bridges and halls.
+Vorsichtig und günstig.|Cautious and cheap.
+Statistik|Statistics
+Stell eine @ ein.|Hire a @.
+Ohne sie baust du nur mit #-fachem Tempo.|Without one you build at only #× speed.
+Stell eine fertige Linie für @ auf.|Set up a ready-made line for @.
+Sie holt @ aus dem Lager und bringt @ zurück.|It takes @ from storage and brings back @.
+Stell jetzt die Linie für @ auf.|Now set up the line for @.
+Stockwerke|Storeys
+Stockwerke, Fassade und @ selbst wählen|Choose storeys, facade and roof yourself
+Stoppe den Zeiger im grünen Bereich, fünfmal.|Stop the pointer in the green zone, five times.
+Straße|Road
+Straße entfernen|Remove road
+Straßennetz erweitern|Extend the road network
+Freies Grundstück|Empty plot
+Summe|Total
+Szenario geschafft!|Scenario complete!
+Szenario geschafft! Du kannst weiterspielen.|Scenario complete! You can keep playing.
+pausiert|paused
+Lager halb voll|storage half full
+Pause|Pause
+Normales Tempo|Normal speed
+Doppeltes Tempo|Double speed
+Vierfaches Tempo|Four times speed
+Achtfaches Tempo|Eight times speed
+Team|Team
+Teil wählen und ins Raster setzen.|Choose a part and place it on the grid.
+Bänder ziehst du mit gedrückter Maus oder dem Finger, Taste R dreht.|Drag conveyors with the mouse or your finger, R rotates.
+Entfernen erstattet den vollen Preis.|Removing refunds the full price.
+Mit „Auswählen“ verschiebst du die Halle.|Use “Select” to move the hall.
+Tilgen|Repay
+Tilgen #|Repay #
+Tippe auf der Karte auf Lager, Fabrik, Firmensitz oder eine Abbaustelle und wähle „Versetzen“.|On the map, tap storage, factory, head office or a mine and choose “Move”.
+Tippe auf der Karte auf ein Gebäude, um hinzufahren.|Tap a building on the map to go there.
+Jede Abbaustelle fördert, bis ihr Vorrat voll ist.|Every mine produces until its stockpile is full.
+Tochterfirmen|Subsidiaries
+Tochterfirmen und Übernahmen gibt es ab Stufe #, @.|Subsidiaries and takeovers start at level #, @.
+Ton aus|Sound off
+Ton an|Sound on
+Tutorial # von #|Tutorial # of #
+Tutorial ausschalten|Turn tutorial off
+Tutorial einschalten|Turn tutorial on
+Umziehen|Move there
+Unbegrenzt|Unlimited
+Unterschreiben|Sign
+Unterwegs|on the way
+Verbrauch der Fabrik|Factory consumption
+Verkauf|Sales
+Verkauf dein @.|Sell your @.
+Die Preise schwanken, grün heißt über dem Normalpreis.|Prices change, green means above normal.
+Verkauf insgesamt # m³ oder Tonnen und steig zum @ auf.|Sell # m³ or tonnes in total and level up to @.
+Auto-Verkauf nimmt dir Arbeit ab.|Auto-sell saves you work.
+Verkaufe # m³ oder Tonnen|Sell # m³ or tonnes
+Verkaufe # m³ oder Tonnen Rohstoffe.|Sell # m³ or tonnes of raw materials.
+Verkaufe Rohstoffe|Sell raw materials
+Verkaufen #|Sell #
+Verkauft, m³ und Tonnen|Sold, m³ and tonnes
+Verkaufte Menge|Amount sold
+Verkehr|Traffic
+Verschlissene Maschinen laufen langsamer.|Worn machines run slower.
+Schlechteste|Worst
+# %|# %
+Versetzen|Move
+Versetzen #|Move #
+Versorgung für #|care for #
+Verteilt Teile auf alle freien Seiten|Spreads parts to all free sides
+Verträge|Contracts
+Viel @ und Wind.|Lots of @ and wind.
+Hier entstehen Windparks, der @ zahlt mehr.|Wind farms are built here and the harbour pays more.
+Violett|Purple
+Vom ersten Baumstamm zum eigenen @.|From the first log to your own @.
+Wartung|Maintenance
+Was fehlt, schreibt die Stadt öfter aus und bezahlt bis zu # % mehr.|Whatever is missing is put out to tender more often and pays up to # % more.
+Was nicht mehr passt, verkauft der @ direkt.|What no longer fits is sold directly by the truck.
+Weiche den Hindernissen aus.|Avoid the obstacles.
+Tippe links oder rechts.|Tap left or right.
+Weiterer @|another @
+Weiterspielen|Continue
+Werde @, Stufe #.|Become a @, level #.
+Werkgrund|Werkgrund
+Werkgrund Bau|Werkgrund Bau
+Werte als Tabelle|Values as a table
+Wird gerade gebraucht|needed right now
+Wähle etwas aus und tippe auf ein helles Feld der Karte.|Choose something and tap a bright tile on the map.
+Gebäude brauchen eine Straße daneben.|Buildings need a road next to them.
+@ nehmen immer den kürzesten Weg.|Trucks always take the shortest route.
+Zeig mir|Show me
+Zeigen|Show
+Zuerst laufen Sonne und Wind, dann @.|Sun and wind run first, then @.
+Was fehlt, kommt für # je kWh aus dem Netz.|Anything missing comes from the grid at # per kWh.
+Zufriedenheit # %|Satisfaction # %
+Zugesagt|Confirmed
+Zum Aufstieg|To level up
+Zum Beispiel Nordbau|For example Northbuild
+Zum Startbildschirm|To the start screen
+Zurück|Back
+Zurück zur Übersicht|Back to overview
+Zustand|Condition
+ab Stufe #|from level #
+ansehen|look
+erst erforschen|research first
+erstattet|refunds
+fehlt|missing
+fertig|finished
+@ fertig|@ finished
+fließt|flowing
+gut|good
+wenig|low
+höchstens # mit dieser Fassade|at most # with this facade
+nach rechts|to the right
+nach links|to the left
+nach unten|down
+nach oben|up
+Übergeben|Hand over
+Restzahlung #|final payment #
+Übergib oder vermiete dein erstes Gebäude.|Hand over or rent out your first building.
+Übernehmen #|Take over #
+Übernimm einen Konkurrenten.|Take over a competitor.
+Überschuss # vor Material|surplus # before material
+Überspringen|Skip
+„Die Kinder fahren jeden Morgen zwei Stunden. Bitte bauen Sie uns eine @.“|“The children travel two hours every morning. Please build us a @.”
+„Ein @. Davon habe ich mein Leben lang geträumt.“|“A @. I have dreamed of that all my life.”
+„Ein eigenes @ und eine @. Danach nimmt dich die Stadt ernst.“|“Your own @ and a @. After that the town will take you seriously.”
+„Nett, Ihre kleine Firma. Bei Ausschreibungen haben Sie gegen mich keine Chance.“|“Sweet little company you have. You stand no chance against me in tenders.”
+„Sie haben mir drei Großprojekte weggenommen. Reden wir über einen Verkauf. Meinen.“|“You have taken three major projects from me. Let us talk about a sale. Mine.”
+„Uns fehlen @. Bringen Sie Leben in den Ort, und ich vergesse das nicht.“|“We are short of @. Bring life to this place and I will not forget it.”
+„Vom Holzplatz zum @. Diese Stadt trägt Ihre Handschrift.“|“From the timber yard to the @. This town bears your signature.”
+„Willkommen! Ich habe viele Firmen gründen sehen. Die besten fingen mit @ an.“|“Welcome! I have seen many companies start. The best ones began with @.”
+Die Löhne sind nicht gedeckt, dein Personal arbeitet nicht.|Wages are not covered, your staff are not working.
+Verkaufe Material im Lager.|Sell material in storage.
+Du kannst zum @ aufsteigen.|You can level up to @.
+Öffne „Firma“.|Open “Company”.
+Verkaufe Rohstoffe im Lager: # von # m³ oder Tonnen.|Sell raw materials in storage: # of # m³ or tonnes.
+Spare # für den Aufstieg zum @.|Save # to level up to @.
+Öffne die Fabrik und stelle dein erstes @ auf.|Open the factory and set up your first @.
+Am schnellsten geht es mit „Fertige Linie“.|A ready-made line under “Lines” is quickest.
+Nimm unter „Aufträge“ ein Projekt an oder gib ein Angebot ab.|Accept a project under “Jobs” or place a bid.
+Es fehlen # m³ @.|# m³ @ missing.
+Es fehlen # t @.|# t @ missing.
+Es fehlen # Stück @.|# @ missing.
+Dafür brauchst du noch eine Produktionslinie.|You still need a production line for that.
+Stelle unter „Firma“ eine @ ein.|Hire a @ under “Company”.
+Allein baust du nur mit #-fachem Tempo.|Alone you build at only #× speed.
+Nächste Stufe @|Next level @
+Ruf # von #|renown # of #
+Gebühr #.|fee #.
+Endziel|Final goal
+@ übergeben|@ handed over
+Dein @ ist eröffnet.|Your @ is open.
+Du hast das Endziel erreicht!|You have reached the final goal!
+eine kleine Firma aus der Nachbarschaft|a small local company
+Ausschreibung @ verloren an eine kleine Firma aus der Nachbarschaft.|Tender for @ lost to a small local company.
+Bauplatz|building site
+Bauplatz #|Building site #
+@ vermietet|@ rented out
+# pro Monat|# a month
+Frei|free
+Bonuszeit abgelaufen|bonus time is over
+Eröffnen und vermieten|Open and rent out
+Für die nächste Bauphase fehlen #.|# missing for the next building phase.
+Keine Straßenverbindung zum Lager.|No road connection to storage.
+Stau|jammed
+Für Bauherren gebaut|Built for clients
+Miete dort|Rent there
+Hinreisen|Travel there
+Ziehe in der Halle ein Rechteck auf.|Drag a rectangle in the hall.
+Tippe in der Halle auf das Feld oben links.|Tap the top left tile in the hall.
+Alle gebaut|All built
+Lädt|loading
+Lädt ab|unloading
+Fährt zurück|returning
+Voll ausgebaut|Fully upgraded
+Erledigt|Done
+Dieser Browser erlaubt kein Speichern.|This browser does not allow saving.
+Eigenes Projekt|Own project
+du bezahlst jede Bauphase selbst|you pay for each phase yourself
+Bauleiter|Site manager
+Einen Bauleiter gibt es ab Stufe #, @.|Site managers start at level #, @.
+Er nimmt dir Routine ab.|They take routine work off your hands.
+Gehalt|Pay
+# im Monat, sobald er mindestens eine Aufgabe hat.|# a month once they have at least one task.
+Fertige Bauten übergeben|Hand over finished buildings
+Baumängel lässt er vorher beheben|has defects fixed first
+Feste Aufträge annehmen|Accept fixed jobs
+Nur wenn du das Material hast oder herstellst|only if you have or make the material
+Angebote abgeben|Place bids
+Bietet auf jede offene Ausschreibung|bids on every open tender
+Eigene Gebäude sanieren|Renovate own buildings
+Sobald der Zustand unter # % fällt|as soon as condition drops below # %
+An|On
+Für den Bauleiter fehlt Geld.|No money for the site manager.
+Er macht Pause.|They are taking a break.
+Busse nehmen Autos von der Straße.|Buses take cars off the road.
+Busse nehmen Autos von der Straße|Buses take cars off the road
+Stau und Auslastung sinken.|Jams and road usage go down.
+Macht die Einwohner stolz und bringt jeden Monat etwas Ruf.|Makes residents proud and brings a little renown every month.
+Straßen, Parks und mehr|roads, parks and more
+Tippe auf das, was weg soll.|Tap what should go.
+Hier fehlt eine Straße daneben.|There is no road next to this tile.
+Feuerschutz|Fire safety
+Feuerschutz für # Einwohner|fire safety for # residents
+Schutz für # Einwohner|cover for # residents
+Haltestellen|Bus stops
+Tief #|low #
+Hoch #|high #
+Vermächtnis|Legacy
+Du kannst neu anfangen und einen dauerhaften Vorteil mitnehmen.|You can start again and take a permanent advantage with you.
+Diese Firma endet damit, deine Erfolge bleiben.|This company ends, your achievements stay.
+Danach kannst du eine neue Firma mit einem dauerhaften Vorteil gründen.|After that you can found a new company with a permanent advantage.
+Wählen|Choose
+Sicher?|Sure?
+Deine neue Firma startet mit|Your new company starts with
+Erbe|Inheritance
+Handwerk|Craftsmanship
+Guter Name|Good Name
+Bergmannsglück|Miner's Luck
+# mehr Startgeld|# more starting money
+# % mehr Geld je Auftrag|# % more money per job
+Diplomat|Diplomat
+Triff # Entscheidungen|Make # decisions
+Weitblick|Far View
+Alle einsteigen|All Aboard
+Baue # Haltestellen|Build # bus stops
+Gründe eine zweite Firma mit Vermächtnis|Found a second company with a legacy
+Entscheidung|Decision
+noch #:#|#:# left
+Später entscheiden|Decide later
+Ansehen|View
+# für #|# for #
+Fund in der Baugrube|Find in the Pit
+Der @ ist auf alte Mauern gestoßen.|The excavator has hit old walls.
+Das @ möchte sie untersuchen.|The museum would like to examine them.
+Grabung bezahlen|Pay for the dig
+Einfach weiterbauen|Just keep building
+Ruf #|renown #
+Das Team will mehr Geld|The Team Wants More Money
+Die Leute arbeiten viel und bitten um eine Prämie.|People are working hard and ask for a bonus.
+Prämie zahlen|Pay the bonus
+Laune +#|mood +#
+Laune #|mood #
+Ablehnen|Decline
+Stadtfest|Town Festival
+Wir feiern im Sommer.|We are celebrating this summer.
+Hilft Ihre Firma mit einer Spende?|Will your company help with a donation?
+Spenden|Donate
+Zufriedenheit +#|satisfaction +#
+Absagen|Say no
+Nichts passiert|nothing happens
+Besuch auf der Baustelle|Visitors on Site
+Eine Schulklasse möchte sehen, wie ein Haus entsteht.|A school class would like to see how a house is built.
+Einladen|Invite them
+Riskantes Geschäft|Risky Deal
+Unbekannte Investorin|Unknown investor
+Ein Grundstück vor der Stadt könnte bald Bauland werden.|A plot outside town could soon become building land.
+Sicher ist das nicht.|It is not certain.
+Einsteigen|Join in
+# % Chance auf das #-Fache|# % chance of # times the stake
+Das Grundstück ist Bauland geworden.|The plot has become building land.
+Du bekommst #|You receive #
+Das Grundstück bleibt Wiese.|The plot stays a meadow.
+Der Einsatz ist verloren.|Your stake is lost.
+Sturmschaden|Storm Damage
+Der Sturm hat Dächer deiner Mietshäuser beschädigt.|The storm has damaged roofs of your rental buildings.
+Sofort reparieren|Repair now
+Alle Gebäude bleiben in Schuss|all buildings stay in shape
+Später|Later
+Zustand aller eigenen Gebäude # %|condition of all your buildings # %
+Unter vier Augen|In Private
+Sie halten sich bei der nächsten Ausschreibung zurück, ich zeige mich erkenntlich.|Hold back in the next tender and I will show my gratitude.
+Geld annehmen|Take the money
+Du bekommst Geld|you receive money
+Der Stadt melden|Report it to the town
+Feuer!|Fire!
+In deinem Viertel brennt es, und eine @ fehlt.|Your district is on fire and there is no fire station.
+Löschzug aus der Nachbarstadt|Fire crew from the next town
+Der Schaden bleibt klein|damage stays small
+Selbst löschen|Put it out yourself
+Restposten|Clearance Sale
+Baustoffhändler|Materials dealer
+Mein Lager muss leer werden.|My storage has to go.
+Halber Preis, nur heute.|Half price, today only.
+Kaufen|Buy
+Baumesse|Construction Fair
+Auf der Messe treffen wir viele Bauherren.|We meet many clients at the fair.
+Ein Stand ist aber teuer.|But a stand is expensive.
+Stand buchen|Book a stand
+Drei neue Ausschreibungen|three new tenders
+Zu Hause bleiben|Stay at home
+Etappen|Milestones
+Etappe geschafft|Milestone reached
+Nach der letzten Etappe darfst du den @ bauen.|After the last milestone you may build the @.
+Der @ braucht zuerst alle Etappen dieser Stufe.|The @ needs all milestones of this level first.
+Erst alle Etappen|Milestones first
+Erfüllte Lieferungen|Deliveries made
+@ bauen|build: @
+Eigenen Entwurf bauen|build your own design
+Erste Baustellen|First Sites
+Eingespieltes Team|A Practised Team
+Der erste Mieter|The First Tenant
+@ und @|@ and @
+Eigene Energie|Your Own Power
+Ein richtiger Ort|A Proper Town
+Großes Vertrauen|Great Trust
+Stadtplaner|Town Planner
+Skyline|Skyline
+Neue Horizonte|New Horizons
+Versorger|Provider
+Konzernzentrale|Group Headquarters
+Lebensadern|Lifelines
+Vier Regionen|Four Regions
+Wahrzeichen|Landmarks
+Marktführer|Market Leader
+Genehmigung für den @|Permit for the @
+Gebäude fertigstellen|finish buildings
+Maurerkolonnen|bricklaying crews
+Forschungen|research topics
+Eigene Gebäude vermieten|rent out own buildings
+Altbauten sanieren|renovate old buildings
+Abbaustellen|mines
+Sonne und Wind in kW|sun and wind in kW
+Einwohner|residents
+Zufriedenheit in %|satisfaction in %
+Lieferungen aus Verträgen|contract deliveries
+Gebäude außerhalb der Heimat|buildings outside Home Valley
+Ausbaustufen der Tochterfirmen|subsidiary levels
+Mieteinnahmen im Monat|rental income per month
+Übernommene Konkurrenten|competitors taken over
+Endziel erreicht.|Final goal reached.
+Baue dein Viertel weiter aus.|Keep expanding your district.
+Du hast die Kampagne geschafft.|You have completed the campaign.
+Die Stadt gehört zu dir.|This town is yours.
+Bau zuerst eine Forschung ab|Research first
+Als App installieren|Install as an app
+Online sichern|Save online
+Auf diesem Platz liegt online schon eine andere Firma.|There is already another company online in this slot.
+Tippe noch einmal, um sie zu ersetzen.|Tap again to replace it.
+gesichert am|saved on
+Online gesichert|Saved online
+Online gesichert.|Saved online.
+In Bestenliste eintragen|Enter the leaderboard
+Du stehst in der Bestenliste.|You are on the leaderboard.
+Bestenliste nach Firmenwert|Leaderboard by company value
+Der Online-Speicher ist voll.|Online storage is full.
+Das hat gerade nicht geklappt.|That did not work just now.
+Dein Stand im Browser ist sicher.|Your save in this browser is safe.
+Sichere diesen Spielstand online und lade ihn auf einem anderen Gerät über den Startbildschirm.|Save this game online and load it on another device from the start screen.
+Dieser Stand lässt sich nicht laden.|This save cannot be loaded.
+Alle drei Plätze sind belegt.|All three slots are taken.
+Lösche zuerst einen Spielstand.|Delete a save first.
+Geladen auf Platz #.|Loaded into slot #.
+Dieser Code ist ungültig oder stammt aus Version # oder älter.|This code is invalid or comes from version # or older.
+Dein Stand aus Version # passt nicht zu den neuen Preisen.|Your save from version # does not fit the new prices.
+Er bleibt in diesem Browser gespeichert.|It stays saved in this browser.
+Alten Code kopieren|Copy old code
+Hier bauen?|Build here?
+Tippe auf helle Felder.|Tap bright tiles.
+Tippe auf ein helles Feld.|Tap a bright tile.
+Tippe auf ein Feld.|Tap a tile.
+Grün ist besonders ergiebig.|Green is especially rich.
+Tippe auf eine Straße oder einen Park.|Tap a road or a park.
+Bestätigen|Confirm
+Guter Platz|Good spot
+Abbrechen|Cancel
+Dafür fehlt Geld|Not enough money
+Straßen müssen an eine Straße anschließen.|Roads must connect to a road.
+Dieses Feld ist belegt.|This tile is taken.
+Hier geht das nicht.|That does not work here.
+Das Grundstück muss frei sein und an einer Straße liegen.|The plot must be free and next to a road.
+Kein freies Grundstück an einer Straße.|No free plot next to a road.
+Bau unter „Bauen“ zuerst eine Straße.|Build a road first under “Build”.
+Ausschreibung @ verloren an @.|Tender for @ lost to @.
+Bauplan gespeichert.|Blueprint saved.
+Das ging daneben.|That went wrong.
+In einer Minute kannst du es wieder versuchen.|You can try again in a minute.
+Die Aktionäre sind enttäuscht.|Shareholders are disappointed.
+Kurs und Ruf sinken.|Share price and renown fall.
+Die Marktlage hat sich beruhigt.|The market has calmed down.
+Eilauftrag|Urgent job
+Fünf Minuten Zeit zum Annehmen.|Five minutes to accept.
+Eilfahrt geschafft|Express run complete
+Hier ist nicht genug Platz für den Bauplan.|Not enough space here for the blueprint.
+In diesem Bereich steht nichts.|There is nothing in this area.
+Kein Platz für eine ganze Linie.|No space for a whole line.
+Entferne zuerst etwas.|Remove something first.
+Liefervertrag erfüllt|Supply contract fulfilled
+Neue Stufe|New level
+@ # steht # Sekunden.|Truck # stopped for # seconds.
+Quartal über den Erwartungen.|Quarter above expectations.
+Der Kurs steigt.|The share price rises.
+Bau und @ sind langsamer|building and trucks are slower
+Windräder laufen besser.|wind turbines run better.
+Willkommen|Welcome
+Zuschlag|Tender won
+@ für #|@ for #
+@ verkauft @ für #|@ sells @ for #
+@ abgenommen|@ approved
+@ fehlt für den Liefervertrag.|@ missing for the supply contract.
+Vertragsstrafe #|Penalty #
+@ ist gerade sehr gefragt.|@ is in high demand right now.
+Der Preis steigt stark.|The price is rising sharply.
+# m³ zusätzlich gefördert|# m³ extra mined
+# t zusätzlich gefördert|# t extra mined
+@ gehört jetzt dir.|@ is now yours.
+Höchstens acht Baupläne.|Eight blueprints at most.
+Markiere zuerst einen Bereich in der Halle.|Mark an area in the hall first.
+Baufortschritt +# %|building progress +# %
+@ ist fertig|@ is finished
+Das Spiel wird geladen …|Loading the game …
+Rundgang beenden|End tour
+Foto machen|Take photo
+Schließen|Close
+Nach links drehen|Turn left
+Nach rechts drehen|Turn right
+Vorwärts|Forward
+Rückwärts|Back
+Karte nach links drehen|Rotate map left
+Karte nach rechts drehen|Rotate map right
+Näher heran|Zoom in
+Weiter weg|Zoom out
+Spieltempo|Game speed
+Untermenü|Submenu
+Hauptmenü|Main menu
+Fabrikhalle mit Raster|Factory hall with grid
+#D-Karte mit Abbaustellen, Lager, Fabrik und Baustellen|#D map with mines, storage, factory and building sites
+Die #D-Karte kann in diesem Browser nicht angezeigt werden.|The #D map cannot be shown in this browser.
+Über die Menüs lässt sich das Spiel trotzdem bedienen.|You can still play using the menus.`);
+rd(ENN,`Materiallabor|materials lab
+Kipper|tipper truck
+Fahrmischer|mixer truck
+Tieflader|low loader
+E-LKW|electric truck
+Aufstocken|extra floor
+Solardach|solar roof
+Balkone|balconies
+Flohmarkt|flea market
+Weihnachtsmarkt|Christmas market
+Feuerwerk|fireworks
+Konzert|concert
+Lichterfest|festival of lights
+Einfach|basic
+Gut|good
+Spitze|top`);
+rd(EN,`Säule|Pillar
+Wand|Wall
+Tür|Door
+Bett|Bed
+Küche|Kitchen
+Bad|Bathroom
+Tisch|Table
+Sofa|Sofa
+Fernseher|TV
+Schreibtisch|Desk
+Regal|Shelf
+Auslage|Display
+Lampe|Lamp
+Pflanze|Plant
+Holzboden|Wood floor
+Teppich|Carpet
+Fliesen|Tiles
+Chefschreibtisch|Executive desk
+Zimmerpalme|Potted palm
+Kaffeebar|Coffee bar
+Besuchersofa|Visitor sofa
+Planungstisch|Planning table
+Fachbibliothek|Technical library
+Stadtmodell|City model
+Weltkarte|World map
+Aquarium|Aquarium
+Flipper|Pinball machine
+Goldener Kran|Golden crane
+Konzertflügel|Grand piano
+Erste Bretter|First planks
+Um die Ecke|Around the corner
+Doppelt gebrannt|Double fired
+Gut gemischt|Well mixed
+Unter der Straße|Under the road
+Stahl nach Maß|Steel to measure
+Schlangenlinie|Serpentine
+Bunte Mischung|Mixed bag
+Über die Mauer|Over the wall
+Glasklar|Crystal clear
+Freie Sicht|Clear view
+Ein Ausgang für alle|One exit for all
+Steinreich|Rich in stone
+Aus Alt mach Neu|Old into new
+Halbe-halbe|Fifty-fifty
+Zwei Wege für Stahl|Two ways for steel
+Dreifach verkabelt|Triple wired
+Kreuzung|Crossroads
+Drei auf einem Band|Three on one belt
+Das Meisterstück|The masterpiece
+Leute|People
+Feste|Festivals
+Die ersten Bewohner lernst du ab Stufe # kennen|You meet the first residents from level #
+Feste gibt es ab Stufe #|Festivals unlock at level #
+Stände im Park|Stalls in the park
+braucht einen Park|needs a park
+Nur im Dezember|Only in December
+im Dezember|in December
+Über der ganzen Stadt|Above the whole city
+Große Bühne mit Lichtshow|Big stage with a light show
+braucht @ oder @|needs @ or @
+Leuchtende Laternen steigen auf|Glowing lanterns rise into the sky
+braucht zwei beleuchtete Wahrzeichen|needs two illuminated landmarks
+Wahrzeichen beleuchten|Illuminate landmarks
+@ und @ kannst du nachts anstrahlen.|@ and @ can be lit up at night.
+Qualität|Quality
+Rätsel|Puzzles
+Bessere Baustoffe gibt es ab Stufe #|Better materials unlock at level #
+Rätsel gibt es ab Stufe #|Puzzles unlock at level #
+Fernhandel|Regional trade
+Holt Rohstoffe und beliefert Baustellen|Collects raw materials and supplies building sites
+Jede Region zahlt andere Preise.|Every region pays different prices.
+Im @ ist @ billig|In the @, @ is cheap
+in der @ sehr gefragt.|in the @ it is in high demand.
+Minen in anderen Regionen fördern langsam weiter|Mines in other regions keep working slowly
+solange du weg bist.|while you are away.
+Eröffne zuerst eine zweite Region unter „Karte“|First open a second region under “Map”
+„Regionen“.|“Regions”.
+Das geht ab Stufe #.|Available from level #.
+Zentrale|Headquarters
+Deine eigene Zentrale gibt es ab Stufe #|Your own headquarters unlocks at level #
+Knobler|Puzzler
+Löse # Rätsel|Solve # puzzles
+Mastermind|Mastermind
+Hol alle # Sterne in den Rätseln|Earn all # stars in the puzzles
+Gute Seele|Good soul
+Erfülle # Wünsche|Grant # wishes
+Innenarchitektur|Interior design
+Richte ein Gebäude mit # Punkten ein|Furnish a building with # points
+Meisterklasse|Master class
+Stelle drei Baustoffe in Spitzenqualität her|Make three materials in top quality
+Weltenbummler|Globetrotter
+Verschicke # Einheiten zwischen Regionen|Ship # units between regions
+Partystadt|Party town
+Feiere # Feste|Celebrate # festivals
+Chefsache|Boss level
+Stelle acht Möbel in deine Zentrale|Put eight pieces of furniture in your headquarters
+Noch kennst du hier niemanden.|You don't know anyone here yet.
+Je mehr Einwohner|The more residents
+desto mehr Leute lernst du kennen.|the more people you get to know.
+Ein Fest beginnt am Abend und dauert die ganze Nacht.|A festival starts in the evening and lasts all night.
+Je zufriedener die Stadt|The happier the city
+desto mehr nimmst du ein.|the more you earn.
+# kleine Fabriken zum Knobeln.|# small factories to puzzle over.
+Solange du rätselst|While you are puzzling
+steht deine Firma still.|your company stands still.
+Jeder neue Stern bringt # und Ruf +#.|Each new star earns # and renown +#.
+# von # Sternen|# of # stars
+Spielen|Play
+Löse zuerst die Rätsel davor|Solve the earlier puzzles first
+Schaltet Spitzenqualität für Baustoffe frei|Unlocks top quality for materials
+Schaltet Spitzenqualität für Baustoffe frei.|Unlocks top quality for materials.
+Bringt #-mal so viel @ und @|Carries # times as much @ and @
+Bringt #-mal so viel @|Carries # times as much @
+Träger|girders
+nur zu Baustellen|only to building sites
+Lädt # % mehr|Carries # % more
+fährt # % schneller und belastet den Verkehr kaum|drives # % faster and hardly affects traffic
+Zuhause gesucht|Looking for a home
+Richte dein Büro ein und geh darin spazieren.|Furnish your office and take a walk in it.
+An der Rückwand stehen deine Pokale|Your trophies stand on the back wall
+# von #.|# of #.
+Zentrale betreten|Enter headquarters
+Plätze|Spots
+Fenster links|Window left
+Fenster rechts|Window right
+Wand links|Wall left
+Wand rechts|Wall right
+Mitte links|Centre left
+Mitte|Centre
+Mitte rechts|Centre right
+Eingang|Entrance
+Möbel|Furniture
+Hier fing alles an|Where it all began
+Laune im Team +# im Monat|Team mood +# per month
+Forschung geht # % schneller|Research is # % faster
+Leitende lernen doppelt so schnell|Managers learn twice as fast
+Ruf +# im Monat|Renown +# per month
+Fernhandel kostet # % weniger|Regional trade costs # % less
+Zufriedenheit der Stadt +#|City happiness +#
+Feste kosten # % weniger|Festivals cost # % less
+Wandfarbe|Wall colour
+Wandfarbe #|Wall colour #
+Gute Ware verkauft sich für # % mehr|Good goods sell for # % more
+Spitzenware für # % mehr.|top goods for # % more.
+Auf der Baustelle bringt sie mehr Geld|On site they earn more money
+mehr Ruf und weniger Mängel.|more renown and fewer defects.
+Dafür arbeiten die Maschinen langsamer.|In return the machines work more slowly.
+Für Spitze brauchst du die Forschung Materiallabor.|For top quality you need the Materials lab research.
+Für @ brauchst du die Forschung @.|For @ quality you need the @ research.
+leer|empty
+@ freischalten #|Unlock @ #
+Klasse statt Masse|Quality over quantity
+Neuer Schwung|Fresh momentum
+Die Stadt bei Nacht|The city by night
+Weltklasse|World class
+Gute Adressen|Good addresses
+Vorzeigestadt|Showcase city
+Etappenziele zuerst|Milestone goals first
+sonst was sich lohnt.|otherwise whatever pays off.
+Halte dafür ein Grundstück an einer Straße frei.|Keep a plot by a road free for it.
+Die Karte ist voll.|The map is full.
+Reiß ein eigenes Gebäude ab, kauf dafür notfalls eines, oder bau in einer anderen Region.|Demolish one of your buildings, buy one for that if needed, or build in another region.
+Tippe auf der Karte ein eigenes Gebäude an und wähle „Einrichten“.|Tap one of your buildings on the map and choose “Furnish”.
+Tippe auf der Karte ein eigenes Gebäude an und wähle „Umbauen“.|Tap one of your buildings on the map and choose an upgrade.
+Du findest die Wünsche unter „Karte“, „Leute“.|You will find the wishes under “Map”, “People”.
+Feste planst du unter „Karte“, „Feste“.|Plan festivals under “Map”, “Festivals”.
+Strahler schaltest du unter „Karte“, „Feste“ frei.|Unlock spotlights under “Map”, “Festivals”.
+Die Qualität stellst du unter „Fabrik“, „Qualität“ ein.|Set the quality under “Factory”, “Quality”.
+Die Rätsel stehen unter „Fabrik“, „Rätsel“.|You will find the puzzles under “Factory”, “Puzzles”.
+Neue Fahrzeuge gibt es unter „Logistik“, „LKW“.|New vehicles are under “Logistics”, “Trucks”.
+Waren verschickst du unter „Logistik“, „Fernhandel“.|Ship goods under “Logistics”, “Regional trade”.
+Möbel kaufst du unter „Firma“, „Zentrale“.|Buy furniture under “Company”, “Headquarters”.
+Herz der Stadt|Heart of the city
+noch nicht eingerichtet|not furnished yet
+Einrichtung # Punkte|furnishing # points
+Fuhrpark|Fleet
+Einrichtung|Furnishing
+Einrichten|Furnish
+Eine schöne Einrichtung bringt bis zu # % mehr Miete|Nice furnishing brings up to # % more rent
+Umbauen|Upgrades
+Ein Stockwerk mehr bringt Miete und Platz|One more floor brings rent and space
+Braucht # m³ @|Needs # m³ @
+Braucht # t @|Needs # t @
+Braucht # m³ @ aus dem Lager|Needs # m³ @ from storage
+Braucht # t @ aus dem Lager|Needs # t @ from storage
+Braucht # m² @|Needs # m² @
+Braucht # m @|Needs # m @
+Braucht # Stück @|Needs # @
+# m³ @ aus dem Lager|# m³ @ from storage
+# t @ aus dem Lager|# t @ from storage
+# m² @ aus dem Lager|# m² @ from storage
+# m @ aus dem Lager|# m @ from storage
+# Stück @ aus dem Lager|# @ from storage
+Liefert Strom und # % mehr Miete|Supplies power and # % more rent
+# % mehr Miete und zufriedenere Einwohner|# % more rent and happier residents
+Einrichtungen ab # Punkten|Furnishings with # points or more
+Erfüllte Wünsche|Wishes granted
+Baustoffe ab Qualität @|Materials of @ quality or better
+Verschiedene Fahrzeuge|Different vehicles
+Gelöste Rätsel|Puzzles solved
+Umbauten|Upgrades
+Möbel in der Zentrale|Furniture in headquarters
+Zwischen Regionen verschickt|Shipped between regions
+Feste Handelswege|Fixed trade routes
+Beleuchtete Wahrzeichen|Illuminated landmarks
+Baustoffe in Spitzenqualität|Materials in top quality
+# m³ @ unterwegs|# m³ @ on the way
+# t @ unterwegs|# t @ on the way
+# m² @ unterwegs|# m² @ on the way
+# m @ unterwegs|# m @ on the way
+# Stück @ unterwegs|# @ on the way
+Diese Menschen laufen auch auf der Karte herum.|These people also walk around on the map.
+Ein gelbes Zeichen über dem Kopf heißt|A yellow marker above the head means
+Sie haben einen Wunsch.|They have a wish.
+Tippe sie an.|Tap them.
+# Jahre|Age #
+arbeitet hier|works here
+Du hast schon einen Wunsch erfüllt|You have already granted one wish
+Du hast schon # Wünsche erfüllt|You have already granted # wishes
+Bäckerei|bakery
+Klinik|clinic
+Werkstatt|workshop
+Café|café
+Rathaus|town hall
+Gärtnerei|garden centre
+Buchladen|bookshop
+Feuerwehr|fire brigade
+Musikschule|music school
+Bauernhof|farm
+„Ich wünsche mir mehr Grün in der Nähe.“|“I'd like more green nearby.”
+„Meine Schwester möchte herziehen, findet aber keine Wohnung.“|“My sister wants to move here but can't find a flat.”
+„Mein Bruder sucht Arbeit. Gibt es bald neue Stellen?“|“My brother is looking for work. Will there be new jobs soon?”
+„Ich komme schlecht zu Fuß. Neue Wege würden mir helfen.“|“Walking is hard for me. New roads would help.”
+„In meiner Wohnung stehen nur Kisten. Schön eingerichtet wäre sie ein Zuhause.“|“There are only boxes in my flat. Nicely furnished, it would be a home.”
+„Das alte Haus an der Ecke tut mir leid. Kann das jemand retten?“|“I feel sorry for the old house on the corner. Can anyone save it?”
+„Ohne Bus brauche ich eine Stunde zur Arbeit.“|“Without a bus it takes me an hour to get to work.”
+„Andere Städte haben ein Denkmal. Wir haben nur eine Pfütze.“|“Other cities have a monument. All we have is a puddle.”
+„Ein Balkon oder ein Stockwerk mehr, das wäre was!“|“A balcony or one more floor, that would be something!”
+„Hier ist abends nichts los. Wann feiern wir mal wieder?“|“Nothing happens here in the evening. When do we celebrate again?”
+„Die LKW wecken mein Baby. Gibt es die auch leise?“|“The trucks wake my baby. Do they come in quiet, too?”
+„In der Klasse meiner Tochter sitzen # Kinder.“|“There are # children in my daughter's class.”
+„Am Wochenende fahren alle weg. Gebt uns etwas zu erleben!“|“Everyone leaves at the weekend. Give us something to do!”
+„Unsere Wahrzeichen verschwinden nachts im Dunkeln.“|“Our landmarks vanish into the dark at night.”
+„Im Moment bin ich rundum zufrieden.“|“Right now I'm perfectly happy.”
+Wohnplätze|Homes
+Arbeitsplätze|Jobs
+Straßenfelder|Road tiles
+Denkmäler|Monuments
+Schulplätze|School places
+Freizeitplätze|Leisure places
+# von # neu|# of # new
+Dank annehmen #|Accept thanks #
+Noch nicht erfüllt|Not granted yet
+Anderer Wunsch|Another wish
+Bisher erfüllte Wünsche|Wishes granted so far
+Wunsch erfüllt.|Wish granted.
+# von # Punkten|# of # points
+Miete +# %|Rent +# %
+Umgestalten|Redesign
+Hier wird gerade umgebaut.|Upgrade in progress.
+Fertig in #:#.|Done in #:#.
+Solange gibt es nur die halbe Miete|Until then you only get half the rent
+Beleuchtung|Lighting
+Macht die Einwohner zufriedener|Makes residents happier
+Höchste Höhe|Maximum height
+Vorhanden|Built
+Nachts beleuchtet|Lit at night
+Die Stadt ist stolz auf dieses Wahrzeichen|The city is proud of this landmark
+Beleuchtet|Illuminated
+Die Stadt erholt sich noch.|The city is still recovering.
+Nächstes Fest in #:#.|Next festival in #:#.
+beginnt|starts
+sobald es dunkel wird|as soon as it gets dark
+sobald es dunkel wird.|as soon as it gets dark.
+läuft gerade|happening now
+Menge|Amount
+Ziel|Destination
+Nach @|To @
+Bei Ankunft|On arrival
+Dort verkaufen|Sell there
+Dort einlagern|Store there
+# je m³|# per m³
+# je t|# per t
+# je m²|# per m²
+# je m|# per m
+# je Stück|# each
+Fracht #|Freight #
+Fahrzeit #:#.|travel time #:#.
+Gegenüber dem Verkauf hier etwa #.|Compared with selling here, about #.
+Was nicht ins Lager passt|Whatever does not fit in storage
+wird dort verkauft.|is sold there.
+Einmal verschicken|Ship once
+Fester Handelsweg hin|Fixed route there
+Fester Handelsweg her|Fixed route back
+# m³ je Fahrt|# m³ per trip
+# t je Fahrt|# t per trip
+# m² je Fahrt|# m² per trip
+# m je Fahrt|# m per trip
+# Stück je Fahrt|# per trip
+nächste in #:#|next in #:#
+Beenden|End
+# m³ nach @|# m³ to @
+# t nach @|# t to @
+# m² nach @|# m² to @
+# m nach @|# m to @
+# Stück nach @|# to @
+Weiterrücken|Move on
+Steht im Büro|In the office
+Ausstattung vollständig|Everything needed is there
+Alles ist erreichbar|Everything can be reached
+Bad in eigenem Raum|Bathroom in its own room
+Passende Böden|Matching floors
+Bett am Fenster|Bed by the window
+Tisch neben der Küche|Table next to the kitchen
+Sofa mit Blick auf den Fernseher|Sofa facing the TV
+Zwei Schreibtische am Fenster|Two desks by the window
+Sofa neben einer Pflanze|Sofa next to a plant
+Theke nahe am Eingang|Counter near the entrance
+Theke|Counter
+Auslage am Fenster|Display by the window
+Lampe neben einer Auslage|Lamp next to a display
+Nochmal|Again
+Starten|Start
+Leeren|Clear
+Zurück zur Firma|Back to company
+Gelöst|Solved
+Nächstes Rätsel|Next puzzle
+Kosten|Cost
+Zeit|Time
+# s von # s|# s of # s
+Ein Stern fürs Lösen|One star for solving
+einer für die Kosten und einer für die Zeit.|one for cost and one for time.
+Lagerausgaben|Storage outlets
+Eingänge und Säulen stehen fest.|inlets and pillars are fixed.
+Rätsel #|Puzzle #
+Neu starten|Restart
+Wohnung einrichten|Furnish flat
+Büro einrichten|Furnish office
+Laden einrichten|Furnish shop
+Einbauen #|Install #
+Einfacher Vorschlag|Simple suggestion
+Als Muster merken|Save as pattern
+Raum teilen|divide room
+Radierer|Eraser
+wegräumen|clear away
+ziehen|drag
+Punkte|Points
+Muster gemerkt|Pattern saved
+Mein Muster laden|Load my pattern
+Die Zeit ist um.|Time is up.
+Bau um und versuch es noch einmal.|Rebuild and try again.
+Gelöst mit # von # Sternen.|Solved with # of # stars.
+Eingerichtet|Furnished
+# Punkte|# points
+Pokal|Trophy
+Noch offen|Still open
+@ in @ angekommen|@ arrived in @
+@ hat begonnen.|@ has started.
+Sieh es dir auf der Karte an.|Have a look on the map.
+@ zu Ende.|@ is over.
+Einnahmen #|Income #
+Ein @ für Rohstoffe muss bleiben.|One @ for raw materials must stay.
+@ ist geplant und beginnt|@ is planned and starts
+Alle Plätze sind belegt.|All spots are taken.
+Räum zuerst etwas weg.|Clear something away first.
+Materialqualität bisher|Material quality so far
+Gutes Material bringt mehr Geld und weniger Mängel|Good material brings more money and fewer defects
+Wirklich verkaufen?|Really sell?
+Vom ersten Baumstamm bis zur eigenen Rakete.|From the first log to your own rocket.
+Ostfeld|East Field
+Hügelland|Hill Country
+Rehwald|Deer Wood
+Seeufer|Lakeside
+Ostfeld kaufen|Buy East Field
+Hügelland kaufen|Buy Hill Country
+Rehwald kaufen|Buy Deer Wood
+Seeufer kaufen|Buy Lakeside
+Land|Land
+Kauf Gelände dazu, wenn der Platz knapp wird.|Buy more ground when space gets tight.
+Es gehört dann fest zu @.|It then belongs to @ for good.
+# Felder|# plots
+Ebenes Bauland am Ende der Hauptstraße.|Flat building land at the end of the main road.
+Hügel stehen im Weg und lassen sich abtragen.|Hills stand in the way and can be levelled.
+Abbaustellen fördern hier # % mehr.|Extraction sites yield # % more here.
+Zwischen den Bäumen leben Rehe.|Deer live among the trees.
+Parks zählen hier doppelt.|Parks count double here.
+Mit See und Bach.|With a lake and a stream.
+Häuser am Wasser bringen # % mehr Miete.|Houses by the water bring # % more rent.
+Straßen über Wasser werden zu Brücken.|Roads across water become bridges.
+Welt|World
+Weltwunder|Wonders
+Nach dem Flughafen steigst du zum Weltkonzern auf.|After the airport you rise to global corporation.
+Dann warten hier Aufträge aus zwölf Ländern.|Then contracts from twelve countries await you here.
+Riesige Bauwerke in acht Bauphasen.|Huge structures in eight building phases.
+Du bezahlst sie selbst, danach bringen sie jeden Monat Geld und machen die Stadt stolz.|You pay for them yourself. Afterwards they earn money every month and make the town proud.
+Sie entstehen nördlich vom Heimattal.|They rise north of the home valley.
+Weltwunder gibt es ab Stufe #, @.|Wonders are available from level #, @.
+Panorama-Seilbahn|Panorama cable car
+Schwebt vom Tal bis auf den höchsten Gipfel.|Floats from the valley to the highest peak.
+Kosten zusammen #|Total cost #
+danach # im Monat|then # a month
+Weltarena|World Arena
+Platz für # Menschen unter einem Dach, das sich öffnen lässt.|Room for # people under a roof that opens.
+#-Meter-Turm|#-metre tower
+Von oben sieht man alle vier Regionen.|From the top you can see all four regions.
+Gläserner Garten|Glass Garden
+Drei Klimazonen unter riesigen Glaskuppeln.|Three climate zones under huge glass domes.
+Raumfahrtzentrum|Space centre
+Hier startet am Ende deine eigene Rakete ins All.|In the end your own rocket lifts off from here.
+Heute|Today
+# von # geschafft|# of # done
+Baue # Mal eine Abbaustelle aus|Upgrade an extraction site # times
+Alle drei geschafft|All three done
+Morgen gibt es drei neue Aufgaben.|There are three new tasks tomorrow.
+An mehreren Tagen hintereinander wächst die Belohnung.|The reward grows on consecutive days.
+Gutsherr|Landowner
+Kaufe vier Stück Land|Buy four pieces of land
+Koffer packen|Pack your bags
+Schließe einen Weltauftrag ab|Complete a world contract
+Einmal um die Welt|Around the world
+Baue in allen zwölf Ländern|Build in all twelve countries
+Fünf-Sterne-Ruf|Five-star reputation
+Sammle # Sterne bei Weltaufträgen|Collect # stars from world contracts
+Wunderwerk|Marvel
+Eröffne ein Weltwunder|Open a wonder
+Griff nach den Sternen|Reaching for the stars
+Eröffne alle fünf Weltwunder|Open all five wonders
+Geschichtenerzähler|Storyteller
+Bring drei Geschichten zu einem guten Ende|Bring three stories to a happy ending
+Frühaufsteher|Early bird
+Schaffe an # Tagen alle Tagesaufgaben|Finish all daily tasks on # days
+Tierfreund|Animal lover
+Baue einen Bauernhof und einen Zoo|Build a farm and a zoo
+Geschichten|Stories
+# von # gut ausgegangen|# of # with a happy ending
+Noch unbekannt|Not met yet
+Zieht vielleicht bald in die Stadt|May move to town soon
+Beginnen|Start
+Sie bringt Weltaufträge in zwölf Ländern, drei weitere Weltwunder und zehn neue Etappen.|It brings world contracts in twelve countries, three more wonders and ten new milestones.
+Lies die Bedingungen vor Ort und wähle die passende Bauweise.|Read the local conditions and choose the right building method.
+Danach bringen deine Flugzeuge das Material von selbst hin.|After that your planes deliver the material on their own.
+Baustellen zu Hause gehen vor.|Sites at home come first.
+Norwegen|Norway
+Japan|Japan
+Ägypten|Egypt
+Brasilien|Brazil
+Island|Iceland
+Niederlande|Netherlands
+Kanada|Canada
+Schweiz|Switzerland
+Kenia|Kenya
+Singapur|Singapore
+Chile|Chile
+Australien|Australia
+Auslandsteam|Overseas team
+Jede Stufe baut schneller|Each level builds faster
+Frachtflugzeuge|Cargo planes
+Jedes bringt # Einheiten auf einmal.|Each carries # units at a time.
+Laufende Aufträge|Running contracts
+Gerade läuft kein Auftrag im Ausland.|No contract abroad is running right now.
+Anfragen|Requests
+Fjordbrücke|Fjord bridge
+Salzige Gischt nagt hier an jedem Stahl.|Salt spray gnaws at every piece of steel here.
+Leichtbau|Lightweight construction
+Rostschutz|Rust protection
+Sonnensegel|Sun sails
+Hauptbahnhof|Central station
+Jeden Monat bebt die Erde.|The earth shakes every month.
+Starre Bauten bekommen Risse.|Rigid buildings crack.
+Dicke Mauern|Thick walls
+Federnde Lager|Spring bearings
+Glatte Fassade|Smooth facade
+Universität in der Wüste|University in the desert
+Mittags sind es # Grad, und Schatten gibt es keinen.|At noon it is # degrees, and there is no shade.
+Dreifache Dämmung|Triple insulation
+Tiefe Pfähle|Deep piles
+Kommt, sobald du mehr Länder kennst|Opens once you know more countries
+Der erste Schritt in die Welt|The first step into the world
+Abgeschlossene Weltaufträge|World contracts completed
+Weltaufträge nimmst du unter „Aufträge“, „Welt“ an.|You accept world contracts under “Jobs”, “World”.
+Gekauftes Land|Land bought
+Land kaufst du unter „Karte“, „Land“.|You buy land under “Map”, “Land”.
+Großbaustelle|Major site
+Fliegende Baustoffe|Flying materials
+Naturfreunde|Friends of nature
+Das erste Wunder|The first wonder
+Platz für alle|Room for everyone
+Guter Ruf rund um die Erde|A good name around the globe
+Weltbekannt|World famous
+Überall zu Hause|At home everywhere
+Gebaut|Built
+Bauphasen an Weltwundern|Wonder building phases
+Weltwunder baust du unter „Aufträge“, „Weltwunder“.|You build wonders under “Jobs”, “Wonders”.
+Ins Ausland geliefert|Delivered abroad
+Flugzeuge bringen dein Material von selbst zu laufenden Weltaufträgen.|Planes carry your material to running world contracts on their own.
+Geschichten mit gutem Ende|Stories with a happy ending
+Einige Bewohner unter „Karte“, „Leute“ haben eine Geschichte.|Some residents under “Map”, “People” have a story.
+Eröffnete Weltwunder|Wonders opened
+Länder mit eigenem Bauwerk|Countries with a building of yours
+Sterne bei Weltaufträgen|Stars from world contracts
+Die passende Bauweise und Pünktlichkeit bringen Sterne.|The right method and being on time earn stars.
+Kauf unter „Karte“, „Land“ neues Gelände dazu oder reiß ein eigenes Gebäude ab.|Buy more ground under “Map”, “Land” or demolish a building you own.
+Erfülle # Wunsch deiner Bewohner|Grant # wish of your residents
+Lege # Park an|Build # park
+Richte # Gebäude ein, mindestens # Punkte|Furnish # building with at least # points
+Feiere # Fest|Hold # festival
+Baue # eigenes Gebäude um|Convert # building you own
+Erfülle # Lieferung aus Verträgen|Make # contract delivery
+Hol # Stern in den Rätseln|Earn # star in the puzzles
+Weltwunder baust du nur vom Heimattal aus.|You can only build wonders from the home valley.
+Reise zuerst zurück.|Travel back first.
+eigenes Café|own café
+eigene Band|own band
+Tierpflege im Zoo|zoo keeper
+Planungsbüro|planning office
+Sportverein|sports club
+Eröffne alle fünf Weltwunder.|Open all five wonders.
+Neues Land gekauft|New land bought
+Bauphase # von #|Phase # of #
+Diese Phase braucht|This phase needs
+Phase bezahlen #|Pay for phase #
+Im Bau|Under construction
+Der Bauzug holt Material aus dem Lager.|The works train fetches material from storage.
+Baustellen gehen vor.|Building sites come first.
+Weiterbauen|Continue
+Talstation ausheben|Dig out the valley station
+Talstation bauen|Build the valley station
+Weg zum Gipfel|Path to the peak
+Erste Stützen|First pylons
+Hohe Stützen|Tall pylons
+Gipfelstation|Peak station
+Tragseil spannen|Stretch the cable
+Gondeln einhängen|Hang the gondolas
+Baugrube|Excavation
+Bodenplatte|Base slab
+Unterrang|Lower tier
+Mittelrang|Middle tier
+Oberrang|Upper tier
+Dachring|Roof ring
+Rasen und Licht|Pitch and lights
+# Meter tiefe Pfähle|Piles # metres deep
+Sockel|Base
+Bis # Meter|Up to # metres
+Aussichtsdeck|Viewing deck
+Spitze auf # Meter|Spire at # metres
+Boden vorbereiten|Prepare the ground
+Wasserbecken|Water basin
+Kleine Kuppel|Small dome
+Mittlere Kuppel|Medium dome
+Große Kuppel|Large dome
+Klimatechnik|Climate systems
+Wege und Brücken|Paths and bridges
+# Pflanzen|# plants
+Sperrgebiet einrichten|Set up the restricted area
+Montagehalle|Assembly hall
+Kontrollzentrum|Control centre
+Startrampe|Launch pad
+Treibstofftanks|Fuel tanks
+Startturm|Launch tower
+Rakete bauen|Build the rocket
+Letzte Prüfung|Final check
+Bauweise|method
+Die Bauweise passt nicht gut.|The method is not a good fit.
+Der Bau dauert länger.|Building takes longer.
+Die Bauweise passt.|The method fits.
+Pünktlich, wenn du in #:# fertig bist|On time if you finish within #:#
+Der Termin ist vorbei|The deadline has passed
+Übergeben #|Hand over #
+Sterne # von #|stars # of #
+Straßen dorthin baust du unter „Bauen“.|You build roads there under “Build”.
+Ein Hügel kostet # und bringt Stein und Lehm ins Lager.|A hill costs # and puts stone and clay into storage.
+Bringt # im Monat|Earns # a month
+Eröffnet|Open
+Rakete starten|Launch rocket
+Endziel erreicht|Final goal reached
+Alle fünf Weltwunder stehen.|All five wonders are standing.
+Starte unter „Aufträge“, „Weltwunder“ eine Rakete.|Launch a rocket under “Jobs”, “Wonders”.
+bisher # von # Sternen|# of # stars so far
+Beim zweiten Mal gibt es weniger Geld|The second time pays less
+Forschungsstation im Regenwald|Rainforest research station
+In der Regenzeit steht der Waldboden zwei Meter unter Wasser.|In the rainy season the forest floor is two metres under water.
+Auf Stelzen|On stilts
+Wärmekraftwerk|Geothermal plant
+Orkane mit # Kilometern pro Stunde reißen alles mit, was vorsteht.|Gales of # kilometres an hour tear off anything that sticks out.
+Sturmflutwehr|Storm surge barrier
+Der Boden ist weich wie Pudding.|The ground is soft as pudding.
+Fester Sand liegt erst in # Metern Tiefe.|Firm sand only starts # metres down.
+Winterhafen|Winter harbour
+Acht Monate Frost.|Eight months of frost.
+Ohne Schutz friert innen jede Leitung ein.|Without protection every pipe inside freezes.
+Tunnel durch die Alpen|Tunnel through the Alps
+Zwei Kilometer harter Granit liegen zwischen beiden Tälern.|Two kilometres of hard granite lie between the two valleys.
+Tunnelbohrer|Tunnel borer
+Klinik am Berg|Mountain clinic
+Die Straße ist schmal.|The road is narrow.
+Schwere Lastwagen kommen nicht hinauf.|Heavy lorries cannot get up.
+Gartenhochhaus|Garden tower
+Enge Straßen, feuchte Hitze.|Narrow streets, humid heat.
+Die Sonne heizt jede Glasfläche auf.|The sun heats up every glass surface.
+Riesenteleskop|Giant telescope
+Das Teleskop muss ruhig stehen, obwohl hier zwei Erdplatten aneinander reiben.|The telescope has to stand still although two tectonic plates grind together here.
+Meerwasserwerk|Seawater plant
+Direkt an der Brandung, umgeben von Salz und Sand.|Right by the surf, surrounded by salt and sand.
+Höchste Stufe|Highest level
+Alle gekauft|All bought
+Wasser|Water
+Eine Straße über Wasser wird zur Brücke und kostet mehr.|A road across water becomes a bridge and costs more.
+Häuser am Ufer bringen # % mehr Miete.|Houses on the shore bring # % more rent.
+Hügel|Hill
+Trag ihn ab, um Platz zu schaffen.|Level it to make room.
+Du bekommst Stein und Lehm.|You get stone and clay.
+Abtragen #|Level #
+Schöne Lage am Wasser.|A lovely spot by the water.
+Geschichte|Story
+Gutes Ende|Happy ending
+„Ich melde mich bald wieder bei dir.“|“I will get back to you soon.”
+„Ich bin gestern hergezogen und suche Arbeit. Gibt es hier freie Stellen?“|“I moved here yesterday and I am looking for work. Are there any openings?”
+„Ich habe eine Stelle in der Bäckerei! Jetzt fehlt mir noch eine gemütliche Wohnung.“|“I got a job at the bakery! Now I just need a cosy flat.”
+„Mein Traum ist ein eigenes Café. Entwirfst du mir ein Geschäftshaus?“|“My dream is a café of my own. Will you design a shop building for me?”
+„Das Café läuft! Meine Gäste hätten gern einen Park vor der Tür.“|“The café is doing well! My guests would love a park outside the door.”
+„Das Café wird ein Jahr alt. Feiern wir mit der ganzen Stadt?“|“The café turns one. Shall we celebrate with the whole town?”
+Lena führt jetzt das beliebteste Café der Stadt.|Lena now runs the most popular café in town.
+„Ich übe Gitarre im Treppenhaus, und alle schimpfen. Ein Park wäre die Rettung.“|“I practise guitar in the stairwell and everyone complains. A park would save me.”
+„Im Park blieben Leute stehen! Ich möchte einmal auf einem richtigen Fest spielen.“|“People stopped to listen in the park! I would love to play at a real festival.”
+„Wir sind jetzt zu viert. Zur Probe schleppen wir das Schlagzeug zu Fuß. Fährt hier bald ein Bus?“|“There are four of us now. We carry the drums to rehearsal on foot. Will there be a bus soon?”
+„Jeder Keller ist ausverkauft. Wir brauchen etwas Größeres.“|“Every basement is sold out. We need something bigger.”
+„Alle Karten sind weg. Jetzt fehlt nur noch der große Abend!“|“All the tickets are gone. Now we just need the big night!”
+Yusufs Band spielt jetzt vor vollen Rängen.|Yusuf’s band now plays to full houses.
+„In diesem alten Haus bin ich geboren. Bitte lass es nicht verfallen.“|“I was born in that old house. Please don’t let it fall apart.”
+„Wie schön es geworden ist! Früher gab es hier überall Grün. Fangen wir wieder damit an?“|“How lovely it has become! There used to be green everywhere here. Shall we start again?”
+„Meine Enkel glauben, Milch wächst im Regal. Die Stadt braucht einen Bauernhof.“|“My grandchildren think milk grows on shelves. The town needs a farm.”
+„Auf dem Hof helfe ich jeden Tag. Weißt du, was ich noch einmal sehen möchte? Einen Elefanten.“|“I help out at the farm every day. Do you know what I would like to see once more? An elephant.”
+Greta begrüßt jeden Morgen die ersten Besucher im Zoo.|Greta greets the first zoo visitors every morning.
+„Ich will Häuser planen, aber die Abendschule ist überfüllt.“|“I want to design houses, but the evening school is full.”
+„Bestanden! Bevor ich plane, will ich verstehen, wie gebaut wird. Packst du mit mir an?“|“I passed! Before I design, I want to understand how things are built. Will you lend a hand with me?”
+„Jetzt suche ich eine Stelle in einem Büro. Gibt es bald mehr davon?“|“Now I am looking for a job in an office. Will there be more of them soon?”
+„Mein erster Auftrag! Darf ich eines deiner Häuser umbauen?“|“My first commission! May I convert one of your buildings?”
+Kemal plant jetzt mit dir die Häuser von morgen.|Kemal now designs the houses of tomorrow with you.
+„Ich erwarte Zwillinge, und wir wohnen zu dritt in einem Zimmer.“|“I am expecting twins, and three of us share one room.”
+„Die Zwillinge sind da! Aber die LKW vor dem Fenster wecken sie jede Nacht.“|“The twins are here! But the lorries outside the window wake them every night.”
+„Mit dem Kinderwagen komme ich nirgends durch. Ein paar neue Straßen würden helfen.“|“I can’t get through anywhere with the pram. A few new roads would help.”
+„Ich möchte Kindern helfen, gesund zu werden. Dafür braucht die Stadt mehr Betten.“|“I want to help children get well. For that the town needs more beds.”
+Ines leitet jetzt die Kinderklinik.|Ines now runs the children’s hospital.
+„Ich laufe jeden Morgen im Kreis, weil unsere Straße im Nichts endet.“|“I run in circles every morning because our road leads nowhere.”
+„Mein Trainer sagt, ich habe Talent. Aber wir trainieren auf einem Parkplatz.“|“My coach says I have talent. But we train in a car park.”
+„Ich darf bei der Meisterschaft starten! Nur hat unsere Stadt kein Stadion.“|“I get to compete in the championship! But our town has no stadium.”
+„Das Finale ist am Abend. Kannst du das Stadion oder ein anderes Wahrzeichen beleuchten?“|“The final is in the evening. Can you light up the stadium or another landmark?”
+Jonas läuft jetzt für die Stadt bei den Weltspielen.|Jonas now runs for the town at the World Games.
+Eigene Geschäftshäuser|Own shop buildings
+Bauernhöfe|Farms
+Zoos|Zoos
+Stadien|Stadiums
+Plätze in der Klinik|Hospital places
+Lena Haas ist in die Stadt gezogen.|Lena Haas has moved to town.
+Yusuf Tran ist in die Stadt gezogen.|Yusuf Tran has moved to town.
+Greta Falk ist in die Stadt gezogen.|Greta Falk has moved to town.
+Kemal Berger ist in die Stadt gezogen.|Kemal Berger has moved to town.
+Ines Costa ist in die Stadt gezogen.|Ines Costa has moved to town.
+Jonas Weber ist in die Stadt gezogen.|Jonas Weber has moved to town.
+Tage in Folge|Days in a row
+Fertig.|Done.
+Übergib das Bauwerk unter „Aufträge“, „Welt“.|Hand it over under “Jobs”, “World”.
+Bauphase # von # geschafft|Phase # of # done
+Weltwunder eröffnet|Wonder opened
+Es bringt # im Monat.|It earns # a month.
+Das Raumfahrtzentrum steht.|The space centre is standing.
+Du kannst deine erste Rakete starten!|You can launch your first rocket!
+Drei, zwei, eins, Start!|Three, two, one, lift-off!
+Die Rakete ist schon unterwegs.|The rocket is already on its way.
+Dein Flughafen ist eröffnet.|Your airport is open.
+Jetzt steht dir die Welt offen!|Now the world is open to you!
+Wirklich abbrechen?|Really cancel?
+Baue den Flughafen.|Build the airport.
+Danach kannst du zum Weltkonzern aufsteigen.|After that you can rise to global corporation.`);
+NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');

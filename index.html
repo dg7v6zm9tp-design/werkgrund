@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Werkgrund Bauspiel</title>
+<meta name="claude:search" content="Werkgrund ist ein Aufbauspiel im Browser über ein eigenes Bauunternehmen, mit Tutorial, Kampagne, Szenarien und drei Spielständen. Man gründet eine Firma, setzt Straßen und Gebäude frei auf eine 3D-Karte, verarbeitet Rohstoffe in einer 2D-Fabrik und versorgt eine wachsende Stadt in vier Regionen, von der Hütte über den Flughafen bis zum Weltkonzern mit Raketenstart. Mit Landkauf, fünf Weltwundern, Weltaufträgen in zwölf Ländern, Bewohnern mit Geschichten, Tieren, Tagesaufgaben, Entscheidungen, Bauleiter, Entwurf, Einrichtung und Umbau eigener Gebäude, Qualitätsstufen, Fernhandel, Festen bei Nacht, begehbarer Firmenzentrale, 20 Fabrikrätseln, Minispielen, Börse, Bestenliste und Online-Speicher, auf Deutsch und Englisch. Auch: Tycoon, Factory Builder, Wirtschaftssimulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="menu">
+<header>
+  <div class="fig firm"><b id="firm">Werkgrund</b><span id="stageno">Rohstoffhändler</span></div>
+  <div class="fig"><b id="money">0 €</b><span>Kasse</span></div>
+  <div class="fig"><b id="rep">0</b><span>Ruf</span></div>
+  <button id="snd" data-a="snd" data-x="">Ton aus</button>
+  <div id="speed" role="group" aria-label="Spieltempo"></div>
+</header>
+<div id="goal"></div>
+<main>
+  <section id="view">
+    <canvas id="world" aria-label="3D-Karte mit Abbaustellen, Lager, Fabrik und Baustellen"></canvas>
+    <div id="labels"></div>
+    <div id="cam"><button data-c="rl" aria-label="Karte nach links drehen">↺</button><button data-c="rr" aria-label="Karte nach rechts drehen">↻</button><button data-c="in" aria-label="Näher heran">+</button><button data-c="out" aria-label="Weiter weg">−</button></div>
+    <p id="no3d" hidden>Die 3D-Karte kann in diesem Browser nicht angezeigt werden. Über die Menüs lässt sich das Spiel trotzdem bedienen.</p>
+    <div id="hall" hidden><canvas id="fab" aria-label="Fabrikhalle mit Raster"></canvas></div>
+    <div id="place" hidden></div>
+    <div id="hud" hidden><button class="btn" data-a="unwalk" data-x="">Rundgang beenden</button><div class="pad"><button data-w="l" aria-label="Nach links drehen">↺</button><button data-w="f" aria-label="Vorwärts">↑</button><button data-w="b" aria-label="Rückwärts">↓</button><button data-w="r" aria-label="Nach rechts drehen">↻</button></div></div>
+    <div id="shot" hidden><img id="pic" alt="Dein Foto" hidden><div class="acts"><button class="btn go" data-a="snap" data-x="">Foto machen</button><button class="btn alt" data-a="unphoto" data-x="">Schließen</button></div></div>
+    <div id="toast" role="status"></div>
+  </section>
+  <div id="side"><div id="subs" role="navigation" aria-label="Untermenü"></div><aside id="panel"></aside></div>
+</main>
+<section id="mini" role="dialog" aria-modal="true" aria-labelledby="minih" hidden><div><h2 id="minih"></h2><p id="minit"></p><canvas id="minic"></canvas><div id="minib" class="acts"></div><button class="btn alt" data-a="mclose" data-x="">Abbrechen</button></div></section>
+<section id="deko" role="dialog" aria-modal="true" aria-label="Einrichten" hidden><div><canvas id="dekoc"></canvas><div id="dekop"></div></div></section>
+<section id="evt" role="dialog" aria-modal="true" aria-labelledby="evh" hidden></section>
+<nav id="tabs" aria-label="Hauptmenü"></nav>
+<section id="home"><div><h1>Werkgrund</h1><p>Das Spiel wird geladen …</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="game.js"></script>
+<script src="factory.js"></script>
+<script src="plus.js"></script>
+<script src="more.js"></script>
+<script src="extra.js"></script>
+<script src="late.js"></script>
+<script src="goals.js"></script>
+<script src="puzzle.js"></script>
+<script src="mini.js"></script>
+<script src="lang.js"></script>
+<script src="sound.js"></script>
+<script src="nature.js"></script>
+<script src="world.js"></script>
+<script src="ui.js"></script>
+</body></html>
