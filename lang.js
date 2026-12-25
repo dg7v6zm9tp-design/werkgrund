@@ -2336,6 +2336,34 @@ Gesamtfortschritt # %. Belohnung #|Overall progress # %. Reward #
 # h # min gespielt, # % geschafft|# h # min played, # % complete
 # h # min gespielt|# h # min played
 #, # frei|#, # free
+Januar|January
+Februar|February
+April|April
+August|August
+September|September
+Oktober|October
+November|November
+Dezember|December
+#. Januar|# January
+#. Februar|# February
+#. März|# March
+#. April|# April
+#. Mai|# May
+#. Juni|# June
+#. Juli|# July
+#. August|# August
+#. September|# September
+#. Oktober|# October
+#. November|# November
+#. Dezember|# December
+noch #:# bis|#:# until
+Datum und Restzeit stehen immer ganz oben.|The date and time left are always at the very top.
+Nächste Lieferung am|Next delivery on
+letzte Lieferung am|last delivery on
+Es fehlen # t|# t missing
+Es fehlen # m³|# m³ missing
+Es fehlen # Stück|# missing
+Angebot gilt noch #:#|Offer valid for #:#
 # m|# m
 Wohnung|Flat
 Büro|Office

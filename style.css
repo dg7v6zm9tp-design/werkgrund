@@ -148,6 +148,10 @@ header,.btn.go,#goal button:first-child,.tools [aria-pressed=true],.modes [aria-
 @media(max-width:480px){.large header,.large #goal,.large #tabs{zoom:1.04}}
 /* Kompakte Karte unter Kette und Baum, damit auf dem Handy mehr vom Bild zu sehen ist */
 @media(max-width:820px){#panel .cg>.rcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 12px}#panel .cg>.rcard>*{grid-column:1}#panel .cg>.rcard>.bar,#panel .cg>.rcard>small{grid-column:1/-1}#panel .cg>.rcard p{margin:2px 0}#panel .cg>.rcard small{margin:0}#panel .cg>.rcard>.btn{grid-column:2;grid-row:1/span 2;width:auto;max-width:150px;white-space:normal;line-height:1.15}}
+/* Datum: auf dem Computer neben Kasse und Ruf, auf dem Handy als schmale Zeile darunter */
+#date{display:grid;grid-template-columns:auto;min-width:168px;font-variant-numeric:tabular-nums}#date b{font-size:20px;line-height:1.1;white-space:nowrap}#date span{font-size:13px;line-height:1.1;white-space:nowrap}#date em{font-style:normal}#date i{display:block;height:5px;border-radius:3px;background:#0003;overflow:hidden;margin:2px 0 3px}#date u{display:block;height:100%;background:#1f2226}.pz #date{display:none}
+@media(max-width:520px){header{display:grid;grid-template-columns:auto auto auto}}
+@media(max-width:920px){#date{order:9;width:100%;grid-column:1/-1;grid-template-columns:auto minmax(30px,1fr) auto;gap:10px;align-items:center;min-width:0}#date b{font-size:15px;font-family:inherit;font-weight:600}#date span{font-size:14px}#date i{margin:0;height:6px}}
 /* Fortschritt */
 .ring{flex:none}.ring text{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
 .prog{display:flex;width:100%;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:4px}.prog b{display:block;font-size:22px}.prog small{font-weight:400;font-size:14px;color:var(--mut)}
