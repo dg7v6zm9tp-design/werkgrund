@@ -18,9 +18,9 @@ let evO=null; // Antworten der laufenden Entscheidung, damit Preise während der
 const evOpt=()=>S.ev.k?evO?.k===S.ev.k?evO.o:(evO={k:S.ev.k,o:EV[S.ev.k].o()}).o:[];
 function evDo(i){const o=evOpt()[i];if(!o||o.c&&!pay(Math.round(o.c)))return false;const r=o.f();S.ev={k:'',t:700+R()*700,l:S.ev.k};evO=null;S.cnt.ev++;emit('toast',r||o.n+': '+o.s);return true}
 // Bauleiter: übernimmt Routine gegen Gehalt
-const BOT={hand:{n:'Fertige Bauten übergeben',d:'Baumängel lässt er vorher beheben'},acc:{n:'Feste Aufträge annehmen',d:'Etappenziele zuerst, sonst was sich lohnt. Nur wenn du das Material hast oder herstellst'},bid:{n:'Angebote abgeben',d:'Bietet auf jede offene Ausschreibung'},reno:{n:'Eigene Gebäude sanieren',d:'Sobald der Zustand unter 70 % fällt'}},botOn=()=>Object.keys(BOT).some(k=>S.bot[k]),botPay=()=>botOn()?[0,0,0,30e3,90e3,250e3,1e6][S.stage]:0;
+const BOT={hand:{n:'Fertige Bauten übergeben',d:'Baumängel lässt er vorher beheben'},acc:{n:'Feste Aufträge annehmen',d:'Etappenziele zuerst, sonst was sich lohnt. Nur wenn du das Material hast oder herstellst'},bid:{n:'Angebote abgeben',d:'Bietet auf jede offene Ausschreibung'},reno:{n:'Eigene Gebäude sanieren',d:'Sobald der Zustand unter 70 % fällt'}},botOn=()=>Object.keys(BOT).some(k=>S.bot[k]),botPay=()=>botOn()&&!S.chef?[0,0,0,30e3,90e3,250e3,1e6][S.stage]:0;
 const makes=m=>S.stock[m]>0&&MAT[m].raw||Object.values(S.cells).some(c=>PARTS[c.t].out===m&&ordOf(c.t)!==0);
-function bot(){if(S.stage<3||!botOn())return;
+function bot(){if(S.chef||S.stage<3||!botOn())return;
  if(S.bot.hand)S.sites.forEach((s,i)=>{if(!s||s.p<1||s.des)return;if(s.def&&S.money>defC(s))ACT.fixDef(i);if(!s.def)ACT.hand(i)});
  if(S.bot.bid&&S.deals.length<2)S.tend.forEach((t,i)=>{if(!t.bid)ACT.bid(i)});
  if(S.bot.reno)for(const k in S.map){const b=S.map[k];if(b.k==='b'&&b.own&&(b.c??1)<.7&&S.money>renoC(b)*2)ACT.reno(k)}
@@ -37,7 +37,7 @@ function stepMore(dt){stepLate(dt);stepEt(dt);stepX(dt);
 const monthMore=()=>{monthX();const p=botPay();if(p&&!pay(p)){for(const k in BOT)S.bot[k]=0;emit('toast','Für den Bauleiter fehlt Geld. Er macht Pause.')}S.rep+=Object.values(S.map).filter(t=>t.k==='mon').length*2};
 // Vermächtnis: neue Firma mit dauerhaftem Vorteil
 const LEG={geld:{n:'Erbe',d:'250.000 € mehr Startgeld'},bau:{n:'Handwerk',d:'Baustellen 10 % schneller'},pay:{n:'Guter Name',d:'5 % mehr Geld je Auftrag'},min:{n:'Bergmannsglück',d:'Abbau 15 % schneller'}},legN=()=>Object.values(S.leg).reduce((a,b)=>a+b,0),canHeir=()=>S.built.includes('airport')&&S.mode!=='bau';
-function heirOf(k){const o=S,s=setMode(fresh(o.mode==='hart'?'hart':'frei'));s.leg={...o.leg,[k]:o.leg[k]+1};s.money+=250e3*s.leg.geld;s.ach=o.ach;s.alb=o.alb;s.name=o.name;s.color=o.color;s.logo=o.logo;s.paint=o.paint;s.tut=0;return s}
+function heirOf(k){const o=S,s=setMode(fresh(o.mode==='hart'?'hart':o.chef?'frei':'ruhe'));s.leg={...o.leg,[k]:o.leg[k]+1};s.money+=250e3*s.leg.geld;s.ach=o.ach;s.alb=o.alb;s.name=o.name;s.color=o.color;s.logo=o.logo;s.paint=o.paint;s.tut=0;return s}
 Object.assign(ACT,{
  bus(x){const k=at2(x)[1];if(S.stage>=3&&k&&canPut(k,'bus')&&pay(TILE.bus.cost)){S.map[k]={k:'bus'};touch()}},
  mon(x){const k=at2(x)[1];if(S.stage>=3&&k&&canPut(k,'mon')&&pay(TILE.mon.cost)){S.map[k]={k:'mon'};touch()}},

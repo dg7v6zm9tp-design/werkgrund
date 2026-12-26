@@ -2373,4 +2373,594 @@ Steht oft.|Often standing.
 Oft halb leer.|Often half empty.
 Es gibt zu wenig zu holen.|There is too little to collect.
 Bau eine Abbaustelle aus oder plane eine andere Route.|Upgrade a mine or plan another route.`);
+// Version 3.0: Planen, bauen, abrechnen
+rd(ENN,`Gemütlich|Relaxed
+Jana Berg|Jana Berg
+Timo Kranz|Timo Kranz
+Selma Arslan|Selma Arslan
+Marek Lindner|Marek Lindner
+Ute Planck|Ute Planck
+Deniz Kaya|Deniz Kaya
+Carla Weiss|Carla Weiss
+Oskar Reimann|Oskar Reimann
+Greta Holm|Greta Holm
+Familie Sommer|Sommer family
+Holzhof Brandt|Brandt Timber
+Stadtverwaltung|City council
+Spedition Falk|Falk Haulage
+Wohnbau Adler|Adler Homes
+Kanzlei Voss|Voss Law Firm
+Freizeit Luna|Luna Leisure
+Klinik Auental|Auental Hospital
+Landesamt für Verkehr|Transport Authority
+Energiewerk Nord|Nord Energy
+Hervorragend|excellent
+Solide|solid
+Mäßig|fair
+Schlecht|poor
+Januar|January
+Februar|February
+März|March
+April|April
+Mai|May
+Juni|June
+Juli|July
+August|August
+September|September
+Oktober|October
+November|November
+Dezember|December`);
+rd(EN,`# % mehr, wenn das Material im Schnitt mindestens „@“ ist|# % more if the materials average at least “@”
+Anfragen warten|requests waiting
+# Anfragen warten|# requests waiting
+# Anfrage wartet|# request waiting
+# Anfragen|# requests
+# Anfrage|# request
+# Gebäude für diesen Kunden|# buildings for this customer
+# Häuser brauchen Pflege|# buildings need care
+# Monate keine Miete|# months without rent
+# im Einsatz.|# in use.
+In dieser Stufe höchstens #|At most # at this stage
+# Tag|# day
+# Tage|# days
+# Tage Zeit|# days to finish
+Ruf +#.|renown +#.
+Anfrage gilt noch # Tage|Request open for # more days
+Anfrage gilt noch # Tage.|Request open for # more days.
+Anfrage gilt noch # Tag|Request open for # more day
+# Tage länger|# days longer
+# Tage schneller|# days faster
+# Tag länger|# day longer
+# Tag schneller|# day faster
+# Tage überfällig|# days overdue
+# Tag überfällig|# day overdue
+# von # Plätzen besetzt|# of # positions filled
+# von # Plätzen besetzt.|# of # positions filled.
+Gehälter|Salaries
+#. Verteile dein Team|#. Assign your team
+#. Wähle ein Vorhaben|#. Choose a focus
+#. Zusatzschichten|#. Extra shifts
+@ baut die nächsten Monate mit Krall.|@ will build with Krall for the next few months.
+@ fragt wieder bei dir an.|@ is sending you requests again.
+Eilig|In a hurry
+Verzug|Late
+noch # Tag|# day left
+noch # Tage|# days left
+@ aushärten lassen|Let the @ cure
+Kommt eine Frage auf, wartet das Spiel auf deine Entscheidung.|If a question comes up, the game waits for your decision.
+@ fahren zuerst hierher|@ come here first
+@ geht zu Ende|@ is running out
+@ hat gefehlt|@ was missing
+@ haben gefehlt|@ were missing
+@ ist erschöpft|@ is exhausted
+@ ist erschöpft.|@ is exhausted.
+Suche ein neues Vorkommen.|Look for a new deposit.
+@ vertauscht|@ mixed up
+@ zu schaffen|Comfortably doable
+erwartet @|expects @
+Etwa # Tage zu spät|About # days late
+Etwa # Tag zu spät|About # day late
+Ab Stufe # handelst du hier auch mit anderen Regionen.|From stage # you also trade with other regions here.
+Ab jetzt planst und entscheidest du.|From now on you plan and decide.
+Abbaustellen fördern # % mehr|Mines yield # % more
+Abdecken und sichern|Cover and secure it
+Ablauf planen lassen|Have the schedule planned
+Abpumpen|Pump it out
+Abrechnung @|Report for @
+Abreißen und neu mauern|Tear it down and rebuild
+Abwarten|Wait
+Alle Bauplätze sind belegt.|All building plots are taken.
+Übergib zuerst ein Gebäude.|Hand over a building first.
+Alle Mieten # % höher|All rents # % higher
+Alle Termine gehalten|Every deadline met
+Alle da|All here
+Material fehlt|Materials missing
+steht hier nur|idle here
+steht still|stopped
+fehlt gerade|running short
+Eigenes Projekt ohne Termin|Own project without a deadline
+Zahlt # % weniger|Pays # % less
+trocken und warm.|dry and warm.
+Es regnet öfter.|it rains more often.
+Kälte und Schnee stören dich nicht.|cold and snow don’t bother you.
+Schnee und Kälte bremsen den Bau um ein Viertel.|snow and cold slow building by a quarter.
+Nichts, der Monat lief rund.|Nothing, the month ran smoothly.
+Übergebene Gebäude|Buildings handed over
+Rückzahlung #|refund #
+Gerade keine Anfragen.|No requests right now.
+Such dir einen neuen Auftrag|Look for a new job
+Wartet auf deine Entscheidung|Waiting for your decision
+Alle gleichzeitig|Everyone at once
+Alle pflegen #|Care for all #
+Alles Material wird verkauft|All materials are sold
+Alles geregelt.|Everything is settled.
+Lass die Zeit laufen oder schau dich auf der Karte um.|Let time run or look around the map.
+Alles prüfen|Check everything
+Alte Leitung entdeckt|Old pipe discovered
+An die Agentur|To the agency
+An die Familie|To the family
+An zwei Stellen ist das neue @ undicht.|The new @ leaks in two places.
+An zwei Stützen ist die Last größer als geplant.|Two columns carry more load than planned.
+Jeden Monat planen, auf der Baustelle entscheiden, Termine halten|Plan every month, make decisions on site, meet deadlines
+Andere Aufträge suchen|Look for other jobs
+Anspruchsvoll|Demanding
+Anspruchsvoll.|Demanding.
+Erwartet hohe Güte und zahlt # % mehr|Expects high quality and pays # % more
+Erwartet hohe Güte und zahlt # % mehr.|Expects high quality and pays # % more.
+Will Güte @|Wants quality: @
+@ beginnen|Start @
+Auf Erfahrung vertrauen|Trust your experience
+Auf Glück hoffen|Hope for luck
+Auf Tauwetter warten|Wait for a thaw
+Auf dem Gerüst sind es # Grad.|It is # degrees on the scaffolding.
+Auftragssumme #.|Contract value #.
+Aufwendig begradigen|Straighten it at some cost
+Deine Firma läuft gemütlich, fast alles geht von allein|Your company runs at a relaxed pace, almost everything happens by itself
+Auslastung|Use of capacity
+Ausnahme beantragen|Apply for an exemption
+Ausschalten|Turn off
+Einschalten|Turn on
+@, @ und andere Regionen|@, @ and other regions
+Bahn, @ und andere Regionen|Railway, @ and other regions
+Bauleitung|Site management
+Bauleitung.|Site management.
+Beliebt bei den Kunden.|Popular with customers.
+Gründlich, aber langsam.|Thorough but slow.
+Hält das Geld zusammen.|Keeps costs down.
+Schnell, aber mit mehr Mängeln.|Fast, but with more defects.
+Gründlich, aber langsam|Thorough but slow
+Schnell, aber mit mehr Mängeln|Fast, but with more defects
+Beliebt bei den Kunden|Popular with customers
+Hält das Geld zusammen|Keeps costs down
+Einteilung.|Scheduling.
+Verteilt Team, Baumaschinen, Schichten und Bauleitungen.|Assigns the team, machines, shifts and site managers.
+Produktion.|Production.
+Stellt nach Bedarf her und wartet die Maschinen.|Produces to demand and services the machines.
+Hausverwaltung|Property management
+Hausverwaltung.|Property management.
+Kümmert sich um Mieter und hält die Häuser in Schuss.|Looks after tenants and keeps the buildings in good shape.
+Vertrieb|Sales
+Vertrieb.|Sales.
+Nimmt passende Aufträge an und gibt Angebote ab.|Accepts suitable jobs and submits bids.
+Geologie.|Geology.
+Sucht neue Vorkommen, bevor die alten leer sind.|Finds new deposits before the old ones run dry.
+Baustellen ohne Kolonne|Sites without a crew
+Baustoffe zukaufen kostet # % weniger|Buying in materials costs # % less
+Baut mit Krall|Builds with Krall
+Bautempo #× mit @|Building speed #× with @
+Bautempo #×.|Building speed #×.
+noch ohne Team|no team yet
+Zukaufen kostet deutlich mehr als selbst herstellen, spart aber Zeit.|Buying in costs much more than making it yourself, but it saves time.
+Der Kunde ist enttäuscht.|The customer is disappointed.
+Bei diesem Wind sollte kein @ arbeiten.|No @ should work in this wind.
+Bei minus acht Grad bindet der @ nicht richtig ab.|At minus eight degrees the @ does not set properly.
+Bei uns sind es zwölf Grad, und die Kinder schlafen in Mützen.|It is twelve degrees in here, and the children sleep in woolly hats.
+Belohnungen und Kredite|Rewards and loans
+Beschwerde der Nachbarn|Complaint from the neighbours
+Beste Qualität|Best quality
+Betriebskosten|Running costs
+Bewerbungen|Applications
+Billig|Cheap
+Billige Restware|Cheap leftover stock
+Bis zu drei Sterne im Monat|Up to three stars a month
+Gewinnziel, Termine und zufriedene Kunden.|profit target, deadlines and happy customers.
+Gewinnziel|Profit target
+Gewinnziel im @|Profit target for @
+Bisher|So far
+Alle Übergaben mit mindestens # Sternen|All handovers with at least # stars
+Kein Gebäude übergeben|No building handed over
+Prämie für deine Sterne|Bonus for your stars
+Ziele im @|Goals for @
+Alle Termine halten|Meet every deadline
+Kolonne fehlt|No crew assigned
+Weit hinter dem Plan|Far behind schedule
+Jeder Stern bringt # und Ruf.|Each star brings # and renown.
+Bringt #|Brings #
+Dachdecker mit freier Woche|Roofers with a free week
+Darauf weiterbauen|Build on top of it
+Das @ ist gegossen.|The @ has been poured.
+Wie lange darf es ruhen?|How long may it rest?
+Das Fernsehen ist da|The TV crew is here
+Das Spiel wartet auf deine Entscheidungen|The game waits for your decisions
+Das Team bietet an, auch abends zu arbeiten.|The team offers to work evenings too.
+Das Team kann am Wochenende durcharbeiten.|The team can work through the weekend.
+Das Vertrauen siehst du unter „Aufträge“, „Kunden“.|You can see trust under “Jobs”, “Customers”.
+Das Wasser läuft die Treppe hinunter.|Water is running down the stairs.
+Das hat dich gebremst|What slowed you down
+Dazuholen|Bring them in
+Dein Team|Your team
+Deine Bank|Your bank
+Deine Firma läuft jetzt gemütlich.|Your company now runs at a relaxed pace.
+Deine erste @ steht! Ab jetzt planst du jeden Monat, entscheidest auf den Baustellen und bekommst am Ende eine Abrechnung.|Your first @ is finished! From now on you plan every month, make decisions on your sites and get a report at the end.
+Unter „Heute“ steht immer, was ansteht.|“Today” always shows what needs doing.
+Dem @ die Bergung bezahlen|Pay the @ to recover it
+Den @ gibt es ab Stufe #, @.|The @ is available from stage #, @.
+@ wartet die Maschinen jeden Monat.|@ services the machines every month.
+Der @ braucht einen @.|The @ needs a @.
+Stell ihn unter „Firma“, „Team“ ein.|Hire one under “Company”, “Team”.
+Der @ kommt nicht weiter.|The @ cannot get any further.
+Unter dem @ liegt harter Fels.|There is hard rock beneath the @.
+Der Boden ist gefroren|The ground is frozen
+Der Brandschutz|Fire safety
+Der Dachstuhl steht.|The roof frame is up.
+Das Team möchte feiern.|The team wants to celebrate.
+Der Kunde fragt nach Solarzellen.|The customer asks about solar panels.
+Der Kunde möchte mehr Licht|The customer wants more light
+Der Kunde steht vor der Tür und möchte schon hinein.|The customer is at the door and would like to come in already.
+Der Lärm beginnt ihnen zu früh am Morgen.|The noise starts too early in the morning for them.
+Der Maler hat das Treppenhaus grün gestrichen.|The painter has painted the stairwell green.
+Der Plan für diesen Monat steht.|This month’s plan is set.
+Am Ersten planst du neu.|You plan again on the first.
+Der Prüfer verlangt breitere Fluchtwege.|The inspector demands wider escape routes.
+Der Putz trocknet nicht|The plaster won’t dry
+Der Trompeterin kündigen|Give the trumpeter notice
+Der Zulieferer streikt|The supplier is on strike
+Knappe Termine bringen mehr Geld.|Tight deadlines bring more money.
+Neue Anfragen kommen laufend dazu.|New requests keep coming in.
+Die Ausstattung|The interior fittings
+Die Berufsschule fragt nach Plätzen auf deiner Baustelle.|The trade school asks for places on your site.
+Die Bohrungen haben drei Stellen gefunden|The test drillings found three places
+Die Fassade bröckelt|The façade is crumbling
+Die Heizung ist ausgefallen|The heating has failed
+Die Häuser in der Nachbarschaft sind teurer geworden.|Homes in the neighbourhood have become more expensive.
+Die Kasse ist leer|The till is empty
+Die Mieter machen lassen|Leave it to the tenants
+Die Rechnungen lassen sich gerade nicht bezahlen.|The bills can’t be paid right now.
+Wir finden eine Lösung.|We will find a solution.
+Die Statikerin hat Fragen|The structural engineer has questions
+Die Wände sind noch feucht, die Maler warten.|The walls are still damp and the painters are waiting.
+Die Zeit läuft weiter, sobald dein Plan steht|Time moves on as soon as your plan is set
+Diese Anfrage ist abgelaufen.|This request has expired.
+Diesen Monat eingeladen|Invited this month
+Dir fehlt|You are short of
+Drei Azubis|Three apprentices
+Drumherum bauen|Build around it
+Du entscheidest selbst|You decide yourself
+Du planst jeden Monat, entscheidest auf den Baustellen und hältst Termine ein.|You plan every month, make decisions on your sites and meet deadlines.
+Du stellst sie unter „Firma“, „Führung“ ein.|You hire them under “Company”, “Management”.
+Du verteilst das Team auf die Baustellen.|You assign the team to the sites.
+Später kann das eine Führungskraft übernehmen.|Later a manager can take over.
+Durcharbeiten|Work through
+Eilig.|In a hurry.
+Hat # % weniger Zeit und zahlt # % mehr.|Has # % less time and pays # % more.
+Hat # % weniger Zeit und zahlt # % mehr|Has # % less time and pays # % more
+Eimer darunterstellen|Put a bucket underneath
+Ein @ zum Ausleihen|A @ to borrow
+Mit Mängeln zahlt der Kunde weniger, und eine Reklamation ist wahrscheinlich.|With defects the customer pays less, and a complaint is likely.
+Ein Bauplatz ist frei|A building plot is free
+Ein Gutachten gibt Sicherheit, kostet aber Geld.|A survey gives certainty but costs money.
+Ein Haus braucht Pflege|One building needs care
+Ein Händler bietet Mauersteine zum halben Preis an.|A trader offers bricks at half price.
+Ein Kamerateam möchte die Baustelle filmen.|A camera team wants to film the site.
+Ein Kollege leiht dir für ein paar Tage seinen größten @.|A colleague will lend you their biggest @ for a few days.
+Ein Monat keine Miete|One month without rent
+Ein Nest im Dachstuhl|A nest in the roof frame
+Ein Turmfalke brütet genau über dem Eingang.|A kestrel is nesting right above the entrance.
+Einbauen|Install them
+Eine Wand steht drei Zentimeter aus dem Lot.|A wall is three centimetres out of true.
+Eine Anzeige bringt sofort neue Anfragen|An advert brings new requests at once
+Eine Familie und eine Werbeagentur wollen dieselben Räume.|A family and an advertising agency want the same rooms.
+Eine Firma aus dem Nachbarort hat gerade Zeit.|A company from the next town has time right now.
+Eine Führungskraft nimmt dir Arbeit ab|A manager takes work off your hands
+Eine Kolonne ist frei|One crew is free
+# Kolonnen sind frei|# crews are free
+Eine Prüferin geht mit dir durch das Haus, bevor der Kunde kommt.|An inspector walks through the building with you before the customer comes.
+Eine Zusatzschicht macht eine Linie # % schneller.|An extra shift makes a line # % faster.
+Vergeben|Assigned
+Einen Tag Zeit nehmen|Take a day for it
+Einstellen|Hire
+Einstellen #|Hire #
+Einteilen|Assign
+Endspurt|Final push
+Entlassen|Dismiss
+Entscheiden|Decide
+Entscheidung offen|Decision pending
+Erfahrung +# für alle|Experience +# for everyone
+Baustellen # % langsamer|sites # % slower
+Ergebnis im Monat|Result for the month
+Ergiebige Ader|Rich vein
+Ersatz einfliegen lassen|Fly in replacements
+Erschöpft.|Exhausted.
+Fördert nur noch # %|Yields only # %
+Fördert nur noch # %.|Yields only # %.
+Ertrag # %|Yield # %
+Es liegen dreißig Zentimeter, und es schneit weiter.|There are thirty centimetres and it is still snowing.
+Es tropft|It’s dripping
+Fabrik # % schneller|Factory # % faster
+Verschleiß doppelt|double wear
+Falsche Farbe|Wrong colour
+Geduldig|Patient
+Geduldig.|Patient.
+Fassade erneuern|Renew the façade
+Fehlendes zukaufen #|Buy what’s missing #
+Fels im Boden|Rock in the ground
+Feste planst du unter „Firma“, „Stadt“.|You plan festivals under “Company”, “City”.
+Feste und Beleuchtung|Festivals and lighting
+Flacher gründen|Shallower foundations
+Folgen deiner Entscheidungen|Results of your decisions
+Früh anfangen, mittags Pause|Start early, break at midday
+gutes Bauwetter.|good building weather.
+Löhne und Betrieb kosten diesen Monat etwa #.|Wages and running costs are about # this month.
+Förderschicht|Mining shift
+Führung|Management
+Führungskräfte|Managers
+Führungskräfte gibt es ab Stufe #, @.|Managers are available from stage #, @.
+Führungskräfte nehmen dir Aufgaben ab, jede auf ihre Art.|Managers take tasks off your hands, each in their own way.
+Bauleitungen entscheiden auf ihrer Baustelle selbst und übergeben fertige Gebäude.|Site managers make the decisions on their site and hand over finished buildings.
+Ab Erfahrung # schaffen sie zwei Baustellen.|From experience # they can handle two sites.
+Garten anlegen|Create a garden
+Gibt dir # % mehr Zeit und zahlt # % weniger.|Gives you # % more time and pays # % less.
+Gibt dir # % mehr Zeit und zahlt # % weniger|Gives you # % more time and pays # % less
+Gegen Aufpreis|For a surcharge
+Gehört dir, steht aber gerade leer.|It is yours but currently empty.
+Gekauft und ausgebaut|Bought and expanded
+Geld|Money
+Genau|Exact
+Genau.|Exact.
+Verspätung kostet doppelt Vertrauen|Lateness costs double trust
+Verspätung kostet doppelt Vertrauen.|Lateness costs double trust.
+Gestern lag ein Stück Putz auf dem Gehweg.|Yesterday a piece of plaster was lying on the pavement.
+Gleich lassen|Leave as is
+Grabung abwarten|Wait for the dig
+Großeinkauf|Bulk buying
+Großes Fest|Big party
+Großes Vorkommen|Large deposit
+Gutachten bestellen|Order a survey
+Güte|Quality
+Güte #|quality #
+Güte +#|quality +#
+Güte @|quality: @
+Güte +# auf jeder Baustelle|Quality +# on every site
+Risiko halbiert|risk halved
+# % langsamer|# % slower
+Halte den Termin ein, der bei jeder Baustelle steht.|Meet the deadline shown for every site.
+Heizlüfter verteilen|Hand out fan heaters
+Heizmatten auslegen|Lay out heating mats
+Hinter dem Haus ist doch noch Platz.|There is still room behind the building.
+Hitzewelle|Heatwave
+Hochbeete aufstellen|Set up raised beds
+Hochwertig|High-quality
+Sparsam.|Thrifty.
+Schaut weniger auf Güte und zahlt # % weniger|Cares less about quality and pays # % less
+Schaut weniger auf Güte und zahlt # % weniger.|Cares less about quality and pays # % less.
+Im Erdgeschoss sollen die @ größer werden.|The @ on the ground floor should be larger.
+Im Zeitplan|On schedule
+Im dritten Stock wird jede Nacht Trompete geübt.|Someone practises the trumpet every night on the third floor.
+Im vierten Stock schwankt das Gerüst.|The scaffolding sways on the fourth floor.
+In den Wänden zeigen sich Risse, und eine Tür klemmt.|Cracks are showing in the walls and a door is jamming.
+Ingenieur|Engineer
+Ist der Boden fest genug?|Is the ground firm enough?
+Je schlechter der Zustand, desto weniger Miete|The worse the condition, the lower the rent
+Kaufen, Routen, Auslastung|Buying, routes, use of capacity
+Kaum pünktlich zu schaffen|Hardly doable on time
+Kein Platz|No room
+Keine|None
+Keine Zeit|No time
+Keine weiteren Folgen|No further effects
+Kette ansehen|View the chain
+Kolonnen|Crews
+Kostet Zinsen|Costs interest
+Kredit aufnehmen|Take out a loan
+Kunden|Customers
+Kunden ab # Vertrauen|Customers with # trust or more
+Kundenbesuche|Customer visits
+Vertrauen aller Kunden +#|Trust of all customers +#
+Kurz anstoßen|A quick toast
+Lager räumen|Clear the store
+Leitet # von # Baustellen.|Runs # of # sites.
+Löhne # % und Betriebskosten # % niedriger|Wages # % and running costs # % lower
+Löhne und Betrieb|Wages and running costs
+Maler, Elektriker und Fliesenleger stehen sich im Weg.|Painters, electricians and tilers are in each other’s way.
+Material und mehr|Materials and more
+Mauern aus alter Zeit|Ancient walls
+Miete dauerhaft +# %|Rent up # % for good
+Mieten|Rents
+Mieten anpassen|Adjust the rents
+Mieter|Tenants
+Mieterfest|Tenants’ party
+Mit Zuschlag bezahlen|Pay extra for it
+Mitten im Baufeld liegt eine Leitung, die in keinem Plan steht.|There is a pipe in the middle of the site that is on no plan.
+Monatsplan|Monthly plan
+Monatsplan @|Plan for @
+Monatssterne|Monthly stars
+Morgen soll es stürmen, und das @ ist erst halb fertig.|A storm is forecast for tomorrow and the @ is only half finished.
+Mängel zu # %|Defects # % likely
+Nach Bedarf, braucht Produktionsleitung|To demand, needs a production manager
+# % gibt es bei der Übergabe, je nach Sternen etwas mehr oder weniger.|You get # % at handover, slightly more or less depending on the stars.
+Verspätung kostet jeden Tag Geld und Vertrauen.|Every day late costs money and trust.
+Nacheinander arbeiten lassen|Let them work one after another
+Nachlass anbieten|Offer a discount
+Nachtschicht, bis es dicht ist|Night shift until it is sealed
+Netz spannen|Put up a net
+Neu aufbauen|Set it up again
+Neu berechnen lassen|Have it recalculated
+Neu eindecken|Re-cover it
+Neu streichen|Repaint
+Neue Aufträge|New jobs
+Neue Kunden zahlen # % weniger.|New customers pay # % less.
+Neuer Kunde|New customer
+Neues Vorkommen suchen #|Look for a new deposit #
+Nicht beachten|Ignore it
+Nicht reagieren|Don’t react
+Nimm deinen ersten Bauauftrag an.|Accept your first building job.
+@ wünscht sich eine @.|@ would like a @.
+Noch kein Gebäude|No building yet
+Nur das Rohr flicken|Only patch the pipe
+Nur diesen Fehler beheben|Fix only this mistake
+Nur vorbereiten|Only prepare for it
+Ohne Termine und Entscheidungen auf der Baustelle.|No deadlines and no decisions on site.
+Team und @ regeln fast alles allein.|Team and @ handle almost everything themselves.
+Pack # Mal unter „Baustellen“ selbst mit an|Lend a hand # times under “Sites”
+Phase # % schneller|Phase # % faster
+Pfähle setzen|Drive piles
+Planen, bauen, abrechnen|Plan, build, settle up
+Platz in der Führung|Management position
+Probenraum im Keller einrichten|Set up a rehearsal room in the basement
+Problem gelöst|Problem solved
+Prämie|Bonus
+Prüfen lassen|Have it inspected
+Prüfung vor der Abnahme|Inspection before handover
+Pünktlich|On time
+Pünktlich übergeben|Handed over on time
+Rabatt geben|Give a discount
+Reicht etwa # Monate|Lasts about # months
+Reicht noch etwa # Monate|Lasts about # more months
+Reicht noch etwa # Monate.|Lasts about # more months.
+Reicht noch etwa einen Monat|Lasts about one more month
+Reicht noch etwa einen Monat.|Lasts about one more month.
+Reicht noch weniger als einen Monat|Lasts less than one more month
+Reicht noch weniger als einen Monat.|Lasts less than one more month.
+Reklamation|Complaint
+Risiko für Mängel|Risk of defects
+Rohr und Böden erneuern|Replace the pipe and floors
+Ruf # %|Renown # %
+Rundgang machen|Give a tour
+Räumen lassen|Have it cleared
+Rücksicht nehmen|Be considerate
+Sanierungsplan der Bank|The bank’s rescue plan
+Sauber beheben|Fix it properly
+Schenken|Give it for free
+Schick deine Kolonne mit dem Pluszeichen auf die Baustelle.|Send your crew to the site with the plus sign.
+Ohne sie geht es kaum voran.|Without it there is hardly any progress.
+Schick sie auf eine Baustelle|Send it to a site
+Schick sie auf die Baustellen|Send them to the sites
+Schiefe Wand|Crooked wall
+Häuser brauchen Pflege|Buildings need care
+Schild ankleben|Put up a sign
+Schlechtes Wetter|Bad weather
+Schnee auf dem @|Snow on the @
+Schnee und Kälte bremsen den Bau nicht|Snow and cold don’t slow down building
+Selbst machen|Do it yourselves
+Selbst mit anpacken|Lend a hand
+So lassen|Leave it
+Sofort weiterbauen|Keep building right away
+Solides Vorkommen|Solid deposit
+Sonst sinkt die Miete|Otherwise the rent falls
+Sorgfalt|Care
+Sparmonat|Savings month
+Sportlicher Termin|Tight deadline
+Sprengen lassen|Have it blasted
+Sprinkler einbauen|Install sprinklers
+Später anfangen|Start later
+Stammkunden ab # Vertrauen|Regular customers with # trust or more
+Starker Wind|Strong wind
+Stellen abdichten|Seal the spots
+Strahler schaltest du unter „Firma“, „Stadt“ frei.|You unlock spotlights under “Company”, “City”.
+Streit im Treppenhaus|Row in the stairwell
+Strom vom @|Power from the @
+Sturmwarnung|Storm warning
+Such ein neues Vorkommen|Look for a new deposit
+Tauwetter abwarten|Wait for a thaw
+Termin #. @, voraussichtlich fertig am #. @|Deadline # @, expected to finish on # @
+Trockner aufstellen|Set up dryers
+Trotzdem betonieren|Pour the concrete anyway
+Trotzdem heben|Lift anyway
+Trotzdem weiterbauen|Keep building anyway
+Um # % erhöhen|Raise by # %
+Um Geduld bitten|Ask for patience
+Umlegen lassen|Have it rerouted
+Umsetzen lassen|Have it relocated
+Unter der Erde liegen Reste eines römischen Hauses.|The remains of a Roman house lie underground.
+@ (abziehen)|@ (move)
+@ hat eingeteilt|@ has assigned
+@ teilt ein|@ assigns
+gerade niemand frei|nobody free right now
+@ verteilt das Team.|@ assigns the team.
+Verputzen und schweigen|Plaster over it and say nothing
+Verstärken|Reinforce
+Vertrauen #|Trust #
+Vertrauen # bei allen Kunden|Trust # with all customers
+Vertrauen +#|Trust +#
+Vertrauen wächst durch pünktliche und gute Arbeit.|Trust grows through punctual, good work.
+Ab # zahlen Kunden mehr, bis zu # %.|Above # customers pay more, up to # %.
+Unter # bauen sie für einige Monate mit Krall.|Below # they build with Krall for a few months.
+Mit jeder Stufe steigen ihre Ansprüche an die Güte.|Their quality demands rise with every stage.
+Zeit für ein Essen hast du nur einmal im Monat.|You only have time for one dinner a month.
+Verzichten|Skip it
+Voll aushärten|Let it cure fully
+Volldampf|Full steam
+Volle Fahrt|Full speed
+Von Hand heben|Lift by hand
+Vorhaben|Focus
+Vorkommen geht zu Ende|Deposit is running out
+Vorrang|Priority
+Vorsichtig abtragen|Remove it carefully
+Wackeliges Gerüst|Wobbly scaffolding
+Warten|Wait
+Wartet auf dich|Waiting for you
+Wasser in der Baugrube|Water in the pit
+Wasser, Eis und Schatten|Water, ice and shade
+Wasserrohrbruch|Burst water pipe
+Weiter zum Monatsplan|On to the monthly plan
+Weiterarbeiten|Keep working
+Weiterbildung|Training
+Weitere Aufgaben|More tasks
+Weitermachen|Carry on
+Welche Böden und Türen kommen hinein?|Which floors and doors should go in?
+Wer dir vertraut|Who trusts you
+Wer im Bad das Licht anmacht, klingelt an der Haustür.|Turning on the bathroom light rings the doorbell.
+Werbung|Advertising
+Wichtige Teile hängen im @ fest.|Important parts are stuck at the @.
+Wie üblich|As usual
+Winterfest|Winter-proof
+Wird knapp|Will be tight
+Wird schon halten|It will hold
+Wirklich entlassen?|Really dismiss?
+Wirklich umstellen?|Really switch?
+Wochenende ist frei|Weekends are off
+Wunsch nach einem Garten|Wish for a garden
+Wähle ein Vorhaben und verteile dein Team.|Choose a focus and assign your team.
+Zeit für das Richtfest|Time for the topping-out party
+Zeit für die Übergabe|Time for the handover
+Zu den Baustellen|To the sites
+Zu spät|Late
+Zu viele Handwerker|Too many tradespeople
+Zufriedenheit #|Satisfaction #
+Zum Essen einladen #|Invite to dinner #
+Zum Grillen einladen|Invite them to a barbecue
+Zum Team|To the team
+Zurückweisen|Reject
+Zusatzschichten|Extra shifts
+Zuschütten|Fill it in
+Zustand +# %|Condition +# %
+Zwei Bewerber|Two applicants
+Zwei zusätzliche Anfragen|Two extra requests
+Ruf steigt|renown rises
+Zweite Schicht|Second shift
+Zählt für deine Etappe|Counts towards your stage goal
+einen Monat|one month
+frei|free
+genug da|enough in store
+im Einsatz|in use
+und # weitere|and # more
+von # @|of # @
+von # @,|of # @,
+von # Kolonnen,|of # crews,
+von # Kolonnen|of # crews
+woanders abziehen|move from elsewhere
+Ändert nichts|Changes nothing
+Über Nacht ist Grundwasser eingedrungen.|Groundwater seeped in overnight.
+Überstreichen|Paint over it
+Überstunden|Overtime
+Übungszeiten festlegen|Set practice hours`);
 NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');

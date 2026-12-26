@@ -2,7 +2,9 @@
 
 - Das Spiel gibt es an zwei Stellen: als App über dieses Repository (GitHub Pages, jeder Push auf `main` stellt sie bereit) und als Artefakt auf claude.ai. Jede Änderung kommt immer in beide, in derselben Sitzung.
 - Quelle ist dieses Repository. `python3 tools/artifact.py ZIELORDNER` erzeugt die Dateien für das Artefakt.
-- Jede Änderung muss zum Gesamtkonzept passen. Dazu gehören immer auch: Tutorial (`TUT` in `game.js`), Zielzeile (`goal()`), Etappen und Hinweise (`goals.js`), Übersetzung (`lang.js`), Bauleiter (`more.js`), Prüfung geladener Spielstände (`clean…`) und die README.
+- Jede Änderung muss zum Gesamtkonzept passen. Dazu gehören immer auch: Tutorial (`TUT` in `game.js`, `TUTC` in `chef.js`), Zielzeile (`goal()`), Etappen und Hinweise (`goals.js`), Übersetzung (`lang.js`), Bauleiter (`more.js`), Prüfung geladener Spielstände (`clean…`) und die README.
+- Spielprinzip „Planen, bauen, abrechnen“ (`chef.js`, `chefui.js`): läuft, wenn `S.chef` gesetzt ist. Ohne den Schalter ist es die Spielart „Gemütlich“ mit den Regeln bis Version 2.1. Jede Änderung muss in beiden funktionieren. Der Spieler soll jeden Monat etwas zu entscheiden haben, gutes Planen muss sich spürbar lohnen, und aus jeder Notlage führt ein Weg heraus.
+- Was ansteht, gehört in `todo()` und damit auf die Startseite „Heute“, dort stehen höchstens drei Aufgaben offen. Neue Baustellen-Fragen kommen in `SI`, Anliegen der Mieter in `MI`, Vorhaben in `FO`, Kunden in `KU`, Führungskräfte in `FU`.
 - Wirtschaft: Bauen muss sich deutlich mehr lohnen als der Verkauf von Rohstoffen oder Baustoffen. Gesamte Spielzeit mindestens 20 Stunden, länger durch Inhalte und nicht durch Warten.
 - Karte nur im Reiter „Karte“. Alles muss auch ohne Karte über die Menüs erreichbar sein.
 - Kein Build-Schritt. Alle Skripte teilen sich einen Namensraum, neue Dateien gehören auch in die Liste in `sw.js`.

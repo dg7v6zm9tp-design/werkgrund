@@ -94,7 +94,7 @@ function stoNew(){const k=stoLeft()[0];if(!k||S.cit.filter(c=>c.s).length>1)retu
 function stoNext(c){const D=STORY[c.s],K=D.k[c.c];if(K.j)c.j=JB(K.j);c.c++;S.sto[c.s]=c.c;S.cnt.sto++;if(c.c<D.k.length){c.t=40;return}const g=wishR()*5;gain(g);S.rep+=wishRep()*3;TR.sat=Math.min(100,TR.sat+8);emit('fire',6);emit('toast',D.e+' Belohnung '+eur(g));delete c.s;delete c.c;c.t=200}
 // Tagesaufgaben: drei kleine Ziele nach Datum
 const mineL=()=>Object.values(S.mines).reduce((a,m)=>a+m.l,0);
-const DAYK={sold:['Verkaufe {n} m³ oder Tonnen',()=>S.sold*Q,()=>[300,600,1500,4000,8000,12000][S.stage-1]],mini:['Schaffe {n} Einsätze unter „Anpacken“',()=>S.cnt.mini,()=>2],mine:['Baue {n} Mal eine Abbaustelle aus',mineL,()=>S.stage<3?1:2],
+const DAYK={sold:['Verkaufe {n} m³ oder Tonnen',()=>S.sold*Q,()=>[300,600,1500,4000,8000,12000][S.stage-1]],mini:['Pack {n} Mal unter „Baustellen“ selbst mit an',()=>S.cnt.mini,()=>2],mine:['Baue {n} Mal eine Abbaustelle aus',mineL,()=>S.stage<3?1:2],
  built:['Baue {n} Gebäude fertig',()=>S.built.length,()=>2,2],rep:['Sammle {n} Ruf',()=>S.rep,()=>[5,30,60,120,200,300][S.stage-1],2],wish:['Erfülle {n} Wunsch deiner Bewohner',()=>S.cnt.wish,()=>1,2],park:['Lege {n} Park an',()=>tileN2('park'),()=>1,2],
  inn:['Richte {n} Gebäude ein, mindestens 50 Punkte',()=>innN(50),()=>1,3],fest:['Feiere {n} Fest',()=>S.cnt.fest,()=>1,3],ext:['Baue {n} eigenes Gebäude um',()=>S.cnt.ext,()=>1,3],con:['Erfülle {n} Lieferung aus Verträgen',()=>S.cnt.con,()=>1,3],pz:['Hol {n} Stern in den Rätseln',()=>pzStars(),()=>1,2]};
 const today=(o=0)=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},dayR=()=>[10e3,30e3,150e3,1e6,5e6,15e6][S.stage-1];

@@ -2,7 +2,19 @@
 
 Aufbauspiel im Browser über ein eigenes Bauunternehmen: 3D-Karte, 2D-Fabrik, Stadt in vier Regionen, Weltwunder und Weltaufträge. Auf Deutsch und Englisch.
 
-Version 2.1
+Version 3.0
+
+## So wird gespielt
+
+Jeder Monat ist eine Runde aus drei Schritten: planen, bauen, abrechnen.
+
+1. **Planen:** Am Monatsanfang hält das Spiel an. Du wählst ein Vorhaben und verteilst Kolonnen, Maschinen und Zusatzschichten. Es reicht nie für alles.
+2. **Bauen:** In jeder Bauphase kann eine Frage aufkommen, zum Beispiel Wasser in der Baugrube. Deine Antwort kostet Zeit, Geld oder Güte. Das Spiel wartet auf dich.
+3. **Abrechnen:** Bis zu drei Sterne gibt es für das Gewinnziel, gehaltene Termine und gute Übergaben. Die Abrechnung zeigt auch, was dich gebremst hat.
+
+Dazu kommen Kunden mit eigenem Vertrauen, Reklamationen bei Pfusch, Mieter mit Anliegen, Vorkommen, die zur Neige gehen, und Führungskräfte, die dir später Aufgaben abnehmen. „Heute“ zeigt immer die drei wichtigsten Aufgaben.
+
+Wer es ruhiger mag, wählt die Spielart „Gemütlich“: ohne Termine und Entscheidungen auf der Baustelle. Spielstände aus älteren Versionen laufen so weiter. Umschalten geht jederzeit unter „Firma“, „Spiel“.
 
 ## Starten
 
@@ -26,6 +38,7 @@ Dann `http://localhost:8000` aufrufen. Das Spiel braucht danach kein Internet me
 | Datei | Inhalt |
 |---|---|
 | `game.js`, `plus.js`, `more.js`, `extra.js`, `late.js` | Spiellogik |
+| `chef.js`, `chefui.js` | Planen, bauen, abrechnen: Regeln und Oberfläche |
 | `factory.js` | Fabrik |
 | `goals.js`, `puzzle.js`, `mini.js` | Etappen, Rätsel, Minispiele |
 | `insight.js` | Produktionskette, LKW-Auswertung, Sammelalbum, Gesamtfortschritt, späte Forschungen |
