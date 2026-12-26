@@ -2,7 +2,7 @@
 
 Aufbauspiel im Browser über ein eigenes Bauunternehmen: 3D-Karte, 2D-Fabrik, Stadt in vier Regionen, Weltwunder und Weltaufträge. Auf Deutsch und Englisch.
 
-Version 3.0
+Version 3.1
 
 ## So wird gespielt
 
@@ -13,6 +13,15 @@ Jeder Monat ist eine Runde aus drei Schritten: planen, bauen, abrechnen.
 3. **Abrechnen:** Bis zu drei Sterne gibt es für das Gewinnziel, gehaltene Termine und gute Übergaben. Die Abrechnung zeigt auch, was dich gebremst hat.
 
 Dazu kommen Kunden mit eigenem Vertrauen, Reklamationen bei Pfusch, Mieter mit Anliegen, Vorkommen, die zur Neige gehen, und Führungskräfte, die dir später Aufgaben abnehmen. „Heute“ zeigt immer die drei wichtigsten Aufgaben.
+
+### Großprojekte
+
+Neben den normalen Aufträgen gibt es zwölf Großprojekte, vom Feriendorf für 1,8 Mio. € bis zur Planstadt für 32 Mrd. €. Mit jeder Stufe werden sie größer.
+
+1. **Ausschreibung:** Du brauchst Ruf, Erfahrung mit ähnlichen Gebäuden und Geld für den ersten Bauabschnitt.
+2. **Angebot:** Du legst Preis, Bauzeit und Konzept fest. Die Mitbewerber bieten mit, das beste Angebot gewinnt. Wer verliert, bekommt in der nächsten Runde Zusatzpunkte.
+3. **Bau:** Jeder Bauabschnitt wird vorher bezahlt und bringt danach einen Abschlag. Kolonnen, Nachunternehmer und Material teilst du selbst ein.
+4. **Eröffnung:** Es gibt Sterne, die Schlusszahlung, viel Ruf und jeden Monat Geld aus dem Wartungsvertrag. Das Bauwerk steht südlich vom Fluss auf der Karte.
 
 Wer es ruhiger mag, wählt die Spielart „Gemütlich“: ohne Termine und Entscheidungen auf der Baustelle. Spielstände aus älteren Versionen laufen so weiter. Umschalten geht jederzeit unter „Firma“, „Spiel“.
 
@@ -39,6 +48,7 @@ Dann `http://localhost:8000` aufrufen. Das Spiel braucht danach kein Internet me
 |---|---|
 | `game.js`, `plus.js`, `more.js`, `extra.js`, `late.js` | Spiellogik |
 | `chef.js`, `chefui.js` | Planen, bauen, abrechnen: Regeln und Oberfläche |
+| `gross.js`, `grossui.js`, `gross3d.js` | Großprojekte: Regeln, Oberfläche, 3D-Modelle |
 | `factory.js` | Fabrik |
 | `goals.js`, `puzzle.js`, `mini.js` | Etappen, Rätsel, Minispiele |
 | `insight.js` | Produktionskette, LKW-Auswertung, Sammelalbum, Gesamtfortschritt, späte Forschungen |

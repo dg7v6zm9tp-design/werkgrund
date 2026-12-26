@@ -104,7 +104,7 @@ const MI={
  bewerber:{n:'Zwei Bewerber',t:'Eine Familie und eine Werbeagentur wollen dieselben Räume.',o:[{n:'An die Familie',s:3},{n:'An die Agentur',m:.05,z:-.06}]},
  fassade:{n:'Die Fassade bröckelt',t:'Gestern lag ein Stück Putz auf dem Gehweg.',if:b=>(b.c??1)<.85,o:[{n:'Fassade erneuern',c:1.8,z:.25},{n:'Netz spannen',c:.4},{n:'Abwarten',z:-.12,s:-2}]},
  garten:{n:'Wunsch nach einem Garten',t:'Hinter dem Haus ist doch noch Platz.',o:[{n:'Garten anlegen',c:1.2,m:.05,s:3},{n:'Hochbeete aufstellen',c:.3,s:1},{n:'Ablehnen'}]}};
-const freshA=(m=0)=>({m0:m,bau:0,vk:0,mi:0,ko:0,w:{},tm:0,wet:0,dz:0,done:[],cl:0}),freshC=()=>({chef:0,cx:{pl:-1,f:'',fo:[],sh:{},pr:-1,cu:{},rq:[],qn:0,rt:0,ma:{},cl:[],te:null,no:0,a:freshA(),r:null,zi:0,h:[],st:0,ok:0,n:0,ls:[]}});
+const freshA=(m=0)=>({m0:m,bau:0,gp:0,vk:0,mi:0,ko:0,w:{},tm:0,wet:0,dz:0,done:[],cl:0}),freshC=()=>({chef:0,cx:{pl:-1,f:'',fo:[],sh:{},pr:-1,cu:{},rq:[],qn:0,rt:0,ma:{},cl:[],te:null,no:0,a:freshA(),r:null,zi:0,h:[],st:0,ok:0,n:0,ls:[]}});
 const bk=(k,n)=>{if(S.chef)S.cx.a[k]+=n};
 // Kalender
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],MLEN=[31,28,31,30,31,30,31,31,30,31,30,31],dAt=sec=>{const h=(8+(S.time+sec)/DAY*24)/24,n=Math.floor(h),m=(n+3)%12;return[Math.floor((h-n)*MLEN[m])+1,m]},days=sec=>Math.max(1,Math.round(sec/DAYS));
@@ -126,7 +126,7 @@ const TUTC=TUT.slice(0,13).concat([
  {t:'Nimm deinen ersten Bauauftrag an. Familie Sommer wünscht sich eine Hütte.',ok:()=>S.sites.some(Boolean)||S.built.length,go:['job','fix'],hi:()=>'req|'+(S.cx.rq.find(r=>r.j==='hut')?.id||1)},
  {t:'Schick deine Kolonne mit dem Pluszeichen auf die Baustelle. Ohne sie geht es kaum voran.',ok:()=>S.sites.some(s=>s&&(s.crew.m||s.p>=1))||S.built.length,go:['job','site'],hi:'crew|0|crew|m|1'},
  {t:'LKW bringen das Material, dein Team baut. Kommt eine Frage auf, wartet das Spiel auf deine Entscheidung. Übergib die Hütte, sobald sie fertig ist.',ok:()=>S.built.length,go:['job','site'],hi:'hand|0'},
- {t:'Deine erste Hütte steht! Ab jetzt planst du jeden Monat, entscheidest auf den Baustellen und bekommst am Ende eine Abrechnung. Unter „Heute“ steht immer, was ansteht.',ok:()=>S.seen,go:['map','view','all'],hi:'seen|'}]);
+ {t:'Deine erste Hütte steht! Ab jetzt planst du jeden Monat, entscheidest auf den Baustellen und bekommst am Ende eine Abrechnung. Unter „Heute“ steht immer, was ansteht. Bald warten auch riesige Projekte mit Ausschreibung.',ok:()=>S.seen,go:['map','view','all'],hi:'seen|'}]);
 // Voraussichtliches Ende einer Baustelle in Sekunden: Arbeit, Verzug und Material, das noch entsteht
 const MADE={},FLOW={};let flT=0,flS=null;
 function flow(dt){if(flS!==S){flS=S;for(const m in MAT){MADE[m]=0;FLOW[m]=0}}if((flT+=dt)<10)return;for(const m in MAT){FLOW[m]=FLOW[m]*.94+MADE[m]/flT*.06;MADE[m]=0}flT=0}
@@ -185,9 +185,10 @@ const rqAmp=r=>{const N=needOf({j:r.j}),L=Object.keys(N).filter(m=>S.stock[m]-(R
 const zukL=s=>{const c={},r={};phases(s).slice(0,phaseNo(s)+1).forEach(p=>{for(const m in p)c[m]=(c[m]||0)+p[m]});for(const m in c){const n=Math.ceil(c[m]-s.got[m]);if(n>0)r[m]=n}return r},zukC=s=>{const l=zukL(s);return Math.round(Object.keys(l).reduce((a,m)=>a+l[m]*Q*MAT[m].w,0)*1.7*(fo('einkauf')?.7:1)/500)*500};
 // Monatsplan und Abrechnung
 const planOn=()=>!!S.chef&&S.stage>1&&S.built.length>0,planDue=()=>planOn()&&S.cx.pl<S.mon;
-const askN=()=>S.chef?S.sites.reduce((a,s)=>a+(s?.ask?1:0),0)+(S.cx.cl.some(c=>c.t<=0)?1:0)+(S.map[S.cx.te?.k]?.k==='b'?1:0)+(S.cx.no?1:0)+(S.ev.k?1:0):0,holdT=()=>!!S.chef&&!PZ.on&&(planDue()||askN()>0);
+const askN=()=>S.chef?S.sites.reduce((a,s)=>a+(s?.ask?1:0),0)+(S.cx.cl.some(c=>c.t<=0)?1:0)+(S.map[S.cx.te?.k]?.k==='b'?1:0)+(S.gp.run?.ask?1:0)+(S.cx.no?1:0)+(S.ev.k?1:0):0,holdT=()=>!!S.chef&&!PZ.on&&(planDue()||askN()>0);
 function asks(){const r=[];if(S.chef){
  S.sites.forEach((s,i)=>{if(!s?.ask||!SI[s.ask])return;const D=SI[s.ask];r.push({id:'s'+i,n:D.n,w:`${jobOf(s).n}, ${PHASES[phaseNo(s)]}`,t:D.t,s,o:D.o.map(o=>({n:o.n,c:siCost(s,o),f:siTxt(s,o)}))})});
+ const g=S.gp.run;if(g?.ask){const D=GQ[g.ask],q=gpQ(g);r.push({id:'gp',n:D.n,w:GPR[g.k].n,t:D.t,gp:g,o:D.o.map(o=>({n:o.n,c:siCost(q,o),f:siTxt(q,o)}))})}
  const c=S.cx.cl.find(c=>c.t<=0);if(c)r.push({id:'cl',n:'Reklamation',w:`${KU[c.ku]?.n||'Neuer Kunde'}, ${JOBS[c.j].n}`,t:'In den Wänden zeigen sich Risse, und eine Tür klemmt.',o:[{n:'Sauber beheben',c:c.c,f:[['Vertrauen +5','ok']]},{n:'Nachlass anbieten',c:Math.round(c.c*.5/500)*500,f:[['Vertrauen −4','bad']]},{n:'Zurückweisen',c:0,f:[['Vertrauen −18','bad'],['Ruf −8','bad']]}]});
  const m=S.cx.te,b=m&&S.map[m.k];if(b&&MI[m.e]){const D=MI[m.e];r.push({id:'te',n:D.n,w:'Mieter, '+bnC(b),t:D.t,o:D.o.map(o=>({n:o.n,c:miC(b,o),f:miTxt(o)}))})}
  if(S.cx.no){const L=STAGES[S.stage].loan-S.loan,x=noV();r.push({id:'no',n:'Die Kasse ist leer',w:'Deine Bank',t:'Die Rechnungen lassen sich gerade nicht bezahlen. Wir finden eine Lösung.',o:[{n:'Kredit aufnehmen',c:0,no:L<x*.5,f:[[`Bringt ${eur(Math.min(L,x))}`,'ok'],['Kostet Zinsen','bad']]},{n:'Lager räumen',c:0,f:[['Alles Material wird verkauft','bad']]},{n:'Sanierungsplan der Bank',c:0,f:[[`Bringt ${eur(x)}`,'ok'],['Vertrauen −8 bei allen Kunden','bad'],['Ruf −10 %','bad']]}]})}}
@@ -200,10 +201,10 @@ const chefRent=b=>S.chef?.55*(b.vac>0?0:1)*(b.rf||1)*((b.c??1)<.6?.6:1)*(fo('mie
 // Pflege: alle eigenen Häuser unter 80 % auf einmal
 const careL=()=>Object.keys(S.map).filter(k=>{const b=S.map[k];return b.k==='b'&&b.own&&!b.old&&(b.c??1)<.8}),careC=()=>careL().reduce((a,k)=>a+renoC(S.map[k]),0);
 // Gewinnziel: etwas unter dem Schnitt der letzten drei Monate, mindestens ein Grundbetrag je Stufe
-const opA=a=>a.bau+a.vk+a.mi-a.ko,nice=n=>{const k=10**Math.max(0,Math.floor(Math.log10(Math.max(1,n)))-1);return Math.round(n/k)*k},goalM=()=>{const h=S.cx.h;return nice(Math.max(E0()*.5,h.length?h.reduce((a,b)=>a+b,0)/h.length*.92:0))},stB=()=>nice(E0()*.25),ziel=()=>S.cx.zi||goalM();
+const opA=a=>a.bau+a.gp+a.vk+a.mi-a.ko,nice=n=>{const k=10**Math.max(0,Math.floor(Math.log10(Math.max(1,n)))-1);return Math.round(n/k)*k},goalM=()=>{const h=S.cx.h;return nice(Math.max(E0()*.5,h.length?h.reduce((a,b)=>a+b,0)/h.length*.92:0))},stB=()=>nice(E0()*.25),ziel=()=>S.cx.zi||goalM();
 function chefMonth(){const c=S.cx,a=c.a;if(!S.chef)return;
- const run=S.sites.filter(s=>s&&s.p<1&&!s.des),op=opA(a),zi=ziel(),s1=op>=zi&&op>0,s2=a.done.length+run.length>0&&!a.done.some(d=>d[2])&&!run.some(s=>late(s)),s3=a.done.length>0&&!a.done.some(d=>d[1]<4)&&!a.cl;
- if(planOn()){const n=s1+s2+s3,pr=n*stB();if(pr)gain(pr);c.r={...a,op,zi,pr,d:S.money-a.m0,s:[+s1,+s2,+s3],mo:(dAt(0)[1]+11)%12};c.st+=n;rep(n*[0,0,1,2,4,8,12][S.stage]);c.h.push(op);if(c.h.length>3)c.h.shift()}
+ const run=S.sites.filter(s=>s&&s.p<1&&!s.des),op=opA(a),zi=ziel(),s1=op>=zi&&op>0,s2=a.done.length+run.length+(gpOn()?1:0)>0&&!a.done.some(d=>d[2])&&!run.some(s=>late(s))&&!(gpOn()&&gpLate(S.gp.run)),s3=a.done.length>0&&!a.done.some(d=>d[1]<4)&&!a.cl;
+ if(planOn()){const n=s1+s2+s3,pr=n*stB();if(pr)gain(pr);c.r={...a,op,zi,pr,d:S.money-a.m0,s:[+s1,+s2,+s3],mo:(dAt(0)[1]+11)%12};c.st+=n;rep(n*[0,0,1,2,4,8,12][S.stage]);c.h.push(op-a.gp);if(c.h.length>3)c.h.shift()}
  c.zi=goalM();
  c.f='';const F=Object.keys(FO).filter(k=>(!FO[k].if||FO[k].if())&&!c.fo.includes(k));c.fo=[];while(c.fo.length<3&&F.length)c.fo.push(F.splice(Math.floor(R()*F.length),1)[0]);
  for(const k in c.cu){const q=c.cu[k];q.iv=0;if(q.aw&&--q.aw<1){q.t=Math.max(q.t,40);emit('toast',KU[k].n+' fragt wieder bei dir an.')}else if(q.t>50)q.t-=1.2}
@@ -215,7 +216,7 @@ function chefMonth(){const c=S.cx,a=c.a;if(!S.chef)return;
 // Was das Führungsteam von selbst erledigt
 function fuMonth(){const c=S.cx;if(fuOn('dis')){c.sh=fuSh();const k=c.fo.find(k=>!FO[k].c&&k!=='spar');if(!c.f&&c.auto)c.f=k||''}
  if(fuOn('haus')){for(const k of careL())if(S.money>renoC(S.map[k])*3)ACT.reno(k)}}
-const fuSh=()=>{const r={},L=[...new Set(Object.values(S.cells).filter(q=>PARTS[q.t].use).map(q=>q.t))].filter(t=>ordOf(t)).sort((a,b)=>shNeed(b)-shNeed(a));for(const t of L.slice(0,shMax()))r[t]=1;return r},shNeed=t=>{const o=PARTS[t].out;return Math.max(0,(RES[o]||0)-S.stock[o])/rateOf(o)};
+const fuSh=()=>{const r={},L=[...new Set(Object.values(S.cells).filter(q=>PARTS[q.t].use).map(q=>q.t))].filter(t=>ordOf(t)).sort((a,b)=>shNeed(b)-shNeed(a));for(const t of L.slice(0,shMax()))r[t]=1;return r},shNeed=t=>{const o=PARTS[t].out;return Math.max(0,(RES[o]||0)+(gpOn()&&!S.gp.run.pr?gpNeed()[o]||0:0)-S.stock[o])/rateOf(o)};
 let fuT=0;function stepChef(dt){if(!S.chef)return;const c=S.cx;flow(dt);if(!S.time)return;
  if(S.stage>1&&(c.rt-=dt)<=0){c.rt=150;if(rqHere().length<rqMax())fillRq(Math.min(rqMax(),rqHere().length+1))}for(const r of c.rq)r.left-=dt;c.rq=c.rq.filter(r=>r.left>0);
  if((fuT+=dt)<3)return;fuT=0;if(c.te&&S.map[c.te.k]?.k!=='b')c.te=null;S.autoTeam=fuOn('dis')?1:0;
@@ -231,6 +232,7 @@ function chefOn(s){s.chef=1;if(s.mode==='ruhe')s.mode='frei';const o=S;S=s;try{s
 const chefFo=()=>{const F=Object.keys(FO).filter(k=>!FO[k].if||FO[k].if());S.cx.fo=[];while(S.cx.fo.length<3)S.cx.fo.push(F.splice(Math.floor(R()*F.length),1)[0])};
 Object.assign(ACT,{
  ans(x){const[id,i]=x.split('|'),c=S.cx;if(id[0]==='s'&&id.length===2){const s=S.sites[+id[1]];return!!s?.ask&&siteAns(s,+i)}
+  if(id==='gp')return gpAns(+i);
   if(id==='cl'){const q=c.cl.find(c=>c.t<=0);if(!q)return false;const o=asks().find(a=>a.id==='cl').o[i];if(!o||o.c&&!pay(o.c))return false;bk('bau',-o.c);trust(q.ku,[5,-4,-18][i]);if(+i===2)rep(-8);c.cl.splice(c.cl.indexOf(q),1);S.cnt.ev++;return true}
   if(id==='te'){const b=S.map[c.te?.k],o=b&&MI[c.te.e].o[i];if(!b||!o){c.te=null;return true}if(!miAns(b,o))return false;c.te=null;return true}
   if(id==='no'){const L=STAGES[S.stage].loan-S.loan,v=noV();if(+i===0){const a=Math.min(L,v);if(a<v*.5)return false;S.loan+=a;S.money+=a}else if(+i===1){let g=0;for(const m in MAT)g+=sell(m,S.stock[m])}else{S.money+=v;for(const k in KU)if(c.cu[k])trust(k,-8);rep(-S.rep*.1)}c.no=S.money<1?1:0;return true}
@@ -252,7 +254,7 @@ Object.assign(ACT,{
  probe(k){const m=S.mines[k];if(m&&!m.f&&pay(probeC(k)))m.f=finds()},
  find(x){const[k,i]=x.split('|'),m=S.mines[k],f=m?.f?.[i];if(!f)return;m.r=Math.round(Math.max(0,m.r||0)*.5+resNew(m.l,f.m));m.q=f.q;delete m.f},
  careAll(){const c=careC();if(c&&S.money>=c)for(const k of careL())ACT.reno(k)},
- chefT(){if(S.chef){S.chef=0;S.autoTeam=1;if(S.mode==='frei')S.mode='ruhe';for(const s of S.sites)if(s)s.ask=''}else if(CHEFM.includes(S.mode)||S.mode==='ruhe')chefOn(S)}});
+ chefT(){if(S.chef){S.chef=0;S.autoTeam=1;if(S.mode==='frei')S.mode='ruhe';for(const s of S.sites)if(s)s.ask='';if(S.gp.run)S.gp.run.ask=''}else if(CHEFM.includes(S.mode)||S.mode==='ruhe')chefOn(S)}});
 const moreC=()=>Math.round(E0()*.25),kuC=()=>Math.round(E0()*.3),kuIv=()=>Object.values(S.cx.cu).some(c=>c.iv);
 // Etappen: zusätzliche Ziele, die nur mit diesem Spielprinzip gelten
 const OKN=()=>S.cx.ok,MST=()=>S.cx.st,ETC={2:{0:[['Pünktlich übergeben',OKN,2]],1:[['Monatssterne',MST,3]],3:[['Kunden ab 60 Vertrauen',()=>kuN(60),1]]},
@@ -268,6 +270,6 @@ function cleanC(f,o,N,I){f.chef=o.chef&&(CHEFM.includes(f.mode))?1:0;if(o.chef==
  for(const k in FU){const q=x.ma?.[k];if(q&&Object.keys(c.ma).length<8)c.ma[k]={x:N(q.x,0,5)}}
  c.rq=arr(x.rq).filter(r=>r&&K(JOBS,r.j)&&Object.hasOwn(REG,r.r)).slice(0,24).map((r,i)=>({id:i+1,j:r.j,ku:K(KU,r.ku)||'neu',w:K(WISH,r.w),lim:Math.max(DAYS,N(r.lim,600,1e5)),pay:N(r.pay,JOBS[r.j].pay),left:N(r.left,300,9e9),r:r.r}));c.qn=c.rq.length;
  c.cl=arr(x.cl).filter(r=>r&&K(JOBS,r.j)).slice(0,4).map(r=>({j:r.j,ku:K(KU,r.ku)||'neu',t:Math.floor(Z(r.t,1,-99,12)),c:N(r.c)}));if(x.te&&K(MI,x.te.e)&&typeof x.te.k==='string')c.te={k:x.te.k,e:x.te.e};
- const A=a=>{const r=freshA();for(const k of['m0','bau','vk','mi','ko'])r[k]=Z(a?.[k],0,-1e13,1e13);for(const k of['tm','wet','dz','cl'])r[k]=N(a?.[k]);for(const m in MAT)if(a?.w?.[m])r.w[m]=N(a.w[m]);r.done=arr(a?.done).filter(d=>Array.isArray(d)&&K(JOBS,d[0])).slice(0,40).map(d=>[d[0],Math.max(1,I(d[1],3,5)),d[2]?1:0]);return r};
+ const A=a=>{const r=freshA();for(const k of['m0','bau','gp','vk','mi','ko'])r[k]=Z(a?.[k],0,-1e13,1e13);for(const k of['tm','wet','dz','cl'])r[k]=N(a?.[k]);for(const m in MAT)if(a?.w?.[m])r.w[m]=N(a.w[m]);r.done=arr(a?.done).filter(d=>Array.isArray(d)&&K(JOBS,d[0])).slice(0,40).map(d=>[d[0],Math.max(1,I(d[1],3,5)),d[2]?1:0]);return r};
  c.a=A(x.a);if(x.r)c.r={...A(x.r),op:Z(x.r.op,0,-1e13,1e13),zi:N(x.r.zi),pr:N(x.r.pr),d:Z(x.r.d,0,-1e13,1e13),s:[0,1,2].map(i=>x.r.s?.[i]?1:0),mo:I(x.r.mo,0,11)};for(const k of['st','ok','n'])c[k]=I(x[k],0,1e6);c.ls=arr(x.ls).filter(k=>K(SI,k)).slice(-12)}
 function cleanSC(r,s,N,I){if(s.g==null&&s.lim==null&&s.dn==null)return;r.g=N(s.g,60,100);r.r=N(s.r,0,1);r.dn=I(s.dn,0,4);r.dz=N(s.dz,0,1e5);r.vf=Math.max(.5,N(s.vf,1,3));if(typeof s.ask==='string'&&Object.hasOwn(SI,s.ask))r.ask=s.ask;if(typeof s.bl==='string'&&Object.hasOwn(FU,s.bl))r.bl=s.bl;if(typeof s.ku==='string'&&(Object.hasOwn(KU,s.ku)||s.ku==='neu'))r.ku=s.ku;if(s.lim)r.lim=N(s.lim,600,1e6)}

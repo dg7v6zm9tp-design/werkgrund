@@ -2963,4 +2963,316 @@ woanders abziehen|move from elsewhere
 Überstreichen|Paint over it
 Überstunden|Overtime
 Übungszeiten festlegen|Set practice hours`);
+// Großprojekte
+rd(ENN,`Feriendorf am Waldrand|Forest Edge Holiday Village
+Gemeinde Auental|Auental council
+Wohnsiedlung Sonnenhang|Sunny Slope Estate
+Gewerbepark Süd|South Business Park
+Wirtschaftsförderung|business development agency
+Stadtviertel am Fluss|Riverside Quarter
+Stadt und Land Wohnen|Town and Country Homes
+Messegelände|Exhibition Grounds
+Messegesellschaft|exhibition company
+Universitätsstadt|University Town
+Kultusministerium|ministry of education
+Autobahnkreuz|Motorway Junction
+Autobahnamt|motorway authority
+Containerhafen|Container Port
+Hafenverwaltung|port authority
+Neuer Hauptbahnhof|New Central Station
+Eisenbahngesellschaft|railway company
+Fusionskraftwerk|Fusion Power Station
+Zwölf Länder gemeinsam|twelve countries together
+Schnellbahn quer durchs Land|Cross-Country Maglev
+Verkehrsministerium|ministry of transport
+Planstadt für eine Million Menschen|New City for a Million People
+Regierung|government
+Weiss und Söhne|Weiss and Sons
+Nora Stahl|Nora Stahl`);
+rd(EN,`Riesige Ausschreibungen|Huge tenders
+Zurück zur Liste|Back to the list
+Großprojekt leiten|Run the major project
+Bezahlt jeden Bauabschnitt, sobald genug Geld da ist|Pays for every stage as soon as there is enough money
+Bald warten auch riesige Projekte mit Ausschreibung.|Soon there will also be huge projects to bid for.
+Deine erste große Ausschreibung wartet.|Your first major tender is waiting.
+Schreib ein Angebot unter „Aufträge“, „Großprojekte“.|Write a bid under “Jobs”, “Major projects”.
+Zuschlag! Du bekommst # Anzahlung und kannst sofort anfangen.|You won the contract! You receive a down payment of # and can start right away.
+Weiter|Continue
+Güte @, Risiko für Mängel # %.|Quality: @, risk of defects # %.
+# von #, im Lager #|# of #, # in storage
+# Tage zu spät|# days late
+# Tag zu spät|# day late
+Großprojekte|Major projects
+Großprojekt|Major project
+Große Ausschreibungen gibt es ab Stufe #, @.|Major tenders are available from level #, @.
+Riesige Bauvorhaben werden ausgeschrieben.|Huge building projects are put out to tender.
+Das beste Angebot bekommt den Zuschlag.|The best bid wins the contract.
+Gebaut wird in mehreren Abschnitten auf eigenem Gelände südlich vom Fluss, und mit jeder Stufe werden die Projekte größer.|You build in several stages on separate land south of the river, and the projects get bigger with every level.
+Offene Ausschreibungen|Open tenders
+Weitere Ausschreibungen: #|More tenders: #
+Kleinere Ausschreibungen: #|Smaller tenders: #
+Du kannst immer nur ein Großprojekt gleichzeitig bauen.|You can only build one major project at a time.
+Gerade ist nichts ausgeschrieben.|There are no tenders right now.
+Mit der nächsten Etappe oder Stufe kommen neue Projekte.|New projects arrive with the next milestone or level.
+Zu den Großprojekten|Go to major projects
+Ausschreibung entschieden|Tender decided
+Großprojekt fertig|Major project finished
+Nächster Bauabschnitt|Next stage
+Ausschreibung offen|Tender open
+Angebot nicht abgegeben|Bid not submitted
+Angebot abgegeben|Bid submitted
+Angebot abgegeben.|Bid submitted.
+In zehn Tagen werden alle Angebote geöffnet.|All bids will be opened in ten days.
+so viel wie # Wohnhäuser|as much as # houses
+# Bauabschnitte|# stages
+etwa # Monate Bauzeit|about # months to build
+etwa einen Monat Bauzeit|about one month to build
+#× @ gebaut|#× @ built
+# für den ersten Bauabschnitt|# for the first stage
+Du hast #|You have #
+Neue Ausschreibung|New tender
+Angebot schreiben|Write a bid
+Dein Angebot|Your bid
+Chance auf den Zuschlag|Chance of winning
+Überschuss, wenn alles gut geht|Surplus if all goes well
+Billiger, schneller oder besser geplant: So steigt deine Chance.|Cheaper, faster or better planned: that raises your chances.
+Preis|Price
+Preis # %|Price # %
+Bauzeit|Building time
+Kürzer bringt mehr Punkte, Verspätung kostet Geld|Shorter earns more points, delays cost money
+Kürzer bringt mehr Punkte|Shorter earns more points
+Schnell|Fast
+Mit Reserve|With slack
+Konzept|Concept
+Mehr Aufwand bringt mehr Punkte und bessere Güte|More effort earns more points and better quality
+Schlicht|Plain
+Vorbildlich|Exemplary
+kostet #|costs #
+ohne Aufpreis|no extra cost
+Bewertung|Scoring
+Erfahrung|Experience
+Letzte Runde|Last round
+Zusammen|Total
+Mitbewerber|Competitors
+Sie kommen auf # bis # Punkte.|They score # to # points.
+Angebot abgeben|Submit bid
+Du|You
+Zuschlag!|You won the contract!
+Zuschlag! Du baust: @|You won! You are building: @
+Ausschreibung verloren: @|Tender lost: @
+Du bekommst # Anzahlung und kannst sofort anfangen.|You receive a down payment of # and can start right away.
+Diesmal hat es nicht gereicht.|It was not enough this time.
+In einem Monat wird neu ausgeschrieben, dann bekommst du sechs Punkte mehr.|There will be a new tender in a month, and you will get six extra points.
+Zur Großbaustelle|To the major site
+Dein Angebot liegt vor: #|Your bid is in: #
+Öffnung der Angebote|Bids are opened
+Fertig, bereit zur Eröffnung|Finished, ready to open
+Der nächste Bauabschnitt ist noch nicht bezahlt|The next stage has not been paid for yet
+Geht weiter, sobald du in der Heimat bist|Continues once you are back home
+Auftragssumme #|contract value #
+Pünktlich fertig|Finished on time
+Fertig gebaut|Finished
+Bei der Abnahme wurden Mängel gefunden.|Defects were found at the final inspection.
+Danach bekommst du # im Monat für die Wartung.|After that you receive # per month for maintenance.
+Feierlich eröffnen #|Grand opening #
+Bauabschnitt # von #|Stage # of #
+Fertig zu # %, danach kommen # Abschlag|# % done, then a payment of # follows
+Nach diesem Abschnitt kommen # Abschlag|A payment of # follows after this stage
+Nachunternehmer|Subcontractor
+# % schneller, #|# % faster, #
+Material zuerst hierher|Materials here first
+Andere Baustellen warten|Other sites wait
+Andere Baustellen gehen vor|Other sites come first
+Bauabschnitt beginnen #|Start stage #
+Es fehlen noch #.|You are still # short.
+Bauabschnitte und Vertrag|Stages and contract
+Jeder Bauabschnitt wird vorher bezahlt, für Planer, Maschinen und Fachfirmen.|Each stage is paid for in advance, for planners, machines and specialist firms.
+Nach jedem Abschnitt kommt ein Abschlag, der Rest bei der Eröffnung.|You receive a payment after each stage and the rest at the opening.
+Wirklich kündigen?|Really cancel?
+Vertrag kündigen, Strafe #|Cancel contract, penalty #
+Vertrag gekündigt: @|Contract cancelled: @
+Wartungsverträge bringen dir # im Monat.|Maintenance contracts earn you # per month.
+Wartungsverträge|Maintenance contracts
+Der Wartungsvertrag bringt # im Monat.|The maintenance contract earns # per month.
+ab Etappe #|from milestone #
+@, # %|@, # %
+# von # eröffnet|# of # opened
+Großprojekt, eröffnet|Major project, open
+Großprojekt, # % gebaut|Major project, # % built
+Eröffne das Bauwerk unter „Aufträge“, „Großprojekte“.|Open it under “Jobs”, “Major projects”.
+Bauabschnitt # von # fertig, Abschlag #|stage # of # finished, payment #
+@ eröffnet: #, Ruf +#|@ opened: #, renown +#
+Großprojekte in dieser Stufe|Major projects at this level
+Die Ausschreibungen stehen unter „Aufträge“, „Großprojekte“.|The tenders are listed under “Jobs”, “Major projects”.
+Ganz groß|Thinking big
+Eröffne ein Großprojekt|Open a major project
+Baumeister des Landes|Master builder of the country
+Eröffne acht Großprojekte|Open eight major projects
+Leitet das Großprojekt, bezahlt jeden Bauabschnitt und entscheidet dort selbst|Runs the major project, pays for every stage and makes the decisions there
+Ute Planck teilt ein: #× Kolonne|Ute Planck assigns: #× crew
+Zwölf Ferienhütten rund um einen Badeteich.|Twelve holiday cabins around a swimming pond.
+# Wohnhäuser mit Straßen, Gärten und Kita.|# houses with streets, gardens and a nursery.
+Acht Hallen, ein Bürohaus und eine eigene Zufahrt.|Eight halls, an office block and its own access road.
+Wohnungen für # Menschen, Läden und eine Promenade.|Homes for # people, shops and a promenade.
+Fünf Hallen, ein Turm und Platz für # Gäste am Tag.|Five halls, a tower and room for # visitors a day.
+Hörsäle, Labore, Bibliothek und Wohnheime auf einem Hügel.|Lecture halls, labs, a library and student housing on a hill.
+Zwei Autobahnen, vier Schleifen und eine Raststätte.|Two motorways, four loops and a service area.
+# Meter Kaimauer und Kräne, so hoch wie ein Hochhaus.|# metres of quay wall and cranes as tall as a tower block.
+Zwölf Gleise unter einem Glasdach, mitten in der Stadt.|Twelve tracks under a glass roof, right in the city centre.
+Strom wie in der Sonne, für vier Millionen Haushalte.|Power made like in the sun, for four million homes.
+# Kilometer auf Stelzen, von Küste zu Küste in zwei Stunden.|# kilometres on stilts, coast to coast in two hours.
+Eine ganze Stadt auf der grünen Wiese, mit Park, See und eigener Bahn.|A whole city built from scratch, with a park, a lake and its own railway.
+Wege und Teich|Paths and pond
+Hütten aufstellen|Put up the cabins
+Dächer decken|Tile the roofs
+Spielplatz und Stege|Playground and jetties
+Straßen und Leitungen|Streets and pipes
+Fundamente|Foundations
+Mauern hochziehen|Build the walls
+Dachstühle|Roof trusses
+Kita und Gärten|Nursery and gardens
+Gelände ebnen|Level the ground
+Stützen setzen|Set the columns
+Hallen bauen|Build the halls
+Bürohaus|Office block
+Zufahrt und Tore|Access road and gates
+Alte Hallen abreißen|Demolish the old halls
+Uferwand|Embankment wall
+Tiefgarage|Underground car park
+Wohntürme|Residential towers
+Fenster und Fassaden|Windows and facades
+Läden und Promenade|Shops and promenade
+Bodenplatten|Floor slabs
+Hallen eins und zwei|Halls one and two
+Hallen drei bis fünf|Halls three to five
+Glasdach über den Wegen|Glass roof over the walkways
+Messeturm|Exhibition tower
+Technik und Parkplätze|Technical systems and parking
+Hügel ebnen|Shape the hill
+Hörsäle|Lecture halls
+Bibliothek|Library
+Labore|Labs
+Wohnheime|Student housing
+Mensa und Park|Canteen and park
+Trasse freiräumen|Clear the route
+Erste Fahrbahn|First carriageway
+Pfeiler|Piers
+Brücke über die Autobahn|Bridge over the motorway
+Vier Schleifen|Four loops
+Raststätte|Service area
+Schilder und Lärmschutz|Signs and noise barriers
+Fluss ausbaggern|Dredge the river
+Kaimauer|Quay wall
+Lagerflächen|Storage yards
+Gleisanschluss|Rail connection
+Containerbrücken|Container cranes
+Leitstand|Control tower
+Schleuse|Lock
+Alten Bahnhof abreißen|Demolish the old station
+Gleise und Weichen|Tracks and points
+Bahnsteige|Platforms
+Empfangshalle|Station hall
+Glasdach|Glass roof
+Anzeigen und Rolltreppen|Displays and escalators
+Erdbebensichere Platte|Earthquake-proof slab
+Ringfundament|Ring foundation
+Reaktorhalle|Reactor hall
+Magnetspulen|Magnet coils
+Vakuumkammer|Vacuum chamber
+Kühltürme|Cooling towers
+Umspannwerk|Substation
+Erster Probelauf|First test run
+Strecke vermessen und roden|Survey and clear the route
+Pfähle für # Stützen|Piles for # columns
+Stützen im Westen|Columns in the west
+Stützen im Osten|Columns in the east
+Fahrweg im Westen|Guideway in the west
+Fahrweg im Osten|Guideway in the east
+Magnetspulen verlegen|Lay the magnet coils
+Zwei Endbahnhöfe|Two terminal stations
+Züge und Leitzentrale|Trains and control centre
+Land vorbereiten|Prepare the land
+Straßennetz|Street network
+Wasser und Kanäle|Water and canals
+Wohnviertel im Norden|Housing in the north
+Wohnviertel im Süden|Housing in the south
+Geschäftsviertel|Business district
+Schulen und Kliniken|Schools and clinics
+Stadtbahn|City railway
+Park und See|Park and lake
+Rathaus mit Goldkuppel|Town hall with a golden dome
+Die Ministerin kommt|The minister is coming
+Sie möchte den Grundstein legen, mit Kapelle und Fernsehen.|She wants to lay the foundation stone, with a brass band and television.
+Kurzer Termin|Short visit
+Bürgerinitiative|Citizens' protest
+Vor dem Bauzaun stehen # Menschen mit Schildern.|# people with signs are standing outside the site fence.
+Zum Infoabend einladen|Invite them to an information evening
+Lärmschutz bezahlen|Pay for noise protection
+Eidechsen auf der Baustelle|Lizards on the site
+Auf dem Gelände leben geschützte Eidechsen.|Protected lizards live on the site.
+Umsiedeln lassen|Have them relocated
+Warten, bis sie umziehen|Wait until they move
+Leise drumherum bauen|Quietly build around them
+Eine alte Fliegerbombe|An old aerial bomb
+Der Bagger ist auf eine Bombe aus dem Krieg gestoßen.|The excavator has hit a wartime bomb.
+Gelände räumen und entschärfen|Clear the site and defuse it
+Spezialfirma mit Roboter holen|Call specialists with a robot
+Der Plan ändert sich|The plan changes
+Der Auftraggeber möchte alles drei Meter breiter.|The client wants everything three metres wider.
+Nachtrag stellen|Submit an additional claim
+Auf eigene Kosten umplanen|Redesign at your own cost
+Ein Partner ist pleite|A partner is bankrupt
+Die Firma für die Leitungen hat über Nacht geschlossen.|The firm laying the pipes closed overnight.
+Sofort Ersatz holen|Get a replacement at once
+Die billigste Firma nehmen|Take the cheapest firm
+Stahl wird teurer|Steel gets more expensive
+Der Lieferant verlangt plötzlich # % mehr.|The supplier suddenly wants # % more.
+Zahlen|Pay
+Neu verhandeln|Renegotiate
+Billigen Stahl nehmen|Take cheap steel
+Die Rauchmelder melden alles, nur keinen Rauch.|The smoke detectors detect everything except smoke.
+Anlage austauschen|Replace the system
+Nachrüsten|Retrofit it
+Wachleute mit Trillerpfeifen|Guards with whistles
+Dauerregen|Endless rain
+Die Baugrube ist jetzt ein See.|The excavation is now a lake.
+Pumpen aufstellen|Set up pumps
+Im Schlamm weiterbauen|Keep building in the mud
+Krall bietet Hilfe an|Krall offers help
+Viktor Krall hätte zwei große Kräne frei, gegen gutes Geld.|Viktor Krall has two large cranes to spare, for good money.
+Arbeiten rund um die Uhr|Work around the clock
+Mit einer Nachtschicht ginge es viel schneller.|A night shift would speed things up a lot.
+Nachtschicht einrichten|Set up a night shift
+Nachts ist Ruhe|Nights are for sleeping
+Der Rechnungshof prüft|The audit office is checking
+Ein Herr mit Aktenkoffer möchte jede Rechnung sehen.|A gentleman with a briefcase wants to see every invoice.
+Alles vorlegen|Show everything
+Buchprüfer beauftragen|Hire an accountant
+Ihn warten lassen|Keep him waiting
+Funde aus der Steinzeit|Stone Age finds
+Unter dem Bauplatz liegt ein # Jahre altes Dorf.|There is a #-year-old village under the site.
+Bergung bezahlen|Pay for the recovery
+Tag der offenen Baustelle|Open site day
+# Menschen möchten sich die Baustelle ansehen.|# people want to see the site.
+Alle einladen|Invite everyone
+Nur eine Schulklasse|Just one school class
+Zwei Hälften, die nicht passen|Two halves that don't fit
+Die beiden Bautrupps liegen # Zentimeter auseinander.|The two teams are # centimetres apart.
+Zurückbauen|Take it down again
+Aufwendig ausgleichen|Make a costly correction
+Eine kleine Kurve einbauen|Build in a small curve
+Kunst am Bau|Public art
+Eine Künstlerin schlägt ein zwölf Meter hohes Huhn vor.|An artist suggests a chicken twelve metres tall.
+Aufstellen|Put it up
+Ein kleineres Huhn|A smaller chicken
+Kein Huhn|No chicken
+Das Team ist müde|The team is tired
+Seit Wochen gab es kein freies Wochenende.|There has been no weekend off for weeks.
+Ein paar Tage freigeben|Give them a few days off
+Durchhalten|Push through
+Der Probelauf|The test run
+Vor der Eröffnung lässt sich alles einmal testen.|Everything can be tested once before the opening.
+Gründlich testen|Test thoroughly
+Kurz testen|Test briefly
+Ohne Probe eröffnen|Open without a test`);
 NRE=new RegExp('(?<![\\p{L}])('+Object.keys(ENN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');

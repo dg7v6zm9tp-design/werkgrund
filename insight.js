@@ -81,9 +81,9 @@ function chainR(m,need){const D=MINES[m];if(!need)return{s:'ok',t:'Wird gerade n
  return S.mines[m].b>=mineCap(m)-.01&&!T.some(t=>t.tgt===m)?{s:'bad',t:'Vorrat voll, LKW fehlen',go:['nav','log|truck','LKW kaufen']}:{s:'run',t:'Wird gefördert'}}
 // Was gebaut wird oder werden könnte: Baustellen, Weltwunder, Weltaufträge und mögliche Aufträge
 function chainFor(k){let q;if((q=/^s(\d)$/.exec(k))&&S.sites[+q[1]]?.p<1){const s=S.sites[+q[1]];return{n:jobOf(s).n,N:needOf(s),got:s.got,s}}
- if(k==='w'&&wwNow())return{n:WOND[S.ww.on].n,N:wwPh().m,got:wwNow().got};const r=k[0]==='r'&&S.wo.run.find(r=>r.k===k.slice(2));if(r&&r.p<1)return{n:WP[r.k].n,N:WP[r.k].m,got:r.got};
+ if(k==='g'&&gpOn())return{n:GPR[S.gp.run.k].n,N:gpPh(S.gp.run)[1],got:S.gp.run.got};if(k==='w'&&wwNow())return{n:WOND[S.ww.on].n,N:wwPh().m,got:wwNow().got};const r=k[0]==='r'&&S.wo.run.find(r=>r.k===k.slice(2));if(r&&r.p<1)return{n:WP[r.k].n,N:WP[r.k].m,got:r.got};
  return k.startsWith('j-')&&JOBS[k.slice(2)]?{n:JOBS[k.slice(2)].n,N:needOf({j:k.slice(2)}),plan:1}:null}
-const chainKeys=()=>[...S.sites.map((s,i)=>s&&s.p<1?'s'+i:'').filter(Boolean),...(S.reg==='home'&&wwNow()?['w']:[]),...S.wo.run.filter(r=>r.p<1).map(r=>'r-'+r.k)],chainBad=k=>{const c=chainFor(k);return c?chainOf(c.N,c.got).filter(n=>n.s==='bad'):[]},chainAll=()=>[...new Set(chainKeys().flatMap(k=>chainBad(k).map(n=>n.m)))];
+const chainKeys=()=>[...S.sites.map((s,i)=>s&&s.p<1?'s'+i:'').filter(Boolean),...(S.reg==='home'&&S.gp.run?.go&&gpOn()?['g']:[]),...(S.reg==='home'&&wwNow()?['w']:[]),...S.wo.run.filter(r=>r.p<1).map(r=>'r-'+r.k)],chainBad=k=>{const c=chainFor(k);return c?chainOf(c.N,c.got).filter(n=>n.s==='bad'):[]},chainAll=()=>[...new Set(chainKeys().flatMap(k=>chainBad(k).map(n=>n.m)))];
 // Gesamtfortschritt: Bereiche mit Gewicht w und Stand v
 const AREA={
  up:{n:'Aufstieg und Etappen',go:'firm|up',w:30,v(){let a=S.stage-1,b=LAST-1;if(etOn())for(let s=2;s<=LAST;s++){b+=ET[s].length;a+=s<S.stage?ET[s].length:s===S.stage?Math.min(S.et,ET[s].length):0}return[a,b]}},
